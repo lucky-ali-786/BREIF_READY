@@ -1,0 +1,146 @@
+[
+  {
+    "phrase": "jaldi chahiye",
+    "category": "timeline",
+    "riskExplanation": "Hinglish urgency without a firm launch date or approval SLA often leads to midnight scope crunches.",
+    "suggestedQuestion": "What exact go-live date are you aiming for, and is it a) hard launch deadline or b) flexible by 1–2 weeks?"
+  },
+  {
+    "phrase": "jaldi se",
+    "category": "timeline",
+    "riskExplanation": "Signals rush expectations without clarifying whether rush pricing or reduced scope applies.",
+    "suggestedQuestion": "Do you need this live by a specific date, or should we plan a standard delivery timeline?"
+  },
+  {
+    "phrase": "jaldi",
+    "category": "timeline",
+    "riskExplanation": "'Jaldi' means different timelines to different clients (2 days vs 2 weeks).",
+    "suggestedQuestion": "What target date should we lock in for final delivery? a) Within 7 days, or b) Within 2–3 weeks?"
+  },
+  {
+    "phrase": "asap",
+    "category": "timeline",
+    "riskExplanation": "'ASAP' hides whether a hard event date exists or if fast turnaround requires cutting features.",
+    "suggestedQuestion": "Is there a fixed date driving 'ASAP'? a) Hard calendar deadline, or b) Earliest realistic date?"
+  },
+  {
+    "phrase": "need fast",
+    "category": "timeline",
+    "riskExplanation": "Fast turnarounds require rapid client feedback loops and locked scope upfront.",
+    "suggestedQuestion": "Can you share the exact target date and confirm feedback turnaround within 24 hours?"
+  },
+  {
+    "phrase": "fast",
+    "category": "timeline",
+    "riskExplanation": "Speed expectations are undefined without a calendar date and milestone dates.",
+    "suggestedQuestion": "What exact delivery date defines 'fast' for this project?"
+  },
+  {
+    "phrase": "next week",
+    "category": "timeline",
+    "riskExplanation": "Relative date without a specific day or timezone can shift expectations by 5+ days.",
+    "suggestedQuestion": "Which exact day next week do you need final deliverables? a) Early week (Mon–Tue), or b) End of week (Fri–Sat)?"
+  },
+  {
+    "phrase": "budget tight hai",
+    "category": "budget",
+    "riskExplanation": "Hinglish phrasing signals price sensitivity without stating a workable range, risking wasted proposal time.",
+    "suggestedQuestion": "What rough budget band are you working within so I can scope cleanly? a) Starter MVP tier, or b) Mid-tier with custom features?"
+  },
+  {
+    "phrase": "budget tight",
+    "category": "budget",
+    "riskExplanation": "'Tight budget' is subjective—without a number, estimates can miss by 3x–10x.",
+    "suggestedQuestion": "Could you share an approximate budget ceiling so we prioritize must-have features first?"
+  },
+  {
+    "phrase": "kam budget",
+    "category": "budget",
+    "riskExplanation": "Indicates cost constraints without specifying a target amount or phased MVP cutoffs.",
+    "suggestedQuestion": "What ballpark budget range should we design around for Phase 1?"
+  },
+  {
+    "phrase": "make it like zomato",
+    "category": "reference",
+    "riskExplanation": "Benchmarking against a massive platform hides hundreds of complex backend workflows.",
+    "suggestedQuestion": "Which specific part of Zomato do you want? a) Visual menu layout only, or b) Full ordering, cart & live tracking?"
+  },
+  {
+    "phrase": "like zomato",
+    "category": "reference",
+    "riskExplanation": "References a complex multi-sided product without narrowing to visual style vs full feature parity.",
+    "suggestedQuestion": "Are you referencing Zomato for a) visual browsing layout, or b) real-time ordering & delivery workflows?"
+  },
+  {
+    "phrase": "like nike vibe",
+    "category": "reference",
+    "riskExplanation": "Brand vibe references are open to wide visual interpretation without concrete moodboard picks.",
+    "suggestedQuestion": "What specifically appeals to you about the Nike vibe? a) Minimal monochrome mark, or b) Bold athletic typography?"
+  },
+  {
+    "phrase": "like nike",
+    "category": "reference",
+    "riskExplanation": "Iconic brand references need concrete attributes (minimal mark, typography, color contrast) before design starts.",
+    "suggestedQuestion": "Should we focus on a) an abstract minimalist icon mark, or b) bold streetwear typography?"
+  },
+  {
+    "phrase": "modern",
+    "category": "style",
+    "riskExplanation": "'Modern' is subjective and often triggers endless revisions unless anchored to 2–3 reference links.",
+    "suggestedQuestion": "Can you share 2–3 examples of sites or brands that feel 'modern' to you? a) Minimal & airy, or b) Bold & dark editorial?"
+  },
+  {
+    "phrase": "keep it simple",
+    "category": "scope",
+    "riskExplanation": "'Simple' often hides unstated expectations around pages, animations, or admin editing.",
+    "suggestedQuestion": "For 'simple', do you mean a) 1–4 static info pages, or b) multi-page site with editable CMS sections?"
+  },
+  {
+    "phrase": "simple",
+    "category": "scope",
+    "riskExplanation": "What feels simple on the surface (e.g., booking or delivery) can require complex backend logic.",
+    "suggestedQuestion": "What is the minimal v1 workflow that counts as 'simple' for launch?"
+  },
+  {
+    "phrase": "clean",
+    "category": "style",
+    "riskExplanation": "'Clean' is a taste word that needs color, typography, and layout references to avoid rework.",
+    "suggestedQuestion": "Do you have 2 visual references for what 'clean' looks like to your audience?"
+  },
+  {
+    "phrase": "premium",
+    "category": "style",
+    "riskExplanation": "'Premium' implies high craft expectations (custom photography, typography, motion) that affect cost.",
+    "suggestedQuestion": "How should we achieve a 'premium' feel? a) Custom typography & restrained layout, or b) Bespoke illustrations/photography?"
+  },
+  {
+    "phrase": "aesthetic",
+    "category": "style",
+    "riskExplanation": "'Aesthetic' varies wildly across audiences; locking visual references prevents subjective revisions.",
+    "suggestedQuestion": "Could you drop 2–3 Instagram or web links that capture the exact aesthetic you want?"
+  },
+  {
+    "phrase": "user-friendly",
+    "category": "scope",
+    "riskExplanation": "Generic usability phrase that does not specify target devices, user roles, or accessibility needs.",
+    "suggestedQuestion": "Will most users access this on a) mobile WhatsApp links first, or b) desktop browsers?"
+  },
+  {
+    "phrase": "basic",
+    "category": "scope",
+    "riskExplanation": "'Basic' leaves feature depth ambiguous—one person's basic form is another's automated CRM.",
+    "suggestedQuestion": "Which exact features are must-haves for the 'basic' v1 launch, and what can wait for Phase 2?"
+  },
+  {
+    "phrase": "minimal",
+    "category": "style",
+    "riskExplanation": "Needs visual confirmation on spacing, color palette, and typography density.",
+    "suggestedQuestion": "Do you prefer a) monochrome minimal, or b) warm neutral minimal with brand accents?"
+  },
+  {
+    "phrase": "professional",
+    "category": "style",
+    "riskExplanation": "Too broad to design against without knowing tone (corporate, boutique, friendly).",
+    "suggestedQuestion": "Should the tone feel a) formal corporate, or b) approachable studio/boutique?"
+  }
+]

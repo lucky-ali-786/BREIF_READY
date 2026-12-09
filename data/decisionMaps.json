@@ -1,0 +1,244 @@
+{
+  "website": {
+    "label": "Website",
+    "keywords": ["website", "web site", "site", "landing page", "cafe", "menu", "table booking", "portfolio", "pages", "domain", "hosting", "shopify", "wordpress", "webflow"],
+    "decisions": [
+      {
+        "key": "features",
+        "title": "Features & Core Scope",
+        "category": "Deliverables",
+        "urgency": "blocks_quote",
+        "description": "Exact functional modules included in v1 (e.g., menu, gallery, booking form).",
+        "defaultQuestion": "Which exact features must be included in v1? a) Static sections + contact form, or b) Interactive booking/feed integrations?"
+      },
+      {
+        "key": "deadline",
+        "title": "Target Deadline",
+        "category": "Timeline",
+        "urgency": "blocks_quote",
+        "description": "Firm calendar date for launch and whether rush scheduling applies.",
+        "defaultQuestion": "Is your target launch date fixed or flexible? a) Hard go-live date, or b) Flexible by 1–2 weeks?"
+      },
+      {
+        "key": "number_of_pages",
+        "title": "Number of Pages",
+        "category": "Scope",
+        "urgency": "blocks_quote",
+        "description": "Total page count or section structure to size design and build effort.",
+        "defaultQuestion": "How many pages do you expect? a) Single scrolling landing page, or b) 3–5 separate pages (Home, Menu, Booking, About, Contact)?"
+      },
+      {
+        "key": "budget",
+        "title": "Budget Range",
+        "category": "Commercial",
+        "urgency": "blocks_quote",
+        "description": "Target investment band to align technical approach and custom effort.",
+        "defaultQuestion": "What budget range do you have in mind so I can tailor the right option? a) Starter template build, or b) Fully custom design & build?"
+      },
+      {
+        "key": "booking_workflow",
+        "title": "Booking or Workflow Rules",
+        "category": "Functionality",
+        "urgency": "blocks_quote",
+        "description": "How reservations, forms, or integrations work behind the scenes.",
+        "defaultQuestion": "How should booking or inquiries work? a) Simple form / WhatsApp message confirmation, or b) Automated calendar slots with real-time availability?"
+      },
+      {
+        "key": "look_and_feel",
+        "title": "Look and Feel",
+        "category": "Design",
+        "urgency": "blocks_start",
+        "description": "Visual references, brand colors, and typography direction.",
+        "defaultQuestion": "Can you share 2–3 websites whose look and feel you like, plus your existing logo/colors if any?"
+      },
+      {
+        "key": "content_owner",
+        "title": "Content Owner",
+        "category": "Responsibilities",
+        "urgency": "blocks_start",
+        "description": "Who supplies final copy, menu text, pricing, and photos.",
+        "defaultQuestion": "Who will provide the text and photos? a) You will send final text & photos before build, or b) You want copywriting/stock curation added?"
+      },
+      {
+        "key": "domain_hosting",
+        "title": "Domain and Hosting",
+        "category": "Infrastructure",
+        "urgency": "blocks_start",
+        "description": "Who owns and pays for the domain name, SSL, and hosting platform.",
+        "defaultQuestion": "Do you already have a domain and hosting set up? a) Yes, ready to connect, or b) Need help buying & setting them up under your account?"
+      },
+      {
+        "key": "revision_rounds",
+        "title": "Revision Rounds",
+        "category": "Process",
+        "urgency": "can_wait",
+        "description": "Number of feedback rounds included before extra change fees apply.",
+        "defaultQuestion": "Are you comfortable with 2 structured revision rounds (design mockup + staging build) before launch?"
+      },
+      {
+        "key": "definition_of_done",
+        "title": "Definition of Done",
+        "category": "Handover",
+        "urgency": "can_wait",
+        "description": "What constitutes final completion, handover, and post-launch support.",
+        "defaultQuestion": "Does handover mean a) live deployment + 7-day bug fix window, or b) ongoing monthly maintenance?"
+      }
+    ]
+  },
+  "logo": {
+    "label": "Logo & Brand",
+    "keywords": ["logo", "brand", "branding", "streetwear", "identity", "wordmark", "monogram", "icon", "brand refresh", "typography", "merch", "packaging"],
+    "decisions": [
+      {
+        "key": "brand_positioning",
+        "title": "Brand & Audience",
+        "category": "Strategy",
+        "urgency": "blocks_quote",
+        "description": "Brand name, product category, and target audience personality.",
+        "defaultQuestion": "What is the exact brand name (and tagline, if any) that needs to appear in the logo?"
+      },
+      {
+        "key": "deliverables_formats",
+        "title": "Deliverables & Formats",
+        "category": "Deliverables",
+        "urgency": "blocks_quote",
+        "description": "Logo lockups (primary, icon, monochrome) and export formats (SVG, PDF, PNG).",
+        "defaultQuestion": "What do you need delivered? a) Primary logo + vector/PNG files only, or b) Full mini brand kit (colors, fonts, social avatars, apparel mockups)?"
+      },
+      {
+        "key": "deadline",
+        "title": "Launch Deadline",
+        "category": "Timeline",
+        "urgency": "blocks_quote",
+        "description": "Exact print, merch, or launch deadline for final logo files.",
+        "defaultQuestion": "What exact date do you need final print-ready files? a) Hard launch date, or b) Flexible window?"
+      },
+      {
+        "key": "budget",
+        "title": "Budget Range",
+        "category": "Commercial",
+        "urgency": "blocks_quote",
+        "description": "Target budget band to calibrate concept exploration depth.",
+        "defaultQuestion": "What budget range are you targeting? a) Fast 2-concept logo package, or b) Deeper 3-concept brand identity?"
+      },
+      {
+        "key": "look_and_feel",
+        "title": "Visual Direction",
+        "category": "Design",
+        "urgency": "blocks_start",
+        "description": "Concrete style direction, typography mood, and references.",
+        "defaultQuestion": "Which direction fits best? a) Minimal icon + clean sans wordmark, or b) Bold streetwear emblem/custom lettering?"
+      },
+      {
+        "key": "usage_channels",
+        "title": "Usage & Surfaces",
+        "category": "Application",
+        "urgency": "blocks_start",
+        "description": "Where the logo will be applied (embroidery, woven tags, website, packaging).",
+        "defaultQuestion": "Where will the logo appear first? a) Digital/social only, or b) Apparel embroidery, neck labels & packaging (needs simplified single-color mark)?"
+      },
+      {
+        "key": "revision_rounds",
+        "title": "Concept & Revision Rounds",
+        "category": "Process",
+        "urgency": "can_wait",
+        "description": "Number of initial concepts and refinement rounds included.",
+        "defaultQuestion": "Does 2 initial concepts + 2 rounds of refinements on your chosen direction work for your team?"
+      },
+      {
+        "key": "definition_of_done",
+        "title": "Final Sign-Off & Rights",
+        "category": "Handover",
+        "urgency": "can_wait",
+        "description": "File handover checklist and IP transfer upon final payment.",
+        "defaultQuestion": "Confirming full source vectors (AI/SVG/PDF/PNG) and usage rights transfer upon final balance sign-off—sound good?"
+      }
+    ]
+  },
+  "app": {
+    "label": "Mobile / Web App",
+    "keywords": ["app", "mobile app", "delivery app", "android", "ios", "mvp", "admin panel", "pay online", "grocery", "dashboard", "saas", "users order", "flutter", "react native"],
+    "decisions": [
+      {
+        "key": "core_features",
+        "title": "Core User Flows",
+        "category": "Deliverables",
+        "urgency": "blocks_quote",
+        "description": "Essential MVP journeys (browse, cart, checkout, tracking) vs Phase 2 features.",
+        "defaultQuestion": "For MVP v1, what is the exact customer journey? a) Browse + order + status updates, or b) Live GPS driver tracking + multi-vendor?"
+      },
+      {
+        "key": "platforms",
+        "title": "Target Platforms",
+        "category": "Technical",
+        "urgency": "blocks_quote",
+        "description": "Android, iOS, or mobile-first Web App / PWA.",
+        "defaultQuestion": "Where should the app launch first? a) Mobile Web App (fastest & lowest cost), b) Android only, or c) Both Android & iOS?"
+      },
+      {
+        "key": "payments_integrations",
+        "title": "Payments & Integrations",
+        "category": "Functionality",
+        "urgency": "blocks_quote",
+        "description": "Payment gateways (UPI/Razorpay/Stripe), SMS/WhatsApp alerts, maps.",
+        "defaultQuestion": "Which payment methods are required at launch? a) Razorpay/UPI + Cash on Delivery, or b) Online UPI/cards only?"
+      },
+      {
+        "key": "admin_panel",
+        "title": "Admin Panel & Roles",
+        "category": "Operations",
+        "urgency": "blocks_quote",
+        "description": "What shop owners or admins manage (inventory, orders, delivery staff).",
+        "defaultQuestion": "Who will use the admin panel? a) Single shop owner managing catalog & orders, or b) Multiple local grocery shops with separate logins?"
+      },
+      {
+        "key": "budget",
+        "title": "Budget Range",
+        "category": "Commercial",
+        "urgency": "blocks_quote",
+        "description": "Budget ceiling to match architecture (PWA vs native cross-platform).",
+        "defaultQuestion": "Since budget is tight, what rough cap should we plan around so I can recommend the smartest MVP stack?"
+      },
+      {
+        "key": "deadline",
+        "title": "Target MVP Deadline",
+        "category": "Timeline",
+        "urgency": "blocks_quote",
+        "description": "Target pilot or store release timeline.",
+        "defaultQuestion": "When do you want the first pilot version in users' hands? a) Within 4–6 weeks, or b) 2–3 months?"
+      },
+      {
+        "key": "look_and_feel",
+        "title": "UI Style & Wireframes",
+        "category": "Design",
+        "urgency": "blocks_start",
+        "description": "Existing Figma screens, component library preference, or UI references.",
+        "defaultQuestion": "Do you have wireframes or brand colors ready? a) Yes, will share, or b) Use a clean standard UI kit to save cost?"
+      },
+      {
+        "key": "backend_hosting",
+        "title": "Backend & Store Accounts",
+        "category": "Infrastructure",
+        "urgency": "blocks_start",
+        "description": "Cloud hosting ownership, Play Store / App Store developer accounts.",
+        "defaultQuestion": "Will you create the Google Play / cloud hosting accounts under your company name before launch?"
+      },
+      {
+        "key": "revision_rounds",
+        "title": "Feedback & QA Cycles",
+        "category": "Process",
+        "urgency": "can_wait",
+        "description": "Weekly demo cadence and scope-change handling.",
+        "defaultQuestion": "Are weekly milestone check-ins with locked sprint scope good for your workflow?"
+      },
+      {
+        "key": "definition_of_done",
+        "title": "Launch & Handover",
+        "category": "Handover",
+        "urgency": "can_wait",
+        "description": "Source code repo handover, deployment, and post-launch warranty.",
+        "defaultQuestion": "Should final handover include GitHub repo transfer + 14-day post-launch bug support?"
+      }
+    ]
+  }
+}

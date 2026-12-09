@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turn a messy English or Hinglish client chat into a clear, quote-ready project brief with exact client quotes, decision checklists, and WhatsApp or email follow-ups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
