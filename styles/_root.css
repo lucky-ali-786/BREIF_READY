@@ -3,8 +3,18 @@
   --t-ease-indicator: cubic-bezier(0.32, 0.72, 0, 1);
   --t-duration-fast: 180ms;
   --t-duration-reveal: 320ms;
+  --t-wire-draw-duration: 380ms;
+  --t-wire-sweep-duration: 620ms;
+  --t-wire-stagger: 35ms;
   --t-wire-color: rgba(37, 99, 235, 0.24);
   --t-wire-active: rgba(29, 78, 216, 0.65);
+  --t-wire-stroke: rgba(37, 99, 235, 0.64);
+  --t-wire-stroke-strong: rgba(29, 78, 216, 0.92);
+  --t-wire-guide: rgba(37, 99, 235, 0.22);
+  --t-wire-surface: rgba(239, 246, 255, 0.68);
+  --t-wire-label: rgba(29, 78, 216, 0.86);
+  --t-wire-scan-core: rgba(37, 99, 235, 0.95);
+  --t-wire-scan-glow: rgba(59, 130, 246, 0.34);
   --t-dot-grid: rgba(37, 99, 235, 0.14);
   --t-dot-line: repeating-linear-gradient(
     90deg,
@@ -18,6 +28,13 @@
 html.dark {
   --t-wire-color: rgba(96, 165, 250, 0.3);
   --t-wire-active: rgba(96, 165, 250, 0.8);
+  --t-wire-stroke: rgba(147, 197, 253, 0.62);
+  --t-wire-stroke-strong: rgba(191, 219, 254, 0.94);
+  --t-wire-guide: rgba(96, 165, 250, 0.24);
+  --t-wire-surface: rgba(15, 23, 42, 0.72);
+  --t-wire-label: rgba(147, 197, 253, 0.88);
+  --t-wire-scan-core: rgba(147, 197, 253, 0.95);
+  --t-wire-scan-glow: rgba(96, 165, 250, 0.32);
   --t-dot-grid: rgba(96, 165, 250, 0.18);
 }
 
@@ -35,6 +52,78 @@ html.dark {
 @keyframes t-toast-in {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes t-wire-box-in {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes t-wire-stroke-in {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 48;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes t-wire-marker-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes t-wire-clip-reveal {
+  from {
+    clip-path: inset(0 0 100% 0 round 18px);
+    opacity: 0.92;
+  }
+  to {
+    clip-path: inset(0 0 0% 0 round 18px);
+    opacity: 1;
+  }
+}
+
+@keyframes t-wire-clip-erase {
+  from {
+    clip-path: inset(0% 0 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.96;
+  }
+}
+
+@keyframes t-wire-scanline-move {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
 .t-skeleton-frame {
@@ -71,6 +160,61 @@ html.dark .t-skeleton-frame {
   transition: transform 220ms var(--t-ease-indicator), opacity 180ms var(--t-ease-out);
 }
 
+.t-wireframe-stage {
+  position: relative;
+}
+
+.t-wireframe-surface {
+  background-color: var(--t-wire-surface);
+  background-image: radial-gradient(var(--t-dot-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border-radius: 18px;
+  animation: t-wire-box-in 240ms var(--t-ease-out) both;
+}
+
+.t-wireframe-part {
+  animation: t-wire-stroke-in var(--t-wire-draw-duration) var(--t-ease-out) both;
+}
+
+.t-wireframe-marker {
+  animation: t-wire-marker-in 280ms var(--t-ease-out) both;
+}
+
+.t-wireframe-content-hidden {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0 round 18px);
+}
+
+.t-wireframe-content-sweeping {
+  will-change: clip-path, opacity;
+  animation: t-wire-clip-reveal var(--t-wire-sweep-duration) var(--t-ease-out) forwards;
+}
+
+.t-wireframe-overlay-sweeping {
+  will-change: clip-path, opacity;
+  animation: t-wire-clip-erase var(--t-wire-sweep-duration) var(--t-ease-out) forwards;
+}
+
+.t-wireframe-scanline {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--t-wire-scan-core) 14%,
+    var(--t-wire-scan-core) 86%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px 2px var(--t-wire-scan-glow),
+    0 -14px 22px 2px var(--t-wire-scan-glow);
+  will-change: top, opacity;
+  animation: t-wire-scanline-move var(--t-wire-sweep-duration) var(--t-ease-out) forwards;
+}
+
 @property --beam-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -89,57 +233,80 @@ html.dark .t-skeleton-frame {
 .chatbox-beam-shell {
   position: relative;
   border-radius: 18px;
-  padding: 2px;
+  padding: 1.5px;
   isolation: isolate;
   background: conic-gradient(
     from var(--beam-angle),
-    #2563EB 0deg,
-    #38BDF8 58deg,
-    #10B981 118deg,
-    #F59E0B 178deg,
-    #EC4899 242deg,
-    #8B5CF6 300deg,
-    #2563EB 360deg
+    #DCE6F5 0deg,
+    #DCE6F5 215deg,
+    #93C5FD 262deg,
+    #3B82F6 296deg,
+    #1D4ED8 320deg,
+    #0EA5E9 340deg,
+    #93C5FD 352deg,
+    #DCE6F5 360deg
   );
-  animation: briefready-beam-spin 5.5s linear infinite;
+  animation: briefready-beam-spin 4.8s linear infinite;
 }
 
 .chatbox-beam-shell::before {
   content: '';
   position: absolute;
-  inset: -3px;
-  border-radius: 21px;
+  inset: -2px;
+  border-radius: 20px;
   background: conic-gradient(
     from var(--beam-angle),
-    #2563EB 0deg,
-    #38BDF8 58deg,
-    #10B981 118deg,
-    #F59E0B 178deg,
-    #EC4899 242deg,
-    #8B5CF6 300deg,
-    #2563EB 360deg
+    transparent 0deg,
+    transparent 230deg,
+    rgba(147, 197, 253, 0.55) 275deg,
+    rgba(37, 99, 235, 0.85) 315deg,
+    rgba(14, 165, 233, 0.72) 340deg,
+    transparent 360deg
   );
-  filter: blur(14px);
-  opacity: 0.24;
+  filter: blur(12px);
+  opacity: 0.22;
   z-index: -1;
   pointer-events: none;
-  animation: briefready-beam-spin 5.5s linear infinite;
+  animation: briefready-beam-spin 4.8s linear infinite;
   transition: opacity 220ms var(--t-ease-out), filter 220ms var(--t-ease-out);
 }
 
 .chatbox-beam-shell:hover::before,
 .chatbox-beam-shell:focus-within::before {
-  opacity: 0.42;
-  filter: blur(16px);
+  opacity: 0.4;
+  filter: blur(14px);
+}
+
+html.dark .chatbox-beam-shell {
+  background: conic-gradient(
+    from var(--beam-angle),
+    #1E293B 0deg,
+    #1E293B 210deg,
+    #1D4ED8 258deg,
+    #3B82F6 294deg,
+    #60A5FA 322deg,
+    #38BDF8 342deg,
+    #1E3A8A 354deg,
+    #1E293B 360deg
+  );
 }
 
 html.dark .chatbox-beam-shell::before {
-  opacity: 0.34;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 220deg,
+    rgba(59, 130, 246, 0.55) 272deg,
+    rgba(96, 165, 250, 0.9) 318deg,
+    rgba(56, 189, 248, 0.75) 342deg,
+    transparent 360deg
+  );
+  opacity: 0.3;
 }
 
 html.dark .chatbox-beam-shell:hover::before,
 html.dark .chatbox-beam-shell:focus-within::before {
-  opacity: 0.54;
+  opacity: 0.52;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,6 +314,12 @@ html.dark .chatbox-beam-shell:focus-within::before {
   .t-reveal-ready,
   .t-panel-switch,
   .t-toast-enter,
+  .t-wireframe-surface,
+  .t-wireframe-part,
+  .t-wireframe-marker,
+  .t-wireframe-content-sweeping,
+  .t-wireframe-overlay-sweeping,
+  .t-wireframe-scanline,
   .chatbox-beam-shell,
   .chatbox-beam-shell::before {
     animation: none;
