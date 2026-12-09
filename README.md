@@ -10,8 +10,11 @@
 [![Google Gemini](https://img.shields.io/badge/Gemini%20API-AI%20Extraction-1D4ED8?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20Operational-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Documentation](https://img.shields.io/badge/Docs-Technical%20PDF-2563EB?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)
 
 > **Core Philosophy:** *"AI proposes, deterministic code decides, and the human remains the author."*
+
+📖 **[Read the Full Technical Documentation (PDF)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)**
 
 </div>
 
@@ -20,6 +23,7 @@
 ## 📑 Table of Contents
 
 - [🎯 The Problem](#-the-problem)
+- [📚 Technical Documentation](#-technical-documentation)
 - [✨ Key Features](#-key-features)
 - [🏗️ System Architecture](#️-system-architecture)
 - [🔄 The 5-Stage Pipeline & Brief v2 Loop](#-the-5-stage-pipeline--brief-v2-loop)
@@ -29,7 +33,8 @@
 - [🚀 Getting Started](#-getting-started)
 - [🧪 Running Tests](#-running-tests)
 - [☁️ Deployment on Vercel](#️-deployment-on-vercel)
-- [👤 Author](#-author)
+- [👥 Authors](#-authors)
+- [📄 License](#-license)
 
 ---
 
@@ -42,6 +47,14 @@ Freelancers, small studios, and students rarely receive clean project documents.
 Starting work from a message like this usually leads to confusion, free extra work, and missed deadlines. On the other hand, asking a normal AI chatbot to write a brief often invents details the client never agreed to.
 
 **BriefReady** solves this by separating clear facts, unclear words, and missing decisions—and backing every confirmed requirement with an exact quote from the client.
+
+---
+
+## 📚 Technical Documentation
+
+For a full walkthrough of the system design, pipeline flow, security model, UI layout, and deployment setup, view the project documentation PDF:
+
+* 📄 **[BriefReady — Complete Technical Documentation & Architecture (PDF)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)**
 
 ---
 
@@ -60,7 +73,7 @@ Starting work from a message like this usually leads to confusion, free extra wo
 
 ## 🏗️ System Architecture
 
-> 💡 *Tip: Place your exported architecture and pipeline images inside `docs/images/` to display them directly below.*
+> 💡 *Full high-resolution architecture and pipeline diagrams are also available in the [Technical Documentation PDF](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing). Place your exported images inside `docs/images/` and use the tags below to render them directly in this README.*
 
 ```markdown
 ![BriefReady System Architecture](./docs/images/architecture.png)
@@ -284,12 +297,10 @@ Then test the **Brief v2** loop by replying with:
 
 ---
 
-## 👤 Author
+## 👥 Authors
 
-**Lucky Ali**
-
-- GitHub: [@lucky-ali-786](https://github.com/lucky-ali-786)
-- LinkedIn: [Lucky Ali](https://linkedin.com/in/lucky-ali-82b499331)
+- **Lucky Ali** — [GitHub](https://github.com/lucky-ali-786) · [LinkedIn](https://linkedin.com/in/lucky-ali-82b499331)
+- **Keshav Aryan**
 
 ---
 
