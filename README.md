@@ -15,7 +15,7 @@
 
 > **Core Philosophy:** *"AI proposes, deterministic code decides, and the human remains the author."*
 
-📖 **[Technical Documentation (PDF)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)** · 🧪 **[Testing & Verification Guide (`TESTING.md`)](./TESTING.md)**
+📖 **[Technical Documentation (PDF)](https://drive.google.com/file/d/1F5Kp7cv8V7lbm8gu99T-PEt68J4URS4L/view?usp=sharing)** · 🧪 **[Testing & Verification Guide (`TESTING.md`)](./TESTING.md)**
 
 </div>
 
