@@ -164,7 +164,7 @@
         "title": "Core User Flows",
         "category": "Deliverables",
         "urgency": "blocks_quote",
-        "description": "Essential MVP journeys (browse, cart, checkout, tracking) vs Phase 2 features.",
+        "description": "Essential launch journeys (browse, cart, checkout, tracking) vs later milestones.",
         "defaultQuestion": "For MVP v1, what is the exact customer journey? a) Browse + order + status updates, or b) Live GPS driver tracking + multi-vendor?"
       },
       {

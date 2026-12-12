@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
-export type ProjectType = 'website' | 'logo' | 'app';
+export type BuiltinProjectType = 'website' | 'logo' | 'app';
+
+export type ProjectType = BuiltinProjectType | (string & {});
 
 export type SourceChannel = 'whatsapp' | 'email';
 
@@ -15,6 +17,8 @@ export type UrgencyBucket = 'blocks_quote' | 'blocks_start' | 'can_wait';
 export type PipelineMode = 'gemini_flash' | 'gemini_lite' | 'rules_only';
 
 export type WorkspaceTab = 'review' | 'decision_map' | 'reply_send' | 'brief';
+
+export type ReplyResolutionSource = 'Reply Link' | 'Gmail IMAP' | 'Manual Paste';
 
 export interface MaskedPiiItem {
   type: 'phone' | 'email' | 'upi' | 'link';
@@ -79,20 +83,52 @@ export interface ParsedQuantityFact {
   decisionKey: string;
 }
 
-export interface DecisionSpec {
-  key: string;
-  title: string;
-  category: string;
-  urgency: UrgencyBucket;
-  description: string;
-  defaultQuestion: string;
-}
+export const UrgencyBucketSchema = z.enum([
+  'blocks_quote',
+  'blocks_start',
+  'can_wait',
+]);
 
-export interface DecisionMapConfig {
-  label: string;
-  keywords: string[];
-  decisions: DecisionSpec[];
-}
+export const DecisionSpecSchema = z.object({
+  key: z
+    .string()
+    .trim()
+    .min(2)
+    .max(64)
+    .regex(/^[a-z0-9_]+$/),
+  title: z.string().trim().min(1).max(120),
+  category: z.string().trim().min(1).max(60),
+  urgency: UrgencyBucketSchema,
+  description: z.string().trim().min(1).max(300),
+  defaultQuestion: z.string().trim().min(1).max(400),
+});
+
+export type DecisionSpec = z.infer<typeof DecisionSpecSchema>;
+
+export const DecisionMapConfigSchema = z.object({
+  label: z.string().trim().min(1).max(80),
+  keywords: z.array(z.string().trim().min(1).max(60)).max(30).default([]),
+  decisions: z.array(DecisionSpecSchema).min(2).max(25),
+});
+
+export type DecisionMapConfig = z.infer<typeof DecisionMapConfigSchema>;
+
+export const CustomTemplateSchema = z.object({
+  id: z
+    .string()
+    .trim()
+    .min(3)
+    .max(64)
+    .regex(/^custom:[a-z0-9_-]+$/),
+  name: z.string().trim().min(2).max(60),
+  description: z.string().trim().max(240).optional().default(''),
+  keywords: z.array(z.string().trim().min(1).max(60)).max(25).default([]),
+  decisions: z.array(DecisionSpecSchema).min(2).max(20),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export type CustomTemplate = z.infer<typeof CustomTemplateSchema>;
 
 export const CandidateItemSchema = z.object({
   id: z.string().min(1),
@@ -122,6 +158,7 @@ export const SentQuestionItemSchema = z.object({
   number: z.number().int().positive(),
   decisionKey: z.string().min(1).max(80),
   itemId: z.string().max(120).optional(),
+  label: z.string().max(120).optional(),
   question: z.string().min(1).max(600),
   options: z.array(SentQuestionOptionSchema).max(8),
 });
@@ -130,7 +167,8 @@ export type SentQuestionItem = z.infer<typeof SentQuestionItemSchema>;
 
 export const ExtractRequestSchema = z.object({
   maskedText: z.string().min(1).max(5000),
-  projectType: z.enum(['website', 'logo', 'app']),
+  projectType: z.string().trim().min(1).max(80),
+  customDecisionMap: DecisionMapConfigSchema.optional(),
   mode: z.enum(['initial', 'reply_v2']).optional().default('initial'),
   openDecisionKeys: z.array(z.string()).optional().default([]),
   sentQuestions: z.array(SentQuestionItemSchema).max(20).optional().default([]),
@@ -150,6 +188,88 @@ export const SendWhatsAppRequestSchema = z.object({
   body: z.string().trim().min(1, 'Message cannot be empty').max(1500),
 });
 
+export const ReplyLinkQuestionOptionSchema = z.object({
+  key: z.string().trim().min(1).max(4),
+  label: z.string().trim().min(1).max(240),
+});
+
+export type ReplyLinkQuestionOption = z.infer<typeof ReplyLinkQuestionOptionSchema>;
+
+export const ReplyLinkQuestionSchema = z.object({
+  number: z.number().int().positive().max(30),
+  decisionKey: z.string().trim().min(1).max(80),
+  label: z.string().trim().min(1).max(120),
+  question: z.string().trim().min(1).max(500),
+  options: z.array(ReplyLinkQuestionOptionSchema).max(6),
+});
+
+export type ReplyLinkQuestion = z.infer<typeof ReplyLinkQuestionSchema>;
+
+export const ReplyLinkAnswerSchema = z.object({
+  number: z.number().int().positive().max(30),
+  decisionKey: z.string().trim().min(1).max(80),
+  selectedOptionKey: z.string().trim().max(8).optional().default(''),
+  selectedOptionLabel: z.string().trim().max(240).optional().default(''),
+  note: z.string().trim().max(300).optional().default(''),
+});
+
+export type ReplyLinkAnswer = z.infer<typeof ReplyLinkAnswerSchema>;
+
+export interface ReplyLinkSession {
+  code: string;
+  threadRef: string;
+  projectTitle: string;
+  projectType: string;
+  questions: ReplyLinkQuestion[];
+  status: 'pending' | 'answered';
+  answers: ReplyLinkAnswer[];
+  extraNote: string;
+  createdAt: string;
+  answeredAt: string | null;
+  expiresAt: string;
+}
+
+export interface ActiveReplyLinkState {
+  code: string;
+  threadRef?: string;
+  url: string;
+  createdAt: string;
+  expiresAt: string;
+  applied: boolean;
+  questionHash: string;
+  questions?: ReplyLinkQuestion[];
+  status?: 'pending' | 'answered' | 'expired';
+  answeredAt?: string | null;
+  answers?: ReplyLinkAnswer[];
+  extraNote?: string;
+}
+
+export interface BriefChangeLogEntry {
+  decisionKey: string;
+  label: string;
+  previousStatus: VerificationStatus;
+  newStatus: VerificationStatus;
+  quoteProof: string;
+  resolvedVia: ReplyResolutionSource;
+  timestamp: string;
+}
+
+export interface ScopeRiskAlert {
+  id: string;
+  severity: 'high' | 'medium';
+  title: string;
+  detail: string;
+  relatedDecisionKeys: string[];
+  boundaryClause: string;
+}
+
+export interface MediaSourceMeta {
+  kind: 'voice' | 'screenshot';
+  detectedLanguage: string;
+  fileName?: string;
+  warnings?: string[];
+}
+
 export interface VerifiedItem {
   id: string;
   category: string;
@@ -166,6 +286,7 @@ export interface VerifiedItem {
   followUpQuestion: string;
   hallucinationDowngraded?: boolean;
   resolvedInV2?: boolean;
+  resolvedVia?: ReplyResolutionSource;
   previousStatusV1?: VerificationStatus;
   userEdited?: boolean;
 }
@@ -181,8 +302,8 @@ export interface RuleScanResult {
 
 export interface DeliveryLogEntry {
   id: string;
-  channel: 'whatsapp' | 'email' | 'copy';
-  method: 'api' | 'fallback_link' | 'clipboard' | 'reply_received';
+  channel: 'whatsapp' | 'email' | 'copy' | 'reply_link';
+  method: 'api' | 'fallback_link' | 'clipboard' | 'reply_received' | 'link_created';
   recipient: string;
   questionCount: number;
   timestamp: string;
@@ -213,6 +334,7 @@ export interface BriefVersionSnapshot {
 }
 
 export interface WorkspaceState {
+  storageVersion?: number;
   rawMessage: string;
   replyV2Message: string;
   sourceChannel: SourceChannel;
@@ -235,6 +357,9 @@ export interface WorkspaceState {
   extractedContacts: ExtractedLocalContacts;
   deliveryLog: DeliveryLogEntry[];
   activeEmailThread?: ActiveEmailThread | null;
+  activeReplyLink?: ActiveReplyLinkState | null;
   sentQuestions?: SentQuestionItem[];
+  changeLog?: BriefChangeLogEntry[];
+  mediaSourceMeta?: MediaSourceMeta | null;
   lastAnalyzedAt: string | null;
 }

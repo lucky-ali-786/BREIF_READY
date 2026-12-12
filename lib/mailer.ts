@@ -136,6 +136,14 @@ export interface ClarificationEmailTemplateInput {
   projectTitle?: string;
   clientName?: string;
   threadRef?: string;
+  replyLinkUrl?: string;
+}
+
+function getSafeHttpUrl(raw?: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (!/^https?:\/\/[^\s"'<>]+$/i.test(trimmed)) return '';
+  return trimmed;
 }
 
 function styleEscapedOptionMarkers(escapedText: string): string {
@@ -158,6 +166,8 @@ export function buildClarificationHtmlEmail(
   const safeThreadRef = normalizeThreadRef(input.threadRef)
     ? escapeHtml(normalizeThreadRef(input.threadRef)!)
     : '';
+  const safeReplyUrl = getSafeHttpUrl(input.replyLinkUrl);
+  const escapedReplyUrl = safeReplyUrl ? escapeHtml(safeReplyUrl) : '';
 
   const blocks = input.text
     .replace(/\r\n?/g, '\n')
@@ -256,6 +266,9 @@ export function buildClarificationHtmlEmail(
       : '',
     '</td></tr>',
     `<tr><td class="br-pad" style="padding:26px 28px 22px 28px;background-color:#FFFFFF;">${renderedBlocks}`,
+    escapedReplyUrl
+      ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0 14px 0;"><tr><td align="left"><a href="${escapedReplyUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border-radius:10px;background-color:#1D4ED8;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;">Answer in 30 Seconds &rarr;</a></td></tr></table>`
+      : '',
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px;border-collapse:separate;border-spacing:0;background-color:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;">',
     '<tr>',
     '<td style="padding:12px 15px;font-size:12px;line-height:1.55;color:#1E3A8A;">',

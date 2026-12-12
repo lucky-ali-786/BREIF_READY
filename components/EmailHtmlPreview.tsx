@@ -7,6 +7,7 @@ interface EmailHtmlPreviewProps {
   subject: string;
   body: string;
   projectTitle?: string;
+  replyLinkUrl?: string | null;
 }
 
 function renderWithOptionMarkers(text: string) {
@@ -31,6 +32,7 @@ export function EmailHtmlPreview({
   subject,
   body,
   projectTitle,
+  replyLinkUrl,
 }: EmailHtmlPreviewProps) {
   const blocks = body
     .replace(/\r\n?/g, '\n')
@@ -141,6 +143,14 @@ export function EmailHtmlPreview({
               </p>
             );
           })}
+
+          {replyLinkUrl && (
+            <div className="pt-1">
+              <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white">
+                Answer in 30 Seconds &rarr;
+              </span>
+            </div>
+          )}
 
           <div className="rounded-[10px] border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-3 text-[12px] leading-relaxed text-[#1E3A8A]">
             <strong className="text-[#1D4ED8]">Quick way to reply:</strong> Hit

@@ -1,11 +1,17 @@
 import { jsPDF } from 'jspdf';
 import { computeDecisionMapSummary } from './pipeline/quoteLockVerifier';
-import { DECISION_MAPS } from './pipeline/ruleScan';
-import type { ProjectType, UrgencyBucket, VerifiedItem } from './types';
+import { getDecisionMapConfig } from './pipeline/ruleScan';
+import type {
+  DecisionMapConfig,
+  ProjectType,
+  UrgencyBucket,
+  VerifiedItem,
+} from './types';
 
 export interface BriefPdfExportInput {
   title: string;
   projectType: ProjectType;
+  customDecisionMap?: DecisionMapConfig | null;
   version: 'v1' | 'v2';
   items: VerifiedItem[];
   notes: string;
@@ -106,8 +112,15 @@ function formatExportDate(date: Date): string {
 export function buildBriefPdfModel(
   input: BriefPdfExportInput
 ): BriefPdfDocumentModel {
-  const summary = computeDecisionMapSummary(input.projectType, input.items);
-  const projectLabel = DECISION_MAPS[input.projectType].label;
+  const summary = computeDecisionMapSummary(
+    input.projectType,
+    input.items,
+    input.customDecisionMap
+  );
+  const projectLabel = getDecisionMapConfig(
+    input.projectType,
+    input.customDecisionMap
+  ).label;
   const cleanTitle =
     input.title.trim() || `${projectLabel} Project Brief`;
   const exportedAt = input.exportedAt ?? new Date();

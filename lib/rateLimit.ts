@@ -8,6 +8,8 @@ import { getMongoClient } from './mongodb';
 const EXTRACT_POINTS_PER_MINUTE = 10;
 const SEND_POINTS_PER_MINUTE = 5;
 const EMAIL_CHECK_POINTS_PER_MINUTE = 12;
+const REPLY_LINK_POINTS_PER_MINUTE = 25;
+const MEDIA_INGEST_POINTS_PER_MINUTE = 10;
 const DURATION_SECONDS = 60;
 
 const extractMemoryLimiter = new RateLimiterMemory({
@@ -28,9 +30,23 @@ const emailCheckMemoryLimiter = new RateLimiterMemory({
   duration: DURATION_SECONDS,
 });
 
+const replyLinkMemoryLimiter = new RateLimiterMemory({
+  keyPrefix: 'briefready_reply_link_mem',
+  points: REPLY_LINK_POINTS_PER_MINUTE,
+  duration: DURATION_SECONDS,
+});
+
+const mediaIngestMemoryLimiter = new RateLimiterMemory({
+  keyPrefix: 'briefready_media_ingest_mem',
+  points: MEDIA_INGEST_POINTS_PER_MINUTE,
+  duration: DURATION_SECONDS,
+});
+
 let extractMongoLimiter: RateLimiterMongo | null = null;
 let sendMongoLimiter: RateLimiterMongo | null = null;
 let emailCheckMongoLimiter: RateLimiterMongo | null = null;
+let replyLinkMongoLimiter: RateLimiterMongo | null = null;
+let mediaIngestMongoLimiter: RateLimiterMongo | null = null;
 let mongoInitAttempted = false;
 
 async function ensureMongoLimiters(): Promise<void> {
@@ -69,6 +85,28 @@ async function ensureMongoLimiters(): Promise<void> {
     points: EMAIL_CHECK_POINTS_PER_MINUTE,
     duration: DURATION_SECONDS,
     inMemoryBlockOnConsumed: EMAIL_CHECK_POINTS_PER_MINUTE,
+    inMemoryBlockDuration: DURATION_SECONDS,
+  });
+
+  replyLinkMongoLimiter = new RateLimiterMongo({
+    storeClient: client,
+    dbName: 'briefready_ops',
+    tableName: 'rate_limit_buckets',
+    keyPrefix: 'reply_link_ip',
+    points: REPLY_LINK_POINTS_PER_MINUTE,
+    duration: DURATION_SECONDS,
+    inMemoryBlockOnConsumed: REPLY_LINK_POINTS_PER_MINUTE,
+    inMemoryBlockDuration: DURATION_SECONDS,
+  });
+
+  mediaIngestMongoLimiter = new RateLimiterMongo({
+    storeClient: client,
+    dbName: 'briefready_ops',
+    tableName: 'rate_limit_buckets',
+    keyPrefix: 'media_ingest_ip',
+    points: MEDIA_INGEST_POINTS_PER_MINUTE,
+    duration: DURATION_SECONDS,
+    inMemoryBlockOnConsumed: MEDIA_INGEST_POINTS_PER_MINUTE,
     inMemoryBlockDuration: DURATION_SECONDS,
   });
 }
@@ -145,6 +183,28 @@ export async function consumeEmailCheckRateLimit(
   return consumeWithFallback(
     emailCheckMongoLimiter,
     emailCheckMemoryLimiter,
+    ipAddress
+  );
+}
+
+export async function consumeReplyLinkRateLimit(
+  ipAddress: string
+): Promise<RateLimitCheckResult> {
+  await ensureMongoLimiters();
+  return consumeWithFallback(
+    replyLinkMongoLimiter,
+    replyLinkMemoryLimiter,
+    ipAddress
+  );
+}
+
+export async function consumeMediaIngestRateLimit(
+  ipAddress: string
+): Promise<RateLimitCheckResult> {
+  await ensureMongoLimiters();
+  return consumeWithFallback(
+    mediaIngestMongoLimiter,
+    mediaIngestMemoryLimiter,
     ipAddress
   );
 }

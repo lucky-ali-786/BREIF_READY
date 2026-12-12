@@ -1,8 +1,10 @@
 import * as chrono from 'chrono-node';
 import decisionMapsRaw from '../../data/decisionMaps.json';
 import vaguenessLexiconRaw from '../../data/vaguenessLexicon.json';
+import { isBuiltinProjectType } from '../customTemplates';
 import { detectPromptInjection, stripZeroWidthChars } from '../guardrails';
 import type {
+  BuiltinProjectType,
   CandidateItem,
   DecisionMapConfig,
   ParsedDateFact,
@@ -13,8 +15,24 @@ import type {
   VagueHit,
 } from '../types';
 
-export const DECISION_MAPS = decisionMapsRaw as Record<ProjectType, DecisionMapConfig>;
+export const DECISION_MAPS = decisionMapsRaw as Record<
+  BuiltinProjectType,
+  DecisionMapConfig
+>;
 export const VAGUENESS_LEXICON = vaguenessLexiconRaw as VaguenessEntry[];
+
+export function getDecisionMapConfig(
+  projectType: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null
+): DecisionMapConfig {
+  if (customDecisionMap && customDecisionMap.decisions.length > 0) {
+    return customDecisionMap;
+  }
+  if (isBuiltinProjectType(projectType)) {
+    return DECISION_MAPS[projectType];
+  }
+  return DECISION_MAPS.website;
+}
 
 const SORTED_LEXICON = [...VAGUENESS_LEXICON].sort(
   (a, b) => b.phrase.length - a.phrase.length
@@ -29,37 +47,54 @@ function escapeRegex(str: string): string {
 
 function mapVagueCategoryToDecisionKey(
   category: VaguenessEntry['category'],
-  projectType: ProjectType
+  projectType: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null
 ): string {
+  const map = getDecisionMapConfig(projectType, customDecisionMap);
+  const keys = new Set(map.decisions.map((d) => d.key));
+  const fallbackKey = map.decisions[0]?.key || 'scope';
+
   switch (category) {
     case 'timeline':
-      return 'deadline';
+      return keys.has('deadline') ? 'deadline' : fallbackKey;
     case 'budget':
-      return 'budget';
+      return keys.has('budget') ? 'budget' : fallbackKey;
     case 'style':
     case 'reference':
-      return 'look_and_feel';
+      if (keys.has('look_and_feel')) return 'look_and_feel';
+      if (keys.has('captions_motion')) return 'captions_motion';
+      return fallbackKey;
     case 'scope':
-      if (projectType === 'website') return 'number_of_pages';
-      if (projectType === 'app') return 'core_features';
-      return 'deliverables_formats';
+      if (projectType === 'website' && keys.has('number_of_pages')) {
+        return 'number_of_pages';
+      }
+      if (projectType === 'app' && keys.has('core_features')) {
+        return 'core_features';
+      }
+      if (projectType === 'logo' && keys.has('deliverables_formats')) {
+        return 'deliverables_formats';
+      }
+      return fallbackKey;
   }
 }
 
-export function detectProjectType(text: string): ProjectType {
+export function detectProjectType(text: string): BuiltinProjectType {
   const lower = text.toLowerCase();
-  const scores: Record<ProjectType, number> = {
+  const scores: Record<BuiltinProjectType, number> = {
     website: 0,
     logo: 0,
     app: 0,
   };
 
-  (Object.keys(DECISION_MAPS) as ProjectType[]).forEach((type) => {
+  (Object.keys(DECISION_MAPS) as BuiltinProjectType[]).forEach((type) => {
     for (const kw of DECISION_MAPS[type].keywords) {
       const re = new RegExp(`\\b${escapeRegex(kw.toLowerCase())}\\b`, 'i');
       if (re.test(lower)) {
         const weight =
-          kw === 'website' || kw === 'logo' || kw === 'delivery app' || kw === 'mobile app'
+          kw === 'website' ||
+          kw === 'logo' ||
+          kw === 'delivery app' ||
+          kw === 'mobile app'
             ? 3
             : kw.includes(' ')
               ? 2
@@ -80,7 +115,8 @@ export function detectProjectType(text: string): ProjectType {
 
 export function findVaguenessHits(
   text: string,
-  projectType: ProjectType
+  projectType: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null
 ): VagueHit[] {
   const hits: VagueHit[] = [];
 
@@ -104,7 +140,11 @@ export function findVaguenessHits(
         category: entry.category,
         riskExplanation: entry.riskExplanation,
         suggestedQuestion: entry.suggestedQuestion,
-        decisionKey: mapVagueCategoryToDecisionKey(entry.category, projectType),
+        decisionKey: mapVagueCategoryToDecisionKey(
+          entry.category,
+          projectType,
+          customDecisionMap
+        ),
       });
     }
   }
@@ -208,12 +248,17 @@ export function extractQuantityFacts(text: string): ParsedQuantityFact[] {
   for (const { regex, unit, decisionKey } of patterns) {
     for (const match of text.matchAll(regex)) {
       if (match.index === undefined) continue;
-      const surrounding = extractSentenceAround(text, match.index, match.index + match[0].length);
+      const surrounding = extractSentenceAround(
+        text,
+        match.index,
+        match.index + match[0].length
+      );
       if (INJECTION_SENTENCE_REGEX.test(surrounding)) continue;
 
       const numericRaw = (match[1] || '1').replace(/,/g, '');
       const parsedNum =
-        numericRaw.toLowerCase() === 'single' || numericRaw.toLowerCase() === 'one'
+        numericRaw.toLowerCase() === 'single' ||
+        numericRaw.toLowerCase() === 'one'
           ? 1
           : parseFloat(numericRaw) || 1;
 
@@ -251,7 +296,7 @@ function extractSentenceAround(text: string, start: number, end: number): string
 }
 
 interface PatternExtractor {
-  projectTypes: ProjectType[];
+  projectTypes: BuiltinProjectType[];
   decisionKey: string;
   category: string;
   regex: RegExp;
@@ -264,90 +309,109 @@ const DOMAIN_PATTERN_EXTRACTORS: PatternExtractor[] = [
     projectTypes: ['website'],
     decisionKey: 'features',
     category: 'Deliverables',
-    regex: /\b(?:menu,\s*table booking(?:\s+and\s+our\s+insta(?:gram)?\s+photos)?|menu\b[^.?\n]{0,60}|table booking|insta(?:gram)?\s+(?:photos|feed|gallery)|contact form|photo gallery|online ordering)\b/i,
+    regex:
+      /\b(?:menu,\s*table booking(?:\s+and\s+our\s+insta(?:gram)?\s+photos)?|menu\b[^.?\n]{0,60}|table booking|insta(?:gram)?\s+(?:photos|feed|gallery)|contact form|photo gallery|online ordering)\b/i,
     summarize: (m) => `Requested website feature: ${m[0].trim()}`,
   },
   {
     projectTypes: ['website'],
     decisionKey: 'booking_workflow',
     category: 'Functionality',
-    regex: /\b(?:table\s+booking\s+can\s+[^.?\n]{5,80}|booking\s+(?:via|through|sends?\s+a?)\s+(?:whatsapp|email|form|calendar)[^.?\n]{0,40})\b/i,
+    regex:
+      /\b(?:table\s+booking\s+can\s+[^.?\n]{5,80}|booking\s+(?:via|through|sends?\s+a?)\s+(?:whatsapp|email|form|calendar)[^.?\n]{0,40})\b/i,
     summarize: (m) => `Booking workflow specified: ${m[0].trim()}`,
   },
   {
     projectTypes: ['website'],
     decisionKey: 'content_owner',
     category: 'Responsibilities',
-    regex: /\b(?:we\s+will\s+provide\s+[^.?\n]{3,60}|i\s+will\s+(?:provide|send|share)\s+[^.?\n]{3,60}|client\s+will\s+provide\s+[^.?\n]{3,60})\b/i,
+    regex:
+      /\b(?:we\s+will\s+(?:provide|share|send)\s+[^.?\n]{3,60}|i\s+will\s+(?:provide|send|share)\s+[^.?\n]{3,60}|client\s+will\s+provide\s+[^.?\n]{3,60})\b/i,
     summarize: (m) => `Client supplies content: ${m[0].trim()}`,
   },
   {
     projectTypes: ['website'],
     decisionKey: 'domain_hosting',
     category: 'Infrastructure',
-    regex: /\b(?:(?:we\s+)?already\s+have\s+(?:the\s+)?(?:domain|hosting)[^.?\n]{0,40}|domain\s+is\s+(?:ready|bought|registered))\b/i,
+    regex:
+      /\b(?:(?:we\s+)?already\s+have\s+(?:the\s+)?(?:domain|hosting)[^.?\n]{0,40}|domain\s+is\s+(?:ready|bought|registered))\b/i,
     summarize: (m) => `Domain/hosting status: ${m[0].trim()}`,
   },
   {
     projectTypes: ['logo'],
     decisionKey: 'brand_positioning',
     category: 'Strategy',
-    regex: /\b(?:brand\s+name\s+is\s+[A-Za-z0-9\s&-]{2,40}|for\s+my\s+streetwear\s+brand|for\s+my\s+[a-z]+\s+brand)\b/i,
+    regex:
+      /\b(?:brand\s+name\s+is\s+[A-Za-z0-9\s&-]{2,40}|for\s+my\s+streetwear\s+brand|for\s+my\s+[a-z]+\s+brand)\b/i,
     summarize: (m) => `Brand context: ${m[0].trim()}`,
   },
   {
     projectTypes: ['logo'],
     decisionKey: 'deliverables_formats',
     category: 'Deliverables',
-    regex: /\b(?:primary\s+logo[^.?\n]{0,55}|svg\s+and\s+png|vector\s+files?|monochrome\s+icon)\b/i,
+    regex:
+      /\b(?:primary\s+logo[^.?\n]{0,55}|svg\s+and\s+png|vector\s+files?|monochrome\s+icon)\b/i,
     summarize: (m) => `Logo deliverables & formats: ${m[0].trim()}`,
   },
   {
     projectTypes: ['logo'],
     decisionKey: 'usage_channels',
     category: 'Application',
-    regex: /\b(?:t-?shirt\s+embroidery[^.?\n]{0,45}|woven\s+neck\s+tags|packaging|merch(?:andise)?|apparel\s+embroidery)\b/i,
+    regex:
+      /\b(?:t-?shirt\s+embroidery[^.?\n]{0,45}|woven\s+neck\s+tags|packaging|merch(?:andise)?|apparel\s+embroidery)\b/i,
     summarize: (m) => `Logo application surface: ${m[0].trim()}`,
   },
   {
     projectTypes: ['app'],
     decisionKey: 'core_features',
     category: 'Deliverables',
-    regex: /\b(?:delivery\s+app\s+for\s+local\s+grocery\s+shops|users?\s+order\s+and\s+pay\s+online|order\s+and\s+pay\s+online)\b/i,
+    regex:
+      /\b(?:delivery\s+app\s+for\s+local\s+grocery\s+shops|users?\s+order\s+and\s+pay\s+online|order\s+and\s+pay\s+online)\b/i,
     summarize: (m) => `Core app flow: ${m[0].trim()}`,
   },
   {
     projectTypes: ['app'],
     decisionKey: 'admin_panel',
     category: 'Operations',
-    regex: /\b(?:single\s+shop\s+owner\s+admin\s+panel|admin\s+panel\s+bhi\s+chahiye|admin\s+panel)\b/i,
+    regex:
+      /\b(?:single\s+shop\s+owner\s+admin\s+panel|admin\s+panel\s+bhi\s+chahiye|admin\s+panel)\b/i,
     summarize: (m) => `Admin panel requirement: ${m[0].trim()}`,
   },
   {
     projectTypes: ['app'],
     decisionKey: 'platforms',
     category: 'Technical',
-    regex: /\b(?:mobile\s+web\s+app\s*\(pwa\)(?:\s+for\s+android\s+users\s+first)?|android\s+and\s+ios|ios\s+and\s+android|android\s+only|pwa)\b/i,
+    regex:
+      /\b(?:mobile\s+web\s+app\s*\(pwa\)(?:\s+for\s+android\s+users\s+first)?|android\s+and\s+ios|ios\s+and\s+android|android\s+only|pwa)\b/i,
     summarize: (m) => `Target platform: ${m[0].trim()}`,
   },
   {
     projectTypes: ['app'],
     decisionKey: 'payments_integrations',
     category: 'Functionality',
-    regex: /\b(?:razorpay\s+upi\s*\+\s*cash\s+on\s+delivery|razorpay|stripe|pay\s+online|cash\s+on\s+delivery|upi\s+payments?)\b/i,
+    regex:
+      /\b(?:razorpay\s+upi\s*\+\s*cash\s+on\s+delivery|razorpay|stripe|pay\s+online|cash\s+on\s+delivery|upi\s+payments?)\b/i,
     summarize: (m) => `Payment method requested: ${m[0].trim()}`,
   },
 ];
 
 export function runDeterministicRuleScan(
   rawText: string,
-  overrideProjectType?: ProjectType
+  overrideProjectType?: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null
 ): RuleScanResult {
   const cleaned = stripZeroWidthChars(rawText);
-  const detectedProjectType = overrideProjectType ?? detectProjectType(cleaned);
+  const detectedProjectType: ProjectType =
+    overrideProjectType ?? detectProjectType(cleaned);
+  const activeMap = getDecisionMapConfig(detectedProjectType, customDecisionMap);
+  const activeKeys = new Set(activeMap.decisions.map((d) => d.key));
   const promptInjectionDetected = detectPromptInjection(cleaned);
 
-  const vagueHits = findVaguenessHits(cleaned, detectedProjectType);
+  const vagueHits = findVaguenessHits(
+    cleaned,
+    detectedProjectType,
+    customDecisionMap
+  );
   const dates = extractDateFacts(cleaned);
   const quantities = extractQuantityFacts(cleaned);
 
@@ -364,6 +428,7 @@ export function runDeterministicRuleScan(
   dates.forEach((d, idx) => {
     const surrounding = extractSentenceAround(cleaned, d.startIndex, d.endIndex);
     if (INJECTION_SENTENCE_REGEX.test(surrounding)) return;
+    if (!activeKeys.has('deadline')) return;
     pushCandidate({
       id: `det-date-${idx + 1}`,
       category: 'Timeline',
@@ -379,6 +444,7 @@ export function runDeterministicRuleScan(
   });
 
   quantities.forEach((q, idx) => {
+    if (!activeKeys.has(q.decisionKey)) return;
     const labelMap: Record<string, string> = {
       pages: `Explicit page count: ${q.text}`,
       revisions: `Revision allowance stated: ${q.text}`,
@@ -400,27 +466,30 @@ export function runDeterministicRuleScan(
     });
   });
 
-  DOMAIN_PATTERN_EXTRACTORS.forEach((extractor, idx) => {
-    if (!extractor.projectTypes.includes(detectedProjectType)) return;
-    const match = cleaned.match(extractor.regex);
-    if (!match || match.index === undefined) return;
-    const surrounding = extractSentenceAround(
-      cleaned,
-      match.index,
-      match.index + match[0].length
-    );
-    if (INJECTION_SENTENCE_REGEX.test(surrounding)) return;
+  if (isBuiltinProjectType(detectedProjectType)) {
+    DOMAIN_PATTERN_EXTRACTORS.forEach((extractor, idx) => {
+      if (!extractor.projectTypes.includes(detectedProjectType)) return;
+      if (!activeKeys.has(extractor.decisionKey)) return;
+      const match = cleaned.match(extractor.regex);
+      if (!match || match.index === undefined) return;
+      const surrounding = extractSentenceAround(
+        cleaned,
+        match.index,
+        match.index + match[0].length
+      );
+      if (INJECTION_SENTENCE_REGEX.test(surrounding)) return;
 
-    pushCandidate({
-      id: `det-dom-${idx + 1}`,
-      category: extractor.category,
-      decisionKey: extractor.decisionKey,
-      summary: extractor.summarize(match),
-      exactQuote: match[0],
-      suggestedLabel: 'Confirmed',
-      followUpQuestion: extractor.followUpQuestion ?? '',
+      pushCandidate({
+        id: `det-dom-${idx + 1}`,
+        category: extractor.category,
+        decisionKey: extractor.decisionKey,
+        summary: extractor.summarize(match),
+        exactQuote: match[0],
+        suggestedLabel: 'Confirmed',
+        followUpQuestion: extractor.followUpQuestion ?? '',
+      });
     });
-  });
+  }
 
   vagueHits.forEach((hit, idx) => {
     pushCandidate({

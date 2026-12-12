@@ -1,6 +1,13 @@
-import type { ProjectType, UrgencyBucket, VerifiedItem } from '../types';
+import type {
+  BriefChangeLogEntry,
+  DecisionMapConfig,
+  ProjectType,
+  UrgencyBucket,
+  VerifiedItem,
+} from '../types';
 import { computeDecisionMapSummary } from './quoteLockVerifier';
-import { DECISION_MAPS } from './ruleScan';
+import { getDecisionMapConfig } from './ruleScan';
+import { detectScopeRisks } from './scopeRisks';
 
 export interface GroupedQuestions {
   blocks_quote: VerifiedItem[];
@@ -10,9 +17,14 @@ export interface GroupedQuestions {
 
 export function groupOpenQuestions(
   projectType: ProjectType,
-  items: VerifiedItem[]
+  items: VerifiedItem[],
+  customDecisionMap?: DecisionMapConfig | null
 ): GroupedQuestions {
-  const summary = computeDecisionMapSummary(projectType, items);
+  const summary = computeDecisionMapSummary(
+    projectType,
+    items,
+    customDecisionMap
+  );
   const buckets: GroupedQuestions = {
     blocks_quote: [],
     blocks_start: [],
@@ -66,9 +78,12 @@ export const URGENCY_LABELS: Record<
 export function formatWhatsAppQuestions(
   projectType: ProjectType,
   items: VerifiedItem[],
-  selectedIds?: Set<string>
+  selectedIds?: Set<string>,
+  customDecisionMap?: DecisionMapConfig | null,
+  replyLinkUrl?: string | null
 ): string {
-  const grouped = groupOpenQuestions(projectType, items);
+  const mapConfig = getDecisionMapConfig(projectType, customDecisionMap);
+  const grouped = groupOpenQuestions(projectType, items, customDecisionMap);
   const allOrdered = [
     ...grouped.blocks_quote,
     ...grouped.blocks_start,
@@ -82,23 +97,24 @@ export function formatWhatsAppQuestions(
     return 'Thanks for sharing all the details! Everything needed to quote and start is confirmed. I will send over the formal estimate shortly.';
   }
 
-  const header = `Hi! Thanks for sharing the ${DECISION_MAPS[projectType].label.toLowerCase()} details. Quick clarifications before I send the exact quote & timeline:`;
-  const footer =
-    'Just reply with quick a/b answers and I will lock the brief right away.';
+  const header = `Hi! Thanks for sharing the ${mapConfig.label.toLowerCase()} details. Quick clarifications before I send the exact quote & timeline:`;
+  const replyBlock = replyLinkUrl?.trim()
+    ? `Tap here to answer in 30 seconds: ${replyLinkUrl.trim()}\nOr reply here with quick a/b answers (e.g. 1a, 2b) and I will lock the brief right away.`
+    : 'Just reply with quick a/b answers (e.g. 1a, 2b) and I will lock the brief right away.';
 
   const lines: string[] = [header, ''];
-  let charBudget = header.length + footer.length + 10;
+  let charBudget = header.length + replyBlock.length + 12;
 
   for (let idx = 0; idx < ordered.length; idx++) {
     const line = `${idx + 1}. ${ordered[idx].followUpQuestion}`;
-    if (charBudget + line.length + 1 > 980 && idx > 0) {
+    if (charBudget + line.length + 1 > 1100 && idx > 0) {
       break;
     }
     lines.push(line);
     charBudget += line.length + 1;
   }
 
-  lines.push('', footer);
+  lines.push('', replyBlock);
   return lines.join('\n');
 }
 
@@ -107,10 +123,20 @@ export function formatEmailClarification(options: {
   projectType: ProjectType;
   items: VerifiedItem[];
   selectedIds?: Set<string>;
+  customDecisionMap?: DecisionMapConfig | null;
+  replyLinkUrl?: string | null;
 }): { subject: string; body: string } {
-  const { briefTitle, projectType, items, selectedIds } = options;
-  const projectName = briefTitle.trim() || DECISION_MAPS[projectType].label;
-  const grouped = groupOpenQuestions(projectType, items);
+  const {
+    briefTitle,
+    projectType,
+    items,
+    selectedIds,
+    customDecisionMap,
+    replyLinkUrl,
+  } = options;
+  const mapConfig = getDecisionMapConfig(projectType, customDecisionMap);
+  const projectName = briefTitle.trim() || mapConfig.label;
+  const grouped = groupOpenQuestions(projectType, items, customDecisionMap);
   const allOrdered = [
     ...grouped.blocks_quote,
     ...grouped.blocks_start,
@@ -148,12 +174,22 @@ export function formatEmailClarification(options: {
     lines.push(`${idx + 1}. ${item.decisionTitle}: ${item.followUpQuestion}`);
   });
 
-  lines.push(
-    '',
-    'Short a/b replies work great—once you confirm, I will finalize the project brief and send over the estimate.',
-    '',
-    'Best regards,'
-  );
+  if (replyLinkUrl?.trim()) {
+    lines.push(
+      '',
+      `Answer in 30 seconds using this quick link: ${replyLinkUrl.trim()}`,
+      'Or simply reply to this email with short a/b answers (like 1a, 2b) and I will finalize the brief and estimate.',
+      '',
+      'Best regards,'
+    );
+  } else {
+    lines.push(
+      '',
+      'Short a/b replies work great—once you confirm, I will finalize the project brief and send over the estimate.',
+      '',
+      'Best regards,'
+    );
+  }
 
   return { subject, body: lines.join('\n') };
 }
@@ -164,15 +200,35 @@ export function formatMarkdownBrief(options: {
   version: 'v1' | 'v2';
   items: VerifiedItem[];
   notes: string;
+  customDecisionMap?: DecisionMapConfig | null;
+  changeLog?: BriefChangeLogEntry[];
 }): string {
-  const { title, projectType, version, items, notes } = options;
-  const summary = computeDecisionMapSummary(projectType, items);
-  const grouped = groupOpenQuestions(projectType, items);
+  const {
+    title,
+    projectType,
+    version,
+    items,
+    notes,
+    customDecisionMap,
+    changeLog = [],
+  } = options;
+  const mapConfig = getDecisionMapConfig(projectType, customDecisionMap);
+  const summary = computeDecisionMapSummary(
+    projectType,
+    items,
+    customDecisionMap
+  );
+  const grouped = groupOpenQuestions(projectType, items, customDecisionMap);
+  const riskReport = detectScopeRisks({
+    projectType,
+    items,
+    customDecisionMap,
+  });
 
   const lines: string[] = [
-    `# ${title || `${DECISION_MAPS[projectType].label} Brief`} (${version})`,
+    `# ${title || `${mapConfig.label} Brief`} (${version})`,
     '',
-    `- **Project Type:** ${DECISION_MAPS[projectType].label}`,
+    `- **Project Type:** ${mapConfig.label}`,
     `- **Decision Coverage:** ${summary.settledCount}/${summary.totalCount} decisions settled`,
     `- **Open Quote Blockers:** ${summary.openQuoteBlockers}`,
     '',
@@ -190,7 +246,11 @@ export function formatMarkdownBrief(options: {
           : row.primaryItem.exactQuote
             ? ` — Proof: "${row.primaryItem.exactQuote}"`
             : '';
-      const v2Tag = row.resolvedInV2 ? ' `[Resolved in v2]`' : '';
+      const v2Tag = row.resolvedInV2
+        ? ` \`[Resolved in v2${
+            row.primaryItem.resolvedVia ? ` · ${row.primaryItem.resolvedVia}` : ''
+          }]\``
+        : '';
       lines.push(
         `- **${row.spec.title}:** ${row.primaryItem.summary}${proofSuffix}${v2Tag}`
       );
@@ -203,13 +263,22 @@ export function formatMarkdownBrief(options: {
     }
   }
 
+  if (changeLog.length > 0) {
+    lines.push('', '## What Changed (v1 -> v2)', '');
+    changeLog.forEach((entry) => {
+      lines.push(
+        `- **${entry.label}:** ${entry.previousStatus} -> ${entry.newStatus} via ${entry.resolvedVia} (Proof: "${entry.quoteProof}")`
+      );
+    });
+  }
+
   const allOpen = [
     ...grouped.blocks_quote,
     ...grouped.blocks_start,
     ...grouped.can_wait,
   ];
   if (allOpen.length > 0) {
-    lines.push('', '## Open Questions Before Sign-Off', '');
+    lines.push('', '## Open Questions (Out of Scope Until Confirmed)', '');
     if (grouped.blocks_quote.length > 0) {
       lines.push('### Blocks the quote');
       grouped.blocks_quote.forEach((q, idx) => {
@@ -228,6 +297,20 @@ export function formatMarkdownBrief(options: {
       lines.push('### Can wait');
       grouped.can_wait.forEach((q, idx) => {
         lines.push(`${idx + 1}. **${q.decisionTitle}:** ${q.followUpQuestion}`);
+      });
+      lines.push('');
+    }
+  }
+
+  if (riskReport.alerts.length > 0) {
+    lines.push('## Scope-Creep Risks & Recommended Boundary Clauses', '');
+    riskReport.alerts.forEach((alert) => {
+      lines.push(`- **[${alert.severity.toUpperCase()}] ${alert.title}:** ${alert.detail}`);
+    });
+    if (riskReport.boundaryClauses.length > 0) {
+      lines.push('', '### Recommended Boundary Clauses', '');
+      riskReport.boundaryClauses.forEach((clause, idx) => {
+        lines.push(`${idx + 1}. ${clause}`);
       });
       lines.push('');
     }

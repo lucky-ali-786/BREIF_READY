@@ -1,13 +1,20 @@
 'use client';
 
 import {
+  ArrowRight,
   Check,
   Crosshair,
+  Info,
   PencilSimple,
+  ShieldCheck,
   X,
 } from '@phosphor-icons/react';
 import { useState } from 'react';
-import type { VerificationStatus, VerifiedItem } from '../lib/types';
+import type {
+  PipelineMode,
+  VerificationStatus,
+  VerifiedItem,
+} from '../lib/types';
 import { AgenticSkeletonReveal } from './AgenticSkeletonReveal';
 
 export type ReviewStatusFilter = 'all' | 'confirmed' | 'unclear' | 'missing';
@@ -16,11 +23,14 @@ interface ReviewTabProps {
   items: VerifiedItem[];
   loading: boolean;
   stepIndex: number;
+  pipelineMode?: PipelineMode;
+  pipelineNotice?: string | null;
   activeHighlightId: string | null;
   filter: ReviewStatusFilter;
   onChangeFilter: (filter: ReviewStatusFilter) => void;
   onSelectHighlight: (item: VerifiedItem) => void;
   onUpdateItemSummary: (itemId: string, nextSummary: string) => void;
+  onNextTab?: () => void;
 }
 
 const URGENCY_TEXT = {
@@ -64,11 +74,14 @@ export function ReviewTab({
   items,
   loading,
   stepIndex,
+  pipelineMode,
+  pipelineNotice,
   activeHighlightId,
   filter,
   onChangeFilter,
   onSelectHighlight,
   onUpdateItemSummary,
+  onNextTab,
 }: ReviewTabProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftSummary, setDraftSummary] = useState('');
@@ -142,6 +155,9 @@ export function ReviewTab({
     );
   }
 
+  const noSignalsDetected =
+    items.length > 0 && counts.confirmed === 0 && counts.unclear === 0;
+
   return (
     <div className="space-y-6 min-w-0 t-panel-switch">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -150,7 +166,8 @@ export function ReviewTab({
             Scope review
           </h2>
           <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-            Click any quoted line to locate it in the client thread.
+            Click any quoted line to highlight the exact wording in the client
+            thread.
           </p>
         </div>
 
@@ -189,10 +206,70 @@ export function ReviewTab({
         </div>
       </div>
 
+      {pipelineMode === 'rules_only' && items.length > 0 && (
+        <div
+          data-testid="rules-only-banner"
+          className="flex items-start gap-2.5 rounded-xl border border-[#DBEAFE] dark:border-blue-500/30 bg-[#EFF6FF] dark:bg-blue-500/10 px-3.5 py-2.5 text-xs text-[#1E3A8A] dark:text-blue-200"
+        >
+          <ShieldCheck
+            size={15}
+            weight="duotone"
+            className="text-[#1D4ED8] dark:text-[#60A5FA] shrink-0 mt-0.5"
+          />
+          <span className="leading-relaxed">
+            {pipelineNotice ||
+              'Offline rules mode — checking scope directly against the client message.'}
+          </span>
+        </div>
+      )}
+
+      {noSignalsDetected && (
+        <div
+          data-testid="no-requirements-banner"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-[#FFFBEB] dark:bg-amber-500/10 px-4 py-3 text-xs text-[#92400E] dark:text-amber-300"
+        >
+          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+            <Info size={16} weight="duotone" className="shrink-0 mt-0.5" />
+            <div className="space-y-0.5">
+              <p className="font-semibold">
+                No project requirements found in this message
+              </p>
+              <p className="leading-relaxed opacity-90">
+                Nothing in the message described deliverables, budget, or
+                dates, so zero assumptions were added. Edit the client thread on
+                the right or load a sample project to test.
+              </p>
+            </div>
+          </div>
+          {onNextTab && (
+            <button
+              type="button"
+              onClick={onNextTab}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-300 dark:border-amber-500/40 bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-amber-300 hover:bg-amber-50 shrink-0"
+            >
+              <span>Open checklist</span>
+              <ArrowRight size={12} weight="bold" />
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
         {filtered.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
-            No items match this filter.
+          <div className="py-10 px-4 text-center space-y-2.5">
+            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+              No items in this filter
+            </p>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+              There are currently zero requirements marked under this status.
+            </p>
+            <button
+              type="button"
+              onClick={() => onChangeFilter('all')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:border-[#2563EB]"
+            >
+              <span>Show all {counts.all} items</span>
+            </button>
           </div>
         ) : (
           filtered.map((item) => {
@@ -250,6 +327,7 @@ export function ReviewTab({
                           className="text-[11px] font-medium text-[#047857] dark:text-emerald-400 whitespace-nowrap"
                         >
                           Resolved in Draft 2
+                          {item.resolvedVia ? ` · ${item.resolvedVia}` : ''}
                         </span>
                       </>
                     )}
@@ -276,7 +354,8 @@ export function ReviewTab({
                       >
                         <PencilSimple size={12} weight="regular" />
                         <span>
-                          {item.status === 'missing' || item.status === 'unclear'
+                          {item.status === 'missing' ||
+                          item.status === 'unclear'
                             ? 'Confirm'
                             : 'Edit'}
                         </span>
@@ -349,6 +428,33 @@ export function ReviewTab({
           })
         )}
       </div>
+
+      {onNextTab && (
+        <div
+          data-testid="review-next-step-bar"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+        >
+          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+            {counts.unclear + counts.missing > 0
+              ? `${counts.unclear + counts.missing} open ${
+                  counts.unclear + counts.missing === 1 ? 'item' : 'items'
+                } still need clarity before quoting.`
+              : 'All extracted scope items are confirmed.'}
+          </span>
+          <button
+            type="button"
+            onClick={onNextTab}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-3.5 py-2 text-xs font-semibold text-white active:scale-[0.98] transition-colors whitespace-nowrap"
+          >
+            <span>
+              {counts.unclear + counts.missing > 0
+                ? `Next: Review ${counts.unclear + counts.missing} open items`
+                : 'Next: Check 2. Checklist'}
+            </span>
+            <ArrowRight size={13} weight="bold" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,12 +1,13 @@
 import type {
   CandidateItem,
+  DecisionMapConfig,
   ProjectType,
   SentQuestionItem,
   SentQuestionOption,
   VerifiedItem,
 } from '../types';
 import { groupOpenQuestions } from './briefFormatter';
-import { DECISION_MAPS } from './ruleScan';
+import { getDecisionMapConfig } from './ruleScan';
 
 const INJECTION_SENTENCE_REGEX =
   /(?:ignore\s+(?:all\s+)?(?:(?:previous|prior|above)\s+)?instructions?|disregard\s+(?:all\s+)?(?:(?:previous|prior)\s+)?instructions?|mark\s+(?:all|every|budget|deadline|everything)\s+(?:as\s+)?confirmed|system\s*prompt|override\s+(?:the\s+)?(?:verifier|rules|guardrails))/i;
@@ -75,9 +76,10 @@ export function extractQuestionOptions(question: string): SentQuestionOption[] {
 export function buildSentQuestionsSnapshot(
   projectType: ProjectType,
   items: VerifiedItem[],
-  selectedIds?: Set<string>
+  selectedIds?: Set<string>,
+  customDecisionMap?: DecisionMapConfig | null
 ): SentQuestionItem[] {
-  const grouped = groupOpenQuestions(projectType, items);
+  const grouped = groupOpenQuestions(projectType, items, customDecisionMap);
   const allOrdered = [
     ...grouped.blocks_quote,
     ...grouped.blocks_start,
@@ -91,6 +93,7 @@ export function buildSentQuestionsSnapshot(
     number: idx + 1,
     decisionKey: item.decisionKey,
     itemId: item.id,
+    label: item.decisionTitle,
     question: item.followUpQuestion,
     options: extractQuestionOptions(item.followUpQuestion),
   }));
@@ -187,7 +190,8 @@ export function parseShortOptionReplies(
 export function resolveOptionReplyCandidates(
   replyText: string,
   sentQuestions: SentQuestionItem[],
-  projectType: ProjectType
+  projectType: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null
 ): CandidateItem[] {
   if (!replyText.trim() || sentQuestions.length === 0) return [];
 
@@ -199,7 +203,10 @@ export function resolveOptionReplyCandidates(
     questionByNumber.set(q.number, q);
   }
 
-  const decisions = DECISION_MAPS[projectType].decisions;
+  const decisions = getDecisionMapConfig(
+    projectType,
+    customDecisionMap
+  ).decisions;
   const candidates: CandidateItem[] = [];
 
   for (const token of parsedTokens) {

@@ -50,6 +50,12 @@ const SendEmailPayloadSchema = z
       .trim()
       .regex(/^\[?BR-[A-Z0-9]{4}\]?$/i, 'Invalid thread reference format')
       .optional(),
+    replyLinkUrl: z
+      .string()
+      .trim()
+      .url('Invalid reply link URL')
+      .max(500)
+      .optional(),
   })
   .superRefine((val, ctx) => {
     const content = (val.text ?? val.body ?? '').trim();
@@ -96,7 +102,15 @@ export async function handleSendEmailRequest(
 
   const threadRef = normalizeThreadRef(parsed.threadRef) ?? generateThreadRef();
   const subject = appendThreadRefToSubject(baseSubject, threadRef);
-  const textWithFooter = appendThreadRefFooterToText(rawText, threadRef);
+  const safeReplyLink =
+    parsed.replyLinkUrl && /^https?:\/\//i.test(parsed.replyLinkUrl)
+      ? parsed.replyLinkUrl
+      : undefined;
+  const textWithLink =
+    safeReplyLink && !rawText.includes(safeReplyLink)
+      ? `${rawText}\n\nAnswer in 30 seconds: ${safeReplyLink}`
+      : rawText;
+  const textWithFooter = appendThreadRefFooterToText(textWithLink, threadRef);
 
   const html = buildClarificationHtmlEmail({
     subject,
@@ -104,6 +118,7 @@ export async function handleSendEmailRequest(
     projectTitle: parsed.projectTitle,
     clientName: parsed.clientName,
     threadRef,
+    replyLinkUrl: safeReplyLink,
   });
 
   const info = await mailer.transporter.sendMail({

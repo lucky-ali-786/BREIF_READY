@@ -13,6 +13,8 @@ import {
 interface WhatsAppImportBarProps {
   onImportMessages: (combinedText: string) => void;
   onToast?: (text: string, tone?: 'success' | 'info') => void;
+  compact?: boolean;
+  disabled?: boolean;
 }
 
 const MAX_TXT_FILE_BYTES = 2 * 1024 * 1024;
@@ -20,6 +22,8 @@ const MAX_TXT_FILE_BYTES = 2 * 1024 * 1024;
 export function WhatsAppImportBar({
   onImportMessages,
   onToast,
+  compact = false,
+  disabled = false,
 }: WhatsAppImportBarProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [parsedMessages, setParsedMessages] = useState<ParsedWhatsAppMessage[]>(
@@ -119,7 +123,7 @@ export function WhatsAppImportBar({
     setParsedMessages([]);
     setSenders([]);
     setSelectedClientSender(null);
-    onToast?.('WhatsApp .txt messages loaded into composer', 'success');
+    onToast?.('Chat .txt messages loaded into composer', 'success');
   };
 
   const visiblePreviewMessages =
@@ -128,11 +132,19 @@ export function WhatsAppImportBar({
       : parsedMessages;
 
   return (
-    <div className="space-y-2.5 min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-          Paste a client chat below, or import an exported thread
-        </span>
+    <div className={compact ? 'contents' : 'space-y-2.5 min-w-0'}>
+      <div
+        className={
+          compact
+            ? 'inline-flex shrink-0'
+            : 'flex flex-wrap items-center justify-between gap-2'
+        }
+      >
+        {!compact && (
+          <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            Paste a client chat below, or import an exported thread
+          </span>
+        )}
 
         <div className="shrink-0">
           <input
@@ -146,11 +158,13 @@ export function WhatsAppImportBar({
 
           <button
             type="button"
+            data-testid="import-txt-btn"
+            disabled={disabled}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] active:scale-[0.98] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 active:scale-[0.98] transition-colors whitespace-nowrap"
           >
             <FileText size={13} weight="regular" />
-            <span>Import WhatsApp .txt</span>
+            <span>{compact ? 'Import .txt' : 'Import WhatsApp .txt'}</span>
           </button>
         </div>
       </div>

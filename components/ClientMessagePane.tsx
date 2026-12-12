@@ -19,6 +19,7 @@ import type {
   ActiveEmailThread,
   DeliveryLogEntry,
   IncomingEmailReply,
+  MediaSourceMeta,
   ProjectType,
   SourceChannel,
   VerifiedItem,
@@ -36,6 +37,7 @@ interface ClientMessagePaneProps {
   replyV2Message: string;
   sourceChannel: SourceChannel;
   projectType: ProjectType;
+  mediaSourceMeta?: MediaSourceMeta | null;
   items: VerifiedItem[];
   deliveryLog: DeliveryLogEntry[];
   activeHighlightId: string | null;
@@ -151,6 +153,7 @@ export function ClientMessagePane({
   replyV2Message,
   sourceChannel,
   projectType,
+  mediaSourceMeta,
   items,
   deliveryLog,
   activeHighlightId,
@@ -182,6 +185,7 @@ export function ClientMessagePane({
   const [emailReplyPreview, setEmailReplyPreview] = useState(
     incomingEmailReply?.cleanText ?? ''
   );
+  const [pulsingId, setPulsingId] = useState<string | null>(null);
   const spanRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
@@ -202,6 +206,11 @@ export function ClientMessagePane({
     if (node) {
       node.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    setPulsingId(activeHighlightId);
+    const timer = window.setTimeout(() => {
+      setPulsingId((curr) => (curr === activeHighlightId ? null : curr));
+    }, 950);
+    return () => window.clearTimeout(timer);
   }, [activeHighlightId]);
 
   const initialSegments = useMemo(
@@ -294,6 +303,16 @@ export function ClientMessagePane({
             <span>Click any highlight to inspect</span>
           </div>
 
+          {mediaSourceMeta && (
+            <div className="rounded-lg border border-[#DBEAFE] dark:border-blue-500/30 bg-[#EFF6FF] dark:bg-blue-500/10 px-2.5 py-1.5 font-mono text-[10px] text-[#1D4ED8] dark:text-[#60A5FA] truncate">
+              Source:{' '}
+              {mediaSourceMeta.kind === 'voice'
+                ? 'Voice Note'
+                : 'Chat Screenshot'}{' '}
+              · {mediaSourceMeta.detectedLanguage}
+            </div>
+          )}
+
           {isEditingSource ? (
             <div className="space-y-3 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111C31] p-3.5">
               <label htmlFor="client-message-input" className="sr-only">
@@ -314,7 +333,13 @@ export function ClientMessagePane({
               />
 
               <div className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-2.5">
-                <span className="font-mono text-[11px] tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    rawMessage.length >= 4500
+                      ? 'text-[#B45309] dark:text-amber-400 font-semibold'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
+                  }`}
+                >
                   {rawMessage.length.toLocaleString()} / 5,000
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -344,9 +369,10 @@ export function ClientMessagePane({
               >
                 {initialSegments.map((seg, idx) => {
                   if (!seg.item) {
-                    return <span key={idx}>{seg.text}</span>;
+                    return <span key={`init-txt-${idx}`}>{seg.text}</span>;
                   }
                   const isSelected = activeHighlightId === seg.item.id;
+                  const isPulsing = pulsingId === seg.item.id;
                   const isConfirmed =
                     seg.item.status === 'confirmed' ||
                     seg.item.status === 'confirmed_by_you';
@@ -359,14 +385,16 @@ export function ClientMessagePane({
 
                   return (
                     <button
-                      key={seg.item.id}
+                      key={`init-hl-${seg.item.id}-${idx}`}
                       ref={(el) => {
                         spanRefs.current[seg.item!.id] = el;
                       }}
                       type="button"
                       onClick={() => onHighlightClick(seg.item!.id)}
                       title={seg.item.decisionTitle}
-                      className={`inline rounded px-1 py-0 text-left font-normal transition-colors break-words ${colorClasses}`}
+                      className={`inline rounded px-1 py-0 text-left font-normal transition-colors break-words ${colorClasses} ${
+                        isPulsing ? 'animate-quote-pulse' : ''
+                      }`}
                     >
                       {seg.text}
                     </button>
@@ -424,7 +452,9 @@ export function ClientMessagePane({
                     {entry.method === 'reply_received' ? (
                       <>
                         <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                          Client replied via Email
+                          {entry.channel === 'reply_link'
+                            ? 'Client answered via Reply Link'
+                            : 'Client replied via Email'}
                         </strong>
                         {entry.recipient ? ` · ${entry.recipient}` : ''}
                       </>
@@ -552,11 +582,12 @@ export function ClientMessagePane({
               className="rounded-xl border border-[#A7F3D0] dark:border-emerald-500/30 bg-white dark:bg-[#111C31] p-4 text-[13px] leading-6 text-[#0F172A] dark:text-[#E2E8F0] whitespace-pre-wrap break-words"
             >
               {replySegments.map((seg, idx) => {
-                if (!seg.item) return <span key={idx}>{seg.text}</span>;
+                if (!seg.item) return <span key={`reply-txt-${idx}`}>{seg.text}</span>;
                 const isSelected = activeHighlightId === seg.item.id;
+                const isPulsing = pulsingId === seg.item.id;
                 return (
                   <button
-                    key={seg.item.id}
+                    key={`reply-hl-${seg.item.id}-${idx}`}
                     ref={(el) => {
                       spanRefs.current[seg.item!.id] = el;
                     }}
@@ -566,7 +597,7 @@ export function ClientMessagePane({
                       isSelected
                         ? 'bg-[#DBEAFE] dark:bg-blue-500/25 text-[#0F172A] dark:text-blue-100 border-b-2 border-[#2563EB] dark:border-blue-400'
                         : 'bg-[#ECFDF5] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-300 hover:bg-[#D1FAE5] dark:hover:bg-emerald-500/25'
-                    }`}
+                    } ${isPulsing ? 'animate-quote-pulse' : ''}`}
                   >
                     {seg.text}
                   </button>

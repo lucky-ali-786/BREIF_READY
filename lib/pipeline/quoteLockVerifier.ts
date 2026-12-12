@@ -1,14 +1,17 @@
 import { restoreMaskedQuote } from '../piiMasker';
 import type {
+  BriefChangeLogEntry,
   CandidateItem,
+  DecisionMapConfig,
   DecisionSpec,
   MaskedPiiItem,
   ProjectType,
+  ReplyResolutionSource,
   VagueHit,
   VerificationStatus,
   VerifiedItem,
 } from '../types';
-import { DECISION_MAPS, findVaguenessHits } from './ruleScan';
+import { findVaguenessHits, getDecisionMapConfig } from './ruleScan';
 
 interface NormalizedMap {
   normalized: string;
@@ -101,9 +104,12 @@ export function findVerbatimQuoteOffsets(
 
 function getDecisionSpec(
   projectType: ProjectType,
-  decisionKey: string
+  decisionKey: string,
+  customDecisionMap?: DecisionMapConfig | null
 ): DecisionSpec | undefined {
-  return DECISION_MAPS[projectType].decisions.find((d) => d.key === decisionKey);
+  return getDecisionMapConfig(projectType, customDecisionMap).decisions.find(
+    (d) => d.key === decisionKey
+  );
 }
 
 function getSurroundingClause(text: string, start: number, end: number): string {
@@ -126,6 +132,7 @@ function getSurroundingClause(text: string, start: number, end: number): string 
 export interface VerifyPipelineOptions {
   originalText: string;
   projectType: ProjectType;
+  customDecisionMap?: DecisionMapConfig | null;
   candidates: CandidateItem[];
   vagueHits?: VagueHit[];
   maskedItems?: MaskedPiiItem[];
@@ -139,25 +146,46 @@ export function verifyAndMergeCandidates(
   const {
     originalText,
     projectType,
+    customDecisionMap,
     candidates,
     maskedItems = [],
     source = 'initial',
     includeDecisionCoverage = true,
   } = options;
 
+  const activeMap = getDecisionMapConfig(projectType, customDecisionMap);
   const vagueHits =
-    options.vagueHits ?? findVaguenessHits(originalText, projectType);
+    options.vagueHits ??
+    findVaguenessHits(originalText, projectType, customDecisionMap);
 
   const verified: VerifiedItem[] = [];
   const seenKeys = new Set<string>();
+  const usedIds = new Set<string>();
+
+  const allocateId = (preferred: string): string => {
+    const base = preferred.trim() || 'item';
+    if (!usedIds.has(base)) {
+      usedIds.add(base);
+      return base;
+    }
+    let suffix = 2;
+    while (usedIds.has(`${base}-${suffix}`)) {
+      suffix += 1;
+    }
+    const unique = `${base}-${suffix}`;
+    usedIds.add(unique);
+    return unique;
+  };
 
   for (let i = 0; i < candidates.length; i++) {
     const candidate = candidates[i];
     const decisionSpec =
-      getDecisionSpec(projectType, candidate.decisionKey) ??
-      DECISION_MAPS[projectType].decisions[0];
+      getDecisionSpec(projectType, candidate.decisionKey, customDecisionMap) ??
+      activeMap.decisions[0];
 
-    const normalizedDecisionKey = decisionSpec ? decisionSpec.key : candidate.decisionKey;
+    const normalizedDecisionKey = decisionSpec
+      ? decisionSpec.key
+      : candidate.decisionKey;
     const match = findVerbatimQuoteOffsets(
       originalText,
       candidate.exactQuote,
@@ -226,7 +254,7 @@ export function verifyAndMergeCandidates(
     seenKeys.add(dedupeKey);
 
     verified.push({
-      id: candidate.id || `item-${i + 1}`,
+      id: allocateId(candidate.id || `item-${i + 1}`),
       category: decisionSpec?.category || candidate.category,
       decisionKey: normalizedDecisionKey,
       decisionTitle: decisionSpec?.title || candidate.category,
@@ -259,10 +287,10 @@ export function verifyAndMergeCandidates(
 
   if (includeDecisionCoverage) {
     const representedDecisions = new Set(pruned.map((item) => item.decisionKey));
-    for (const decision of DECISION_MAPS[projectType].decisions) {
+    for (const decision of activeMap.decisions) {
       if (!representedDecisions.has(decision.key)) {
         pruned.push({
-          id: `missing-${decision.key}`,
+          id: allocateId(`missing-${decision.key}`),
           category: decision.category,
           decisionKey: decision.key,
           decisionTitle: decision.title,
@@ -301,13 +329,23 @@ export function verifyAndMergeCandidates(
 export function mergeV2ReplyItems(
   v1Items: VerifiedItem[],
   replyVerifiedItems: VerifiedItem[],
-  projectType: ProjectType
-): { mergedItems: VerifiedItem[]; resolvedCount: number } {
+  projectType: ProjectType,
+  customDecisionMap?: DecisionMapConfig | null,
+  resolvedVia: ReplyResolutionSource = 'Manual Paste'
+): {
+  mergedItems: VerifiedItem[];
+  resolvedCount: number;
+  changeLogEntries: BriefChangeLogEntry[];
+} {
+  const activeMap = getDecisionMapConfig(projectType, customDecisionMap);
   const confirmedReplyByDecision = new Map<string, VerifiedItem>();
   const unclearReplyByDecision = new Map<string, VerifiedItem>();
 
   for (const item of replyVerifiedItems) {
-    if (item.status === 'confirmed' && !confirmedReplyByDecision.has(item.decisionKey)) {
+    if (
+      item.status === 'confirmed' &&
+      !confirmedReplyByDecision.has(item.decisionKey)
+    ) {
       confirmedReplyByDecision.set(item.decisionKey, item);
     } else if (
       item.status === 'unclear' &&
@@ -319,7 +357,9 @@ export function mergeV2ReplyItems(
 
   const nextItems: VerifiedItem[] = [];
   const handledDecisions = new Set<string>();
+  const changeLogEntries: BriefChangeLogEntry[] = [];
   let resolvedCount = 0;
+  const nowIso = new Date().toISOString();
 
   for (const existing of v1Items) {
     const v2Match = confirmedReplyByDecision.get(existing.decisionKey);
@@ -331,12 +371,23 @@ export function mergeV2ReplyItems(
     ) {
       handledDecisions.add(existing.decisionKey);
       resolvedCount += 1;
-      nextItems.push({
+      const mergedItem: VerifiedItem = {
         ...v2Match,
-        id: `v2-${existing.decisionKey}-${Date.now().toString(36)}`,
+        id: `v2-${existing.decisionKey}-${resolvedCount}-${Date.now().toString(36)}`,
         source: 'reply_v2',
         resolvedInV2: true,
+        resolvedVia,
         previousStatusV1: existing.status,
+      };
+      nextItems.push(mergedItem);
+      changeLogEntries.push({
+        decisionKey: existing.decisionKey,
+        label: existing.decisionTitle,
+        previousStatus: existing.status,
+        newStatus: mergedItem.status,
+        quoteProof: mergedItem.exactQuote || mergedItem.summary,
+        resolvedVia,
+        timestamp: nowIso,
       });
       continue;
     }
@@ -352,22 +403,45 @@ export function mergeV2ReplyItems(
   }
 
   const covered = new Set(nextItems.map((item) => item.decisionKey));
-  for (const decision of DECISION_MAPS[projectType].decisions) {
+  for (const decision of activeMap.decisions) {
     if (!covered.has(decision.key)) {
-      nextItems.push({
-        id: `missing-${decision.key}`,
-        category: decision.category,
-        decisionKey: decision.key,
-        decisionTitle: decision.title,
-        urgency: decision.urgency,
-        summary: `${decision.title} not mentioned in client message`,
-        exactQuote: '',
-        status: 'missing',
-        startIndex: null,
-        endIndex: null,
-        source: 'decision_map',
-        followUpQuestion: decision.defaultQuestion,
-      });
+      const v2Match = confirmedReplyByDecision.get(decision.key);
+      if (v2Match) {
+        resolvedCount += 1;
+        const mergedItem: VerifiedItem = {
+          ...v2Match,
+          id: `v2-${decision.key}-${resolvedCount}-${Date.now().toString(36)}`,
+          source: 'reply_v2',
+          resolvedInV2: true,
+          resolvedVia,
+          previousStatusV1: 'missing',
+        };
+        nextItems.push(mergedItem);
+        changeLogEntries.push({
+          decisionKey: decision.key,
+          label: decision.title,
+          previousStatus: 'missing',
+          newStatus: mergedItem.status,
+          quoteProof: mergedItem.exactQuote || mergedItem.summary,
+          resolvedVia,
+          timestamp: nowIso,
+        });
+      } else {
+        nextItems.push({
+          id: `missing-${decision.key}`,
+          category: decision.category,
+          decisionKey: decision.key,
+          decisionTitle: decision.title,
+          urgency: decision.urgency,
+          summary: `${decision.title} not mentioned in client message`,
+          exactQuote: '',
+          status: 'missing',
+          startIndex: null,
+          endIndex: null,
+          source: 'decision_map',
+          followUpQuestion: decision.defaultQuestion,
+        });
+      }
     }
   }
 
@@ -389,14 +463,18 @@ export function mergeV2ReplyItems(
     return urgencyRank[a.urgency] - urgencyRank[b.urgency];
   });
 
-  return { mergedItems: nextItems, resolvedCount };
+  return { mergedItems: nextItems, resolvedCount, changeLogEntries };
 }
 
 export function computeDecisionMapSummary(
   projectType: ProjectType,
-  items: VerifiedItem[]
+  items: VerifiedItem[],
+  customDecisionMap?: DecisionMapConfig | null
 ) {
-  const decisions = DECISION_MAPS[projectType].decisions;
+  const decisions = getDecisionMapConfig(
+    projectType,
+    customDecisionMap
+  ).decisions;
 
   const rows = decisions.map((spec) => {
     const matching = items.filter((item) => item.decisionKey === spec.key);

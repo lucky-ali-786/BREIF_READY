@@ -1,21 +1,29 @@
 'use client';
 
 import {
+  ArrowLeft,
+  ArrowRight,
+  CaretDown,
+  CaretUp,
   Check,
   Copy,
   DownloadSimple,
   FilePdf,
   GitDiff,
   PencilSimple,
+  ShieldWarning,
+  Sparkle,
   X,
 } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
-import { downloadBriefPdf } from '../lib/pdfBriefExport';
 import { formatMarkdownBrief } from '../lib/pipeline/briefFormatter';
 import { computeDecisionMapSummary } from '../lib/pipeline/quoteLockVerifier';
-import { DECISION_MAPS } from '../lib/pipeline/ruleScan';
+import { getDecisionMapConfig } from '../lib/pipeline/ruleScan';
+import { detectScopeRisks } from '../lib/pipeline/scopeRisks';
 import type {
+  BriefChangeLogEntry,
   BriefVersionSnapshot,
+  DecisionMapConfig,
   ProjectType,
   VerifiedItem,
 } from '../lib/types';
@@ -24,44 +32,68 @@ interface FinalBriefTabProps {
   briefTitle: string;
   briefNotes: string;
   projectType: ProjectType;
+  customDecisionMap?: DecisionMapConfig | null;
   version: 'v1' | 'v2';
   items: VerifiedItem[];
   v1Snapshot: BriefVersionSnapshot | null;
+  changeLog?: BriefChangeLogEntry[];
   onChangeTitle: (title: string) => void;
   onChangeNotes: (notes: string) => void;
   onManualConfirmDecision: (decisionKey: string, summary: string) => void;
   onCopySuccess: (message: string) => void;
+  onBackToReplySend?: () => void;
+  onReset?: () => void;
 }
 
 export function FinalBriefTab({
   briefTitle,
   briefNotes,
   projectType,
+  customDecisionMap,
   version,
   items,
   v1Snapshot,
+  changeLog = [],
   onChangeTitle,
   onChangeNotes,
   onManualConfirmDecision,
   onCopySuccess,
+  onBackToReplySend,
+  onReset,
 }: FinalBriefTabProps) {
   const [showDiff, setShowDiff] = useState(false);
+  const [showChangeLog, setShowChangeLog] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [exportingPdf, setExportingPdf] = useState(false);
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draftLine, setDraftLine] = useState('');
 
+  const mapConfig = getDecisionMapConfig(projectType, customDecisionMap);
+
   const currentSummary = useMemo(
-    () => computeDecisionMapSummary(projectType, items),
-    [projectType, items]
+    () => computeDecisionMapSummary(projectType, items, customDecisionMap),
+    [projectType, items, customDecisionMap]
   );
 
   const v1Summary = useMemo(
     () =>
       v1Snapshot
-        ? computeDecisionMapSummary(projectType, v1Snapshot.items)
+        ? computeDecisionMapSummary(
+            projectType,
+            v1Snapshot.items,
+            customDecisionMap
+          )
         : null,
-    [projectType, v1Snapshot]
+    [projectType, v1Snapshot, customDecisionMap]
+  );
+
+  const riskReport = useMemo(
+    () =>
+      detectScopeRisks({
+        projectType,
+        items,
+        customDecisionMap,
+      }),
+    [projectType, items, customDecisionMap]
   );
 
   const markdown = useMemo(
@@ -69,11 +101,21 @@ export function FinalBriefTab({
       formatMarkdownBrief({
         title: briefTitle,
         projectType,
+        customDecisionMap,
         version,
         items,
         notes: briefNotes,
+        changeLog,
       }),
-    [briefTitle, projectType, version, items, briefNotes]
+    [
+      briefTitle,
+      projectType,
+      customDecisionMap,
+      version,
+      items,
+      briefNotes,
+      changeLog,
+    ]
   );
 
   const handleCopyMarkdown = async () => {
@@ -95,34 +137,23 @@ export function FinalBriefTab({
   };
 
   const handleDownloadMd = () => {
+    const safeSlug = projectType.replace(/[^a-z0-9_-]/gi, '-');
     const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `briefready-${projectType}-${version}.md`;
+    a.download = `briefready-${safeSlug}-${version}.md`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    onCopySuccess(`Downloaded briefready-${projectType}-${version}.md`);
+    onCopySuccess(`Downloaded briefready-${safeSlug}-${version}.md`);
   };
 
-  const handleDownloadPdf = () => {
-    if (exportingPdf) return;
-    setExportingPdf(true);
-    try {
-      const { filename } = downloadBriefPdf({
-        title: briefTitle,
-        projectType,
-        version,
-        items,
-        notes: briefNotes,
-      });
-      onCopySuccess(`Exported ${filename}`);
-    } catch {
-      onCopySuccess('Could not generate PDF — please try again');
-    } finally {
-      setExportingPdf(false);
+  const handleExportScopePdf = () => {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') {
+      onCopySuccess('Opening clean A4 Scope Agreement PDF view...');
+      window.print();
     }
   };
 
@@ -134,24 +165,65 @@ export function FinalBriefTab({
     setDraftLine('');
   };
 
+  if (items.length === 0) {
+    return (
+      <div
+        data-testid="empty-brief-state"
+        className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-8 text-center space-y-3"
+      >
+        <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+          No project brief ready yet
+        </p>
+        <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto leading-relaxed">
+          No client message has been analyzed in this workspace yet. Paste a
+          chat, upload a voice note, or load a sample project to build your
+          sign-off brief.
+        </p>
+        {onReset && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] px-4 py-2 text-xs font-semibold text-white transition-colors"
+          >
+            <span>Start a new brief</span>
+            <ArrowRight size={13} weight="bold" />
+          </button>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 min-w-0 t-panel-switch">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <label htmlFor="brief-title-input" className="sr-only">
-            Brief title
-          </label>
-          <input
-            id="brief-title-input"
-            type="text"
-            value={briefTitle}
-            onChange={(e) => onChangeTitle(e.target.value)}
-            placeholder={`${DECISION_MAPS[projectType].label} Project Brief`}
-            className="w-full max-w-xs rounded-lg border border-transparent bg-transparent px-1 py-1 text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#E2E8F0] dark:hover:border-[#334155] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-[#F8FAFC] dark:focus:bg-[#111C31] focus:px-2.5 focus:outline-none transition-all"
-          />
-          <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
-            {version === 'v2' ? 'Draft 2' : 'Draft 1'}
-          </span>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <label htmlFor="brief-title-input" className="sr-only">
+              Brief title
+            </label>
+            <input
+              id="brief-title-input"
+              type="text"
+              size={Math.min(Math.max(briefTitle.length + 1, 14), 34)}
+              value={briefTitle}
+              onChange={(e) => onChangeTitle(e.target.value)}
+              placeholder={`${mapConfig.label} Project Brief`}
+              className="w-auto min-w-[140px] max-w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#E2E8F0] dark:hover:border-[#334155] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-[#F8FAFC] dark:focus:bg-[#111C31] focus:px-2.5 focus:outline-none transition-all"
+            />
+            <span className="inline-flex items-center rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1] whitespace-nowrap shrink-0">
+              {version === 'v2' ? 'Draft 2' : 'Draft 1'}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            data-testid="export-pdf-btn"
+            onClick={handleExportScopePdf}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
+          >
+            <FilePdf size={14} weight="duotone" />
+            <span>Export Scope PDF</span>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
@@ -172,11 +244,12 @@ export function FinalBriefTab({
 
           <button
             type="button"
+            data-testid="download-md-btn"
             onClick={handleDownloadMd}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             <DownloadSimple size={14} weight="regular" />
-            <span>Export .md</span>
+            <span>Download Markdown (.md)</span>
           </button>
 
           <button
@@ -191,19 +264,115 @@ export function FinalBriefTab({
             )}
             <span>{copied ? 'Copied' : 'Copy Markdown'}</span>
           </button>
-
-          <button
-            type="button"
-            data-testid="export-pdf-btn"
-            onClick={handleDownloadPdf}
-            disabled={exportingPdf}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-3.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
-          >
-            <FilePdf size={14} weight="duotone" />
-            <span>{exportingPdf ? 'Exporting...' : 'Export PDF'}</span>
-          </button>
         </div>
       </div>
+
+      {changeLog.length > 0 && (
+        <section
+          data-testid="brief-changelog-card"
+          className="rounded-2xl border border-[#A7F3D0] dark:border-emerald-500/30 bg-[#ECFDF5]/60 dark:bg-emerald-500/10 overflow-hidden"
+        >
+          <button
+            type="button"
+            onClick={() => setShowChangeLog((prev) => !prev)}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          >
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#065F46] dark:text-emerald-300">
+              <Sparkle size={14} weight="fill" />
+              <span>
+                What Changed (v1 → v2) · {changeLog.length}{' '}
+                {changeLog.length === 1 ? 'item' : 'items'} resolved
+              </span>
+            </div>
+            {showChangeLog ? (
+              <CaretUp size={14} className="text-[#047857]" />
+            ) : (
+              <CaretDown size={14} className="text-[#047857]" />
+            )}
+          </button>
+
+          {showChangeLog && (
+            <div className="divide-y divide-[#A7F3D0]/70 dark:divide-emerald-500/20 border-t border-[#A7F3D0]/70 dark:border-emerald-500/20 bg-white/80 dark:bg-[#0F172A]/60 px-4 py-2">
+              {changeLog.map((entry, idx) => (
+                <div
+                  key={`${entry.decisionKey}-${idx}`}
+                  className="py-2.5 space-y-1 text-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                      {entry.label}:{' '}
+                      <span className="text-[#64748B] font-normal">
+                        {entry.previousStatus}
+                      </span>{' '}
+                      →{' '}
+                      <span className="text-[#047857] dark:text-emerald-400">
+                        {entry.newStatus}
+                      </span>
+                    </span>
+                    <span className="rounded-md bg-[#ECFDF5] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] font-medium text-[#047857] dark:text-emerald-300">
+                      {entry.resolvedVia}
+                    </span>
+                  </div>
+                  {entry.quoteProof && (
+                    <p className="text-[11px] italic text-[#475569] dark:text-[#94A3B8]">
+                      &ldquo;{entry.quoteProof}&rdquo;
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {riskReport.alerts.length > 0 && (
+        <section
+          data-testid="scope-risks-panel"
+          className="rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-[#FFFBEB]/70 dark:bg-amber-500/10 p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#92400E] dark:text-amber-300">
+              <ShieldWarning size={16} weight="duotone" />
+              <span>
+                Scope-Creep Risk Alerts ({riskReport.alerts.length})
+              </span>
+            </div>
+            <span className="font-mono text-[10px] text-[#B45309] dark:text-amber-400">
+              Scope checks
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {riskReport.alerts.map((alert) => (
+              <div
+                key={alert.id}
+                className="rounded-xl border border-amber-200/80 dark:border-amber-500/25 bg-white dark:bg-[#111C31] px-3 py-2.5 space-y-1 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    {alert.title}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] uppercase font-semibold ${
+                      alert.severity === 'high'
+                        ? 'text-[#B45309] dark:text-amber-400'
+                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                    }`}
+                  >
+                    {alert.severity}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                  {alert.detail}
+                </p>
+                <p className="text-[11px] text-[#1D4ED8] dark:text-[#60A5FA] leading-relaxed">
+                  Boundary clause: {alert.boundaryClause}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {showDiff && v1Summary ? (
         <div
@@ -403,9 +572,37 @@ export function FinalBriefTab({
           value={briefNotes}
           onChange={(e) => onChangeNotes(e.target.value)}
           rows={3}
-          placeholder="Add payment terms, milestones, or handover notes to include in your export..."
+          placeholder="Add payment terms, milestones, or handover notes to include in your Scope PDF & Markdown export..."
           className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-3 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none resize-y break-words"
         />
+      </div>
+
+      <div
+        data-testid="brief-next-step-bar"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+      >
+        {onBackToReplySend ? (
+          <button
+            type="button"
+            onClick={onBackToReplySend}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft size={13} weight="bold" />
+            <span>Back to 3. Reply &amp; Send</span>
+          </button>
+        ) : (
+          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+            Ready to share with your client.
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={handleExportScopePdf}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-3.5 py-2 text-xs font-semibold text-white active:scale-[0.98] transition-colors whitespace-nowrap"
+        >
+          <FilePdf size={14} weight="duotone" />
+          <span>Preview &amp; Export Scope PDF</span>
+        </button>
       </div>
     </div>
   );

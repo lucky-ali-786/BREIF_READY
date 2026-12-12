@@ -1,17 +1,29 @@
 'use client';
 
-import { Check, Crosshair, PencilSimple, X } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  Check,
+  Crosshair,
+  PencilSimple,
+  X,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { computeDecisionMapSummary } from '../lib/pipeline/quoteLockVerifier';
-import { DECISION_MAPS } from '../lib/pipeline/ruleScan';
-import type { ProjectType, VerifiedItem } from '../lib/types';
+import { getDecisionMapConfig } from '../lib/pipeline/ruleScan';
+import type {
+  DecisionMapConfig,
+  ProjectType,
+  VerifiedItem,
+} from '../lib/types';
 
 interface DecisionMapTabProps {
   projectType: ProjectType;
+  customDecisionMap?: DecisionMapConfig | null;
   items: VerifiedItem[];
   focusedDecisionKey: string | null;
   onSelectHighlight: (item: VerifiedItem) => void;
   onManualConfirmDecision: (decisionKey: string, summary: string) => void;
+  onNextTab?: () => void;
 }
 
 const URGENCY_LABEL = {
@@ -31,12 +43,19 @@ const URGENCY_LABEL = {
 
 export function DecisionMapTab({
   projectType,
+  customDecisionMap,
   items,
   focusedDecisionKey,
   onSelectHighlight,
   onManualConfirmDecision,
+  onNextTab,
 }: DecisionMapTabProps) {
-  const summary = computeDecisionMapSummary(projectType, items);
+  const mapConfig = getDecisionMapConfig(projectType, customDecisionMap);
+  const summary = computeDecisionMapSummary(
+    projectType,
+    items,
+    customDecisionMap
+  );
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draftValue, setDraftValue] = useState('');
 
@@ -53,7 +72,7 @@ export function DecisionMapTab({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
-            {DECISION_MAPS[projectType].label} checklist
+            {mapConfig.label} checklist
           </h2>
           <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
             Key scope decisions to lock down before quoting and starting work.
@@ -227,6 +246,35 @@ export function DecisionMapTab({
           );
         })}
       </div>
+
+      {onNextTab && (
+        <div
+          data-testid="checklist-next-step-bar"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+        >
+          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+            {summary.totalCount - summary.settledCount > 0
+              ? `${summary.totalCount - summary.settledCount} open ${
+                  summary.totalCount - summary.settledCount === 1
+                    ? 'decision'
+                    : 'decisions'
+                } left to confirm with your client.`
+              : 'Every checklist item is locked in.'}
+          </span>
+          <button
+            type="button"
+            onClick={onNextTab}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-3.5 py-2 text-xs font-semibold text-white active:scale-[0.98] transition-colors whitespace-nowrap"
+          >
+            <span>
+              {summary.totalCount - summary.settledCount > 0
+                ? 'Next: Send 30s reply link'
+                : 'Next: Go to 3. Reply & Send'}
+            </span>
+            <ArrowRight size={13} weight="bold" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

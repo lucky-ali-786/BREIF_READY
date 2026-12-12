@@ -57,7 +57,7 @@
     "phrase": "kam budget",
     "category": "budget",
     "riskExplanation": "Indicates cost constraints without specifying a target amount or phased MVP cutoffs.",
-    "suggestedQuestion": "What ballpark budget range should we design around for Phase 1?"
+    "suggestedQuestion": "What ballpark budget range should we design around for the first launch?"
   },
   {
     "phrase": "make it like zomato",
@@ -129,7 +129,7 @@
     "phrase": "basic",
     "category": "scope",
     "riskExplanation": "'Basic' leaves feature depth ambiguous—one person's basic form is another's automated CRM.",
-    "suggestedQuestion": "Which exact features are must-haves for the 'basic' v1 launch, and what can wait for Phase 2?"
+    "suggestedQuestion": "Which exact features are must-haves for the 'basic' v1 launch, and what can wait for later updates?"
   },
   {
     "phrase": "minimal",
