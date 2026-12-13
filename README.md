@@ -4,18 +4,18 @@
 
 **Turn messy English & Hinglish client chats, voice notes, and screenshots into verified project briefs.**
 
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-1D4ED8?style=for-the-badge&logo=vercel&logoColor=white)](https://brief-ready-nine-olive.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Google Gemini](https://img.shields.io/badge/Gemini%20API-Multimodal%20%26%20Extraction-1D4ED8?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20Operational-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Vitest](https://img.shields.io/badge/Tests-Vitest%209%20Suites-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](./TESTING.md)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
-[![Documentation](https://img.shields.io/badge/Docs-Technical%20PDF-2563EB?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)
+[![Documentation](https://img.shields.io/badge/Docs-Technical%20PDF%20V2.0-2563EB?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1F5Kp7cv8V7lbm8gu99T-PEt68J4URS4L/view)
 
 > **Core Philosophy:** *"AI proposes, deterministic code decides, and the human remains the author."*
 
-📖 **[Technical Documentation (PDF)](https://drive.google.com/file/d/1F5Kp7cv8V7lbm8gu99T-PEt68J4URS4L/view?usp=sharing)** · 🧪 **[Testing & Verification Guide (`TESTING.md`)](./TESTING.md)**
+🚀 **[Open Live App](https://brief-ready-nine-olive.vercel.app)** · 📖 **[Technical Documentation PDF (V2.0)](https://drive.google.com/file/d/1F5Kp7cv8V7lbm8gu99T-PEt68J4URS4L/view)** · 🧪 **[Testing & Verification Guide (`TESTING.md`)](./TESTING.md)**
 
 </div>
 
@@ -55,9 +55,9 @@ Starting work from a message like this usually leads to confusion, unpaid extra 
 
 ## 📚 Technical Documentation
 
-For a complete walkthrough of the system design, pipeline flow, security model, UI layout, and deployment setup:
+For a complete walkthrough of the system design, Round 3 improvements, pipeline flow, security model, testing matrix, and roadmap:
 
-- 📄 **[BriefReady: Complete Technical Documentation & Architecture (PDF)](https://drive.google.com/file/d/1sRC1ZdyBnneonZWfo64dwt9Ps-Z2PD5f/view?usp=sharing)**
+- 📄 **[BriefReady: Complete Technical Documentation & Architecture V2.0 (PDF)](https://drive.google.com/file/d/1F5Kp7cv8V7lbm8gu99T-PEt68J4URS4L/view)**
 - 🧪 **[Automated & Manual Verification Guide (`TESTING.md`)](./TESTING.md)**
 
 ---
@@ -162,7 +162,7 @@ For a complete walkthrough of the system design, pipeline flow, security model, 
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend & Framework** | Next.js (App Router), React, TypeScript, Tailwind CSS v4 |
-| **Design & Icons** | Bluish-and-white Swiss UI (`#F8FAFC`, `#1D4ED8`), `Plus Jakarta Sans`, `IBM Plex Mono`, `@phosphor-icons/react` |
+| **Design & Typography** | Bluish-and-white Swiss UI (`#F8FAFC`, `#1D4ED8`), `Newsreader` (editorial headings), `Plus Jakarta Sans` (UI/body), `IBM Plex Mono` (metadata), `@phosphor-icons/react` |
 | **AI & Multimodal** | Google Gemini API (`@google/genai`) for extraction + audio/image transcription, Zod, `chrono-node`, `DOMPurify`, Browser `MediaRecorder` |
 | **Operational Store & Limits** | MongoDB Atlas (TTL `reply_sessions` + `RateLimiterMongo` via `rate-limiter-flexible`, with automatic in-memory fallback) |
 | **Email & Reply Sync** | Nodemailer (Gmail SMTP App Password), `imapflow`, `mailparser` |
@@ -174,7 +174,7 @@ For a complete walkthrough of the system design, pipeline flow, security model, 
 ## 📁 Project Structure
 
 ```text
-briefready/
+BREIF_READY/
 ├── app/
 │   ├── api/
 │   │   ├── extract/route.ts             # Stage 02-04 extraction & guardrail API
@@ -187,7 +187,7 @@ briefready/
 │   │   └── whatsapp/                    # Optional Meta Cloud API & webhook routes
 │   ├── reply/[code]/page.tsx            # Standalone mobile-first 30s client reply page
 │   ├── globals.css                      # Theme tokens + A4 @media print rules
-│   ├── layout.tsx                       # Fonts & metadata
+│   ├── layout.tsx                       # Fonts (Newsreader, Plus Jakarta Sans, IBM Plex Mono)
 │   └── page.tsx                         # Main workspace entry
 ├── components/
 │   ├── BriefReadyWorkspace.tsx          # 4-step split workspace & sidebar controller
@@ -238,8 +238,8 @@ briefready/
 ### 1️⃣ Clone and Install
 
 ```bash
-git clone [https://github.com/lucky-ali-786/briefready.git](https://github.com/lucky-ali-786/briefready.git)
-cd briefready
+git clone https://github.com/lucky-ali-786/BREIF_READY.git
+cd BREIF_READY
 npm install
 ```
 
@@ -318,7 +318,7 @@ Then generate a **30-Second Reply Link**, click **Open Client View (Test)**, tap
 
 1. Push your repository to GitHub.
 2. Import the repository in the [Vercel Dashboard](https://vercel.com/).
-3. Add your environment variables under **Project Settings → Environment Variables** (enter raw values without surrounding quotes, and set `NEXT_PUBLIC_APP_URL` to your deployed `https://...vercel.app` URL with no trailing slash).
+3. Add your environment variables under **Project Settings → Environment Variables** (enter raw values without surrounding quotes, and set `NEXT_PUBLIC_APP_URL` to `https://brief-ready-nine-olive.vercel.app` with no trailing slash).
 4. In MongoDB Atlas **Network Access**, allow `0.0.0.0/0` so Vercel serverless functions can reach your cluster.
 5. Click **Deploy** (redeploy once if you update `NEXT_PUBLIC_APP_URL` after the first build).
 
