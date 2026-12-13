@@ -230,16 +230,16 @@ export function TemplateBuilderModal({
       data-testid="template-builder-modal"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 dark:bg-black/70 p-4 backdrop-blur-xs"
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] shadow-2xl">
-        <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#1E293B] px-5 py-4">
+      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#0E0E12] shadow-2xl">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#23232C] px-5 py-4">
           <div>
             <h2
               id="template-builder-title"
-              className="text-base font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]"
+              className="font-heading text-xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]"
             >
               Custom checklist templates
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
               Use a 1-click starter or build your own service checklist. Saved
               locally in your browser.
             </p>
@@ -248,7 +248,7 @@ export function TemplateBuilderModal({
             type="button"
             onClick={onClose}
             aria-label="Close custom template builder"
-            className="rounded-lg p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-white"
+            className="rounded-lg p-1.5 text-[#64748B] dark:text-[#9A9AA6] hover:bg-[#F1F5F9] dark:hover:bg-[#22222B] hover:text-[#0F172A] dark:hover:text-white"
           >
             <X size={16} weight="bold" />
           </button>
@@ -257,7 +257,7 @@ export function TemplateBuilderModal({
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+              <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                 1-Click starter templates
               </span>
               <div>
@@ -271,7 +271,7 @@ export function TemplateBuilderModal({
                 <button
                   type="button"
                   onClick={() => importInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-2.5 py-1.5 text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-2.5 py-1.5 text-[11px] font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8]"
                 >
                   <UploadSimple size={13} weight="regular" />
                   <span>Import JSON</span>
@@ -283,13 +283,13 @@ export function TemplateBuilderModal({
               {CUSTOM_TEMPLATE_STARTERS.map((starter) => (
                 <div
                   key={starter.presetId}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111C31] p-3.5"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#131318] p-3.5"
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                       {starter.name}
                     </p>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-snug">
+                    <p className="text-[11px] text-[#64748B] dark:text-[#9A9AA6] leading-snug">
                       {starter.decisions.length} checklist items ·{' '}
                       {starter.description}
                     </p>
@@ -309,21 +309,21 @@ export function TemplateBuilderModal({
           </div>
 
           {templates.length > 0 && (
-            <div className="space-y-2 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-5">
-              <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+            <div className="space-y-2 border-t border-[#E2E8F0] dark:border-[#23232C] pt-5">
+              <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                 Your saved templates ({templates.length})
               </p>
-              <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B]">
+              <div className="divide-y divide-[#E2E8F0] dark:divide-[#23232C] rounded-xl border border-[#E2E8F0] dark:border-[#23232C]">
                 {templates.map((tpl) => (
                   <div
                     key={tpl.id}
                     className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
+                      <p className="font-semibold text-[#0F172A] dark:text-[#F4F4F6] truncate">
                         {tpl.name}
                       </p>
-                      <p className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                      <p className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                         {tpl.decisions.length} checklist items
                       </p>
                     </div>
@@ -331,7 +331,7 @@ export function TemplateBuilderModal({
                       <button
                         type="button"
                         onClick={() => handleExportTemplate(tpl)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#334155] px-2 py-1 text-[11px] text-[#475569] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] px-2 py-1 text-[11px] text-[#475569] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8]"
                       >
                         <DownloadSimple size={12} weight="regular" />
                         <span>JSON</span>
@@ -339,7 +339,7 @@ export function TemplateBuilderModal({
                       <button
                         type="button"
                         onClick={() => loadTemplateForEdit(tpl)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#334155] px-2 py-1 text-[11px] text-[#475569] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] px-2 py-1 text-[11px] text-[#475569] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8]"
                       >
                         <PencilSimple size={12} weight="regular" />
                         <span>Edit</span>
@@ -348,7 +348,7 @@ export function TemplateBuilderModal({
                         type="button"
                         onClick={() => handleDeleteTemplate(tpl)}
                         aria-label={`Delete ${tpl.name}`}
-                        className="inline-flex items-center rounded-md border border-[#E2E8F0] dark:border-[#334155] p-1 text-[#64748B] hover:border-red-300 hover:text-red-600"
+                        className="inline-flex items-center rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] p-1 text-[#64748B] hover:border-red-300 hover:text-red-600"
                       >
                         <Trash size={12} weight="regular" />
                       </button>
@@ -361,10 +361,10 @@ export function TemplateBuilderModal({
 
           <form
             onSubmit={handleSaveForm}
-            className="space-y-4 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-5"
+            className="space-y-4 border-t border-[#E2E8F0] dark:border-[#23232C] pt-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+              <h3 className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                 {editingId ? 'Edit custom template' : 'Create new template'}
               </h3>
               {editingId && (
@@ -382,7 +382,7 @@ export function TemplateBuilderModal({
               <div className="space-y-1">
                 <label
                   htmlFor="custom-tpl-name"
-                  className="block text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1]"
+                  className="block text-[11px] font-medium text-[#334155] dark:text-[#D4D4DC]"
                 >
                   Template name
                 </label>
@@ -392,13 +392,13 @@ export function TemplateBuilderModal({
                   value={name}
                   onChange={(e) => setName(e.target.value.slice(0, 60))}
                   placeholder="e.g. SEO Audit, Social Media Retainer"
-                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:bg-white dark:focus:bg-[#162033] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none"
                 />
               </div>
               <div className="space-y-1">
                 <label
                   htmlFor="custom-tpl-desc"
-                  className="block text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1]"
+                  className="block text-[11px] font-medium text-[#334155] dark:text-[#D4D4DC]"
                 >
                   Short description (optional)
                 </label>
@@ -408,14 +408,14 @@ export function TemplateBuilderModal({
                   value={description}
                   onChange={(e) => setDescription(e.target.value.slice(0, 200))}
                   placeholder="Key decisions required before quoting"
-                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:bg-white dark:focus:bg-[#162033] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                <span className="text-[11px] font-medium text-[#334155] dark:text-[#D4D4DC]">
                   Checklist items (minimum 2)
                 </span>
                 <button
@@ -423,7 +423,7 @@ export function TemplateBuilderModal({
                   onClick={() =>
                     setRows((prev) => [...prev, makeBlankRow(prev.length)])
                   }
-                  className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] dark:border-[#334155] px-2 py-1 text-[11px] font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] dark:border-[#2E2E3A] px-2 py-1 text-[11px] font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15"
                 >
                   <Plus size={12} weight="bold" />
                   <span>Add item</span>
@@ -434,7 +434,7 @@ export function TemplateBuilderModal({
                 {rows.map((row, idx) => (
                   <div
                     key={row.rowId}
-                    className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111C31] p-3 space-y-2"
+                    className="rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#131318] p-3 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[10px] font-semibold text-[#64748B]">
@@ -468,7 +468,7 @@ export function TemplateBuilderModal({
                           })
                         }
                         placeholder="Item title (e.g. Monthly deliverables)"
-                        className="rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
+                        className="rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -481,7 +481,7 @@ export function TemplateBuilderModal({
                           })
                         }
                         placeholder="key_name (unique)"
-                        className="rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2.5 py-1.5 font-mono text-[11px] text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
+                        className="rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2.5 py-1.5 font-mono text-[11px] text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:outline-none"
                       />
                       <select
                         value={row.urgency}
@@ -490,7 +490,7 @@ export function TemplateBuilderModal({
                             urgency: e.target.value as DecisionSpec['urgency'],
                           })
                         }
-                        className="rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
+                        className="rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:outline-none"
                       >
                         <option value="blocks_quote">Before quoting</option>
                         <option value="blocks_start">Before starting</option>
@@ -506,7 +506,7 @@ export function TemplateBuilderModal({
                         })
                       }
                       placeholder="Follow-up question with a) / b) choices (optional)"
-                      className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
+                      className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] focus:outline-none"
                     />
                   </div>
                 ))}
@@ -528,7 +528,7 @@ export function TemplateBuilderModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-[#E2E8F0] dark:border-[#334155] px-3.5 py-2 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]"
+                className="rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] px-3.5 py-2 text-xs font-medium text-[#475569] dark:text-[#D4D4DC]"
               >
                 Close
               </button>

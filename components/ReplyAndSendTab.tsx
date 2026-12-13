@@ -109,7 +109,7 @@ const BUCKET_META: Record<
   can_wait: {
     title: 'Can wait',
     subtitle: 'Safe to settle during kickoff or proposal sign-off.',
-    accent: 'text-[#64748B] dark:text-[#94A3B8]',
+    accent: 'text-[#64748B] dark:text-[#9A9AA6]',
   },
 };
 
@@ -614,16 +614,16 @@ export function ReplyAndSendTab({
     <div className="space-y-7 min-w-0 t-panel-switch">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
+          <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]">
             Reply &amp; Send
           </h2>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
             Send a 30-second client reply link or formatted follow-up via
             WhatsApp or Email.
           </p>
         </div>
 
-        <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8] tabular-nums whitespace-nowrap">
+        <span className="font-mono text-xs text-[#475569] dark:text-[#9A9AA6] tabular-nums whitespace-nowrap">
           {selectedCount} of {allOpenItems.length} selected
         </span>
       </div>
@@ -633,13 +633,13 @@ export function ReplyAndSendTab({
           data-testid="all-questions-settled-banner"
           className="rounded-2xl border border-[#A7F3D0] dark:border-emerald-500/30 bg-[#ECFDF5] dark:bg-emerald-500/10 p-6 text-center space-y-3"
         >
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-[#0F172A] text-[#047857] dark:text-emerald-400 border border-[#A7F3D0] dark:border-emerald-500/30">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-[#0E0E12] text-[#047857] dark:text-emerald-400 border border-[#A7F3D0] dark:border-emerald-500/30">
             <CheckCircle size={22} weight="duotone" />
           </div>
           <div className="space-y-1">
-            <p className="text-sm font-bold text-[#065F46] dark:text-emerald-300">
+            <h3 className="font-heading text-xl font-medium tracking-[-0.02em] leading-[1.12] text-[#065F46] dark:text-emerald-300">
               All checklist decisions are settled
-            </p>
+            </h3>
             <p className="text-xs text-[#047857] dark:text-emerald-200/80">
               No follow-up questions are blocking your quote. You can export the
               client-ready Scope Agreement PDF now.
@@ -657,15 +657,15 @@ export function ReplyAndSendTab({
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#DBEAFE] dark:border-blue-500/30 bg-[#F8FAFC] dark:bg-[#0F172A] p-4 space-y-3.5">
+        <div className="rounded-2xl border border-[#DBEAFE] dark:border-blue-500/30 bg-[#F8FAFC] dark:bg-[#0E0E12] p-4 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+            <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
               <input
                 type="checkbox"
                 data-testid="toggle-reply-link"
                 checked={includeReplyLink}
                 onChange={(e) => setIncludeReplyLink(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#1D4ED8] focus:ring-[#2563EB]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-[#3A3A48] text-[#1D4ED8] focus:ring-[#2563EB]"
               />
               <span>Include Interactive 30-Second Reply Link</span>
             </label>
@@ -689,7 +689,7 @@ export function ReplyAndSendTab({
           </div>
 
           {includeReplyLink && !activeReplyLink && (
-            <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-[11px] text-[#475569] dark:text-[#9A9AA6] leading-relaxed">
               Clients tap a/b choices on mobile in 30 seconds — no login needed,
               and their answers update your brief to Draft 2 automatically.
             </p>
@@ -698,7 +698,7 @@ export function ReplyAndSendTab({
           {activeReplyLink && (
             <div
               data-testid="active-reply-link-card"
-              className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] p-3.5 space-y-3"
+              className="rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] p-3.5 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
@@ -711,20 +711,20 @@ export function ReplyAndSendTab({
                           : 'bg-[#2563EB]'
                     }`}
                   />
-                  <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                     {activeReplyLink.status === 'answered'
                       ? 'Client Reply Link Answered'
                       : activeReplyLink.status === 'expired'
                         ? 'Client Reply Link Expired'
                         : 'Client Reply Link Active'}
                   </span>
-                  <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                     {activeReplyLink.code}
                   </span>
                 </div>
 
                 {activeReplyLink.status === 'pending' && (
-                  <span className="font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="font-mono text-[10px] text-[#64748B] dark:text-[#9A9AA6]">
                     Valid for 24h · Auto-checking
                   </span>
                 )}
@@ -741,7 +741,7 @@ export function ReplyAndSendTab({
                       'link'
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#0E0E12] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap"
                 >
                   {copiedLink ? (
                     <Check
@@ -771,7 +771,7 @@ export function ReplyAndSendTab({
                   data-testid="check-reply-link-btn"
                   onClick={onCheckReplyLink}
                   disabled={checkingReplyLink}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8] disabled:opacity-50 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8] disabled:opacity-50 whitespace-nowrap"
                 >
                   <ArrowsClockwise
                     size={13}
@@ -811,7 +811,7 @@ export function ReplyAndSendTab({
                   {activeReplyLink.applied ? (
                     <span
                       data-testid="reply-link-applied-badge"
-                      className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-[#0F172A] border border-[#A7F3D0] dark:border-emerald-500/30 px-2.5 py-1.5 text-xs font-semibold text-[#047857] dark:text-emerald-400 whitespace-nowrap"
+                      className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-[#0E0E12] border border-[#A7F3D0] dark:border-emerald-500/30 px-2.5 py-1.5 text-xs font-semibold text-[#047857] dark:text-emerald-400 whitespace-nowrap"
                     >
                       <Check size={13} weight="bold" />
                       <span>Applied to Brief v2</span>
@@ -841,7 +841,7 @@ export function ReplyAndSendTab({
 
       {allOpenItems.length > 0 && (
         <div className="space-y-5">
-          <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+          <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#23232C]">
             <div className="flex items-center gap-6">
               {(
                 [
@@ -864,7 +864,7 @@ export function ReplyAndSendTab({
                     className={`inline-flex items-center gap-1.5 border-b-2 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap -mb-px ${
                       active
                         ? 'border-[#1D4ED8] dark:border-[#60A5FA] text-[#1D4ED8] dark:text-[#60A5FA]'
-                        : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                        : 'border-transparent text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                     }`}
                   >
                     <Icon size={14} weight="regular" />
@@ -879,7 +879,7 @@ export function ReplyAndSendTab({
                 type="button"
                 onClick={onOpenWhatsAppModal}
                 data-testid="workspace-whatsapp-status"
-                className="hidden sm:inline-flex items-center gap-1.5 mb-2 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-2 py-0.5 text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 mb-2 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-2 py-0.5 text-[11px] font-medium text-[#475569] dark:text-[#D4D4DC] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
               >
                 <WhatsappLogo
                   size={12}
@@ -905,19 +905,19 @@ export function ReplyAndSendTab({
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="wa-recipient-input"
-                    className="block text-xs font-medium text-[#334155] dark:text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#334155] dark:text-[#D4D4DC]"
                   >
                     Client Phone Number{' '}
-                    <span className="font-normal text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="font-normal text-[#64748B] dark:text-[#9A9AA6]">
                       (Optional)
                     </span>
                   </label>
                   {normalizedPhone ? (
-                    <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                    <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6] tabular-nums">
                       +{normalizedPhone}
                     </span>
                   ) : (
-                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                       Leave blank to pick contact in WhatsApp
                     </span>
                   )}
@@ -934,7 +934,7 @@ export function ReplyAndSendTab({
                       onChangeClientPhone(nextInfo.normalizedPhone || '');
                     }}
                     placeholder="+91 98765 43210 (optional)"
-                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 pr-8 font-mono text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 pr-8 font-mono text-xs text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none"
                   />
                   {whatsAppPhone && (
                     <button
@@ -944,7 +944,7 @@ export function ReplyAndSendTab({
                         onChangeClientPhone('');
                       }}
                       aria-label="Clear client phone number"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-white transition-colors"
                     >
                       <X size={13} weight="regular" />
                     </button>
@@ -962,7 +962,7 @@ export function ReplyAndSendTab({
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="wa-body-input"
-                    className="text-xs font-medium text-[#334155] dark:text-[#CBD5E1]"
+                    className="text-xs font-medium text-[#334155] dark:text-[#D4D4DC]"
                   >
                     Message draft
                   </label>
@@ -970,7 +970,7 @@ export function ReplyAndSendTab({
                     className={`font-mono text-[11px] tabular-nums ${
                       waLinkInfo.isTooLong
                         ? 'text-[#B45309] dark:text-amber-400 font-medium'
-                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6]'
                     }`}
                   >
                     {whatsAppBody.length} / 2,000
@@ -981,7 +981,7 @@ export function ReplyAndSendTab({
                   value={whatsAppBody}
                   onChange={(e) => setWhatsAppBody(e.target.value.slice(0, 2000))}
                   rows={7}
-                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-3.5 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none resize-y break-words"
+                  className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-3.5 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none resize-y break-words"
                 />
                 {waLinkInfo.isTooLong && (
                   <p
@@ -1092,7 +1092,7 @@ export function ReplyAndSendTab({
                         timestamp: new Date().toISOString(),
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3.5 py-2 text-xs font-medium text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] active:scale-[0.98] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3.5 py-2 text-xs font-medium text-[#334155] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] active:scale-[0.98] transition-colors whitespace-nowrap"
                   >
                     {justCopied ? (
                       <Check
@@ -1115,7 +1115,7 @@ export function ReplyAndSendTab({
                     disabled={
                       sendingWhatsApp || sendingTemplate || !whatsAppBody.trim()
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#162033] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-40 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#1A1A22] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-40 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                   >
                     <PaperPlaneTilt size={14} weight="regular" />
                     <span>
@@ -1133,7 +1133,7 @@ export function ReplyAndSendTab({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="email-to-input"
-                    className="block text-xs font-medium text-[#334155] dark:text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#334155] dark:text-[#D4D4DC]"
                   >
                     To (Client Email)
                   </label>
@@ -1146,10 +1146,10 @@ export function ReplyAndSendTab({
                       if (emailFeedback) setEmailFeedback(null);
                     }}
                     placeholder="client@example.com"
-                    className={`w-full rounded-lg border bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:bg-white dark:focus:bg-[#162033] focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none ${
                       emailInvalidInline
                         ? 'border-amber-400 focus:border-amber-500'
-                        : 'border-[#E2E8F0] dark:border-[#334155] focus:border-[#2563EB] dark:focus:border-[#60A5FA]'
+                        : 'border-[#E2E8F0] dark:border-[#2E2E3A] focus:border-[#2563EB] dark:focus:border-[#60A5FA]'
                     }`}
                   />
                   {emailInvalidInline && (
@@ -1162,7 +1162,7 @@ export function ReplyAndSendTab({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="email-subject-input"
-                    className="block text-xs font-medium text-[#334155] dark:text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#334155] dark:text-[#D4D4DC]"
                   >
                     Subject
                   </label>
@@ -1173,7 +1173,7 @@ export function ReplyAndSendTab({
                     onChange={(e) =>
                       setEmailSubject(e.target.value.slice(0, 160))
                     }
-                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1182,7 +1182,7 @@ export function ReplyAndSendTab({
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="email-body-input"
-                    className="block text-xs font-medium text-[#334155] dark:text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#334155] dark:text-[#D4D4DC]"
                   >
                     {previewEmailHtml ? 'Formatted HTML email' : 'Email body'}
                   </label>
@@ -1193,7 +1193,7 @@ export function ReplyAndSendTab({
                     className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
                       previewEmailHtml
                         ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                        : 'text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#162033] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                        : 'text-[#475569] dark:text-[#9A9AA6] hover:bg-[#F1F5F9] dark:hover:bg-[#1A1A22] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                     }`}
                   >
                     {previewEmailHtml ? (
@@ -1224,13 +1224,13 @@ export function ReplyAndSendTab({
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value.slice(0, 5000))}
                     rows={7}
-                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-3.5 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none resize-y break-words"
+                    className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-3.5 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none resize-y break-words"
                   />
                 )}
               </div>
 
               {!channelStatus.emailConfigured && !emailFeedback && (
-                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
                   Direct SMTP email sending isn&apos;t connected yet. Use the
                   30-Second Reply Link above, Open in Mail App, or Copy Email.
                 </p>
@@ -1263,7 +1263,7 @@ export function ReplyAndSendTab({
                       timestamp: new Date().toISOString(),
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-2 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-2 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#CBD5E1] dark:hover:border-[#464656] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] whitespace-nowrap"
                 >
                   <Copy size={14} weight="regular" />
                   <span>Copy Email</span>
@@ -1284,7 +1284,7 @@ export function ReplyAndSendTab({
                       });
                       onToast('Opened draft in Mail App', 'success');
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3.5 py-2 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#2563EB] dark:hover:border-[#60A5FA] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3.5 py-2 text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6] hover:border-[#2563EB] dark:hover:border-[#60A5FA] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                   >
                     <EnvelopeSimple size={14} weight="duotone" />
                     <span>Open in Mail App</span>
@@ -1307,14 +1307,14 @@ export function ReplyAndSendTab({
           {activeChannel === 'copy' && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-0.5">
+                <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-0.5">
                   <button
                     type="button"
                     onClick={() => setCopyMode('whatsapp')}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium ${
                       copyMode === 'whatsapp'
-                        ? 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
-                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                        ? 'bg-white dark:bg-[#22222B] text-[#0F172A] dark:text-[#F4F4F6] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                     }`}
                   >
                     Follow-up questions
@@ -1324,8 +1324,8 @@ export function ReplyAndSendTab({
                     onClick={() => setCopyMode('markdown')}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium ${
                       copyMode === 'markdown'
-                        ? 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
-                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                        ? 'bg-white dark:bg-[#22222B] text-[#0F172A] dark:text-[#F4F4F6] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                     }`}
                   >
                     Markdown brief
@@ -1358,14 +1358,14 @@ export function ReplyAndSendTab({
 
               <pre
                 data-testid="questions-copy-preview"
-                className="max-h-[240px] overflow-y-auto rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-4 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#E2E8F0] whitespace-pre-wrap break-words font-sans"
+                className="max-h-[240px] overflow-y-auto rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-4 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#E4E4EA] whitespace-pre-wrap break-words font-sans"
               >
                 {copyMode === 'whatsapp' ? whatsAppBody : markdownOutput}
               </pre>
             </div>
           )}
 
-          <div className="space-y-6 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-6">
+          <div className="space-y-6 border-t border-[#E2E8F0] dark:border-[#23232C] pt-6">
             {BUCKET_ORDER.map((bucket) => {
               const bucketItems = grouped[bucket];
               if (bucketItems.length === 0) return null;
@@ -1382,31 +1382,31 @@ export function ReplyAndSendTab({
                       <h3 className={`text-xs font-semibold ${meta.accent}`}>
                         {meta.title}
                       </h3>
-                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                      <p className="text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                         {meta.subtitle}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                    <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6] tabular-nums">
                       {bucketItems.length} open
                     </span>
                   </div>
 
-                  <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="divide-y divide-[#E2E8F0] dark:divide-[#23232C] border-t border-b border-[#E2E8F0] dark:border-[#23232C]">
                     {bucketItems.map((item) => {
                       const checked = selectedIds.has(item.id);
                       return (
                         <div key={item.id} className="py-3.5 space-y-2 min-w-0">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <label className="inline-flex items-center gap-2.5 font-medium text-[#0F172A] dark:text-[#F1F5F9] cursor-pointer">
+                            <label className="inline-flex items-center gap-2.5 font-medium text-[#0F172A] dark:text-[#F4F4F6] cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => toggleQuestion(item.id)}
-                                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#1D4ED8] focus:ring-[#2563EB]"
+                                className="h-4 w-4 rounded border-slate-300 dark:border-[#3A3A48] text-[#1D4ED8] focus:ring-[#2563EB]"
                               />
                               <span>{item.decisionTitle}</span>
                             </label>
-                            <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                            <span className="text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                               {item.status === 'unclear' && item.exactQuote
                                 ? `From “${item.exactQuote}”`
                                 : 'Not mentioned yet'}
@@ -1425,7 +1425,7 @@ export function ReplyAndSendTab({
                               onUpdateQuestion(item.id, e.target.value)
                             }
                             rows={2}
-                            className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-3 py-2 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none resize-y break-words"
+                            className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-3 py-2 text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none resize-y break-words"
                           />
                         </div>
                       );
@@ -1441,9 +1441,9 @@ export function ReplyAndSendTab({
       {onNextTab && allOpenItems.length > 0 && (
         <div
           data-testid="reply-send-next-step-bar"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-4 py-3"
         >
-          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          <span className="text-xs text-[#475569] dark:text-[#9A9AA6]">
             Ready to review your client sign-off agreement?
           </span>
           <button

@@ -40,16 +40,16 @@ export class WorkspaceErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] flex items-center justify-center p-6">
-          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] p-6 text-center space-y-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
+        <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#09090B] text-[#0F172A] dark:text-[#F4F4F6] flex items-center justify-center p-6">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] p-6 text-center space-y-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFFBEB] dark:bg-amber-500/15 text-[#B45309] dark:text-amber-400">
               <WarningCircle size={24} weight="duotone" />
             </div>
             <div className="space-y-1.5">
-              <h1 className="text-lg font-bold tracking-[-0.02em]">
+              <h1 className="font-heading text-xl font-medium tracking-[-0.02em] leading-[1.12]">
                 Workspace paused to protect your session
               </h1>
-              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[#64748B] dark:text-[#9A9AA6] leading-relaxed">
                 {this.state.errorMessage} Your custom checklist templates are
                 safe.
               </p>

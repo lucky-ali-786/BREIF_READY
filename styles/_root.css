@@ -26,16 +26,16 @@
 }
 
 html.dark {
-  --t-wire-color: rgba(96, 165, 250, 0.3);
-  --t-wire-active: rgba(96, 165, 250, 0.8);
-  --t-wire-stroke: rgba(147, 197, 253, 0.62);
-  --t-wire-stroke-strong: rgba(191, 219, 254, 0.94);
-  --t-wire-guide: rgba(96, 165, 250, 0.24);
-  --t-wire-surface: rgba(15, 23, 42, 0.72);
+  --t-wire-color: rgba(96, 165, 250, 0.24);
+  --t-wire-active: rgba(96, 165, 250, 0.78);
+  --t-wire-stroke: rgba(147, 197, 253, 0.58);
+  --t-wire-stroke-strong: rgba(191, 219, 254, 0.92);
+  --t-wire-guide: rgba(96, 165, 250, 0.2);
+  --t-wire-surface: rgba(19, 19, 24, 0.86);
   --t-wire-label: rgba(147, 197, 253, 0.88);
   --t-wire-scan-core: rgba(147, 197, 253, 0.95);
-  --t-wire-scan-glow: rgba(96, 165, 250, 0.32);
-  --t-dot-grid: rgba(96, 165, 250, 0.18);
+  --t-wire-scan-glow: rgba(59, 130, 246, 0.28);
+  --t-dot-grid: rgba(148, 163, 184, 0.14);
 }
 
 @keyframes t-wire-scan {
@@ -134,7 +134,7 @@ html.dark {
 }
 
 html.dark .t-skeleton-frame {
-  background-color: #0F172A;
+  background-color: #131318;
 }
 
 .t-skeleton-text-line {
@@ -280,14 +280,14 @@ html.dark .t-skeleton-frame {
 html.dark .chatbox-beam-shell {
   background: conic-gradient(
     from var(--beam-angle),
-    #1E293B 0deg,
-    #1E293B 210deg,
-    #1D4ED8 258deg,
-    #3B82F6 294deg,
-    #60A5FA 322deg,
+    #23232C 0deg,
+    #23232C 214deg,
+    #1D4ED8 260deg,
+    #3B82F6 296deg,
+    #60A5FA 324deg,
     #38BDF8 342deg,
-    #1E3A8A 354deg,
-    #1E293B 360deg
+    #2A2A38 354deg,
+    #23232C 360deg
   );
 }
 
@@ -295,18 +295,18 @@ html.dark .chatbox-beam-shell::before {
   background: conic-gradient(
     from var(--beam-angle),
     transparent 0deg,
-    transparent 220deg,
-    rgba(59, 130, 246, 0.55) 272deg,
-    rgba(96, 165, 250, 0.9) 318deg,
-    rgba(56, 189, 248, 0.75) 342deg,
+    transparent 224deg,
+    rgba(59, 130, 246, 0.45) 276deg,
+    rgba(96, 165, 250, 0.78) 320deg,
+    rgba(56, 189, 248, 0.62) 342deg,
     transparent 360deg
   );
-  opacity: 0.3;
+  opacity: 0.22;
 }
 
 html.dark .chatbox-beam-shell:hover::before,
 html.dark .chatbox-beam-shell:focus-within::before {
-  opacity: 0.52;
+  opacity: 0.42;
 }
 
 @media (prefers-reduced-motion: reduce) {

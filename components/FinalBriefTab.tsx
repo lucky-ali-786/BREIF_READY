@@ -169,12 +169,12 @@ export function FinalBriefTab({
     return (
       <div
         data-testid="empty-brief-state"
-        className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-8 text-center space-y-3"
+        className="rounded-2xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] p-8 text-center space-y-3"
       >
-        <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+        <h2 className="font-heading text-xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]">
           No project brief ready yet
-        </p>
-        <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto leading-relaxed">
+        </h2>
+        <p className="text-xs text-[#64748B] dark:text-[#9A9AA6] max-w-md mx-auto leading-relaxed">
           No client message has been analyzed in this workspace yet. Paste a
           chat, upload a voice note, or load a sample project to build your
           sign-off brief.
@@ -208,9 +208,9 @@ export function FinalBriefTab({
               value={briefTitle}
               onChange={(e) => onChangeTitle(e.target.value)}
               placeholder={`${mapConfig.label} Project Brief`}
-              className="w-auto min-w-[140px] max-w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#E2E8F0] dark:hover:border-[#334155] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-[#F8FAFC] dark:focus:bg-[#111C31] focus:px-2.5 focus:outline-none transition-all"
+              className="w-auto min-w-[140px] max-w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F4F4F6] hover:border-[#E2E8F0] dark:hover:border-[#3A3A48] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-[#F8FAFC] dark:focus:bg-[#16161D] focus:px-2.5 focus:outline-none transition-all"
             />
-            <span className="inline-flex items-center rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1] whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#475569] dark:text-[#D4D4DC] whitespace-nowrap shrink-0">
               {version === 'v2' ? 'Draft 2' : 'Draft 1'}
             </span>
           </div>
@@ -234,7 +234,7 @@ export function FinalBriefTab({
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap active:scale-[0.98] ${
                 showDiff
                   ? 'border-[#A7F3D0] dark:border-emerald-500/40 bg-[#ECFDF5] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400'
-                  : 'border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-white'
+                  : 'border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] text-[#334155] dark:text-[#D4D4DC] hover:border-[#CBD5E1] dark:hover:border-[#464656] hover:text-[#0F172A] dark:hover:text-white'
               }`}
             >
               <GitDiff size={14} weight="regular" />
@@ -246,7 +246,7 @@ export function FinalBriefTab({
             type="button"
             data-testid="download-md-btn"
             onClick={handleDownloadMd}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#CBD5E1] dark:hover:border-[#464656] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             <DownloadSimple size={14} weight="regular" />
             <span>Download Markdown (.md)</span>
@@ -255,7 +255,7 @@ export function FinalBriefTab({
           <button
             type="button"
             onClick={() => void handleCopyMarkdown()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#CBD5E1] dark:hover:border-[#464656] hover:text-[#0F172A] dark:hover:text-white active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             {copied ? (
               <Check size={14} weight="bold" />
@@ -292,14 +292,14 @@ export function FinalBriefTab({
           </button>
 
           {showChangeLog && (
-            <div className="divide-y divide-[#A7F3D0]/70 dark:divide-emerald-500/20 border-t border-[#A7F3D0]/70 dark:border-emerald-500/20 bg-white/80 dark:bg-[#0F172A]/60 px-4 py-2">
+            <div className="divide-y divide-[#A7F3D0]/70 dark:divide-emerald-500/20 border-t border-[#A7F3D0]/70 dark:border-emerald-500/20 bg-white/80 dark:bg-[#0E0E12]/70 px-4 py-2">
               {changeLog.map((entry, idx) => (
                 <div
                   key={`${entry.decisionKey}-${idx}`}
                   className="py-2.5 space-y-1 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                       {entry.label}:{' '}
                       <span className="text-[#64748B] font-normal">
                         {entry.previousStatus}
@@ -314,7 +314,7 @@ export function FinalBriefTab({
                     </span>
                   </div>
                   {entry.quoteProof && (
-                    <p className="text-[11px] italic text-[#475569] dark:text-[#94A3B8]">
+                    <p className="text-[11px] italic text-[#475569] dark:text-[#9A9AA6]">
                       &ldquo;{entry.quoteProof}&rdquo;
                     </p>
                   )}
@@ -346,23 +346,23 @@ export function FinalBriefTab({
             {riskReport.alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="rounded-xl border border-amber-200/80 dark:border-amber-500/25 bg-white dark:bg-[#111C31] px-3 py-2.5 space-y-1 text-xs"
+                className="rounded-xl border border-amber-200/80 dark:border-amber-500/25 bg-white dark:bg-[#131318] px-3 py-2.5 space-y-1 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                     {alert.title}
                   </span>
                   <span
                     className={`font-mono text-[10px] uppercase font-semibold ${
                       alert.severity === 'high'
                         ? 'text-[#B45309] dark:text-amber-400'
-                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6]'
                     }`}
                   >
                     {alert.severity}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                <p className="text-[11px] text-[#475569] dark:text-[#9A9AA6] leading-relaxed">
                   {alert.detail}
                 </p>
                 <p className="text-[11px] text-[#1D4ED8] dark:text-[#60A5FA] leading-relaxed">
@@ -377,10 +377,10 @@ export function FinalBriefTab({
       {showDiff && v1Summary ? (
         <div
           data-testid="brief-v1-v2-diff"
-          className="space-y-4 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-5"
+          className="space-y-4 border-t border-[#E2E8F0] dark:border-[#23232C] pt-5"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-            <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+            <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
               Draft 1 → Draft 2 changes
             </span>
             <span className="font-mono font-medium text-[#047857] dark:text-emerald-400 tabular-nums">
@@ -389,7 +389,7 @@ export function FinalBriefTab({
             </span>
           </div>
 
-          <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
+          <div className="divide-y divide-[#E2E8F0] dark:divide-[#23232C] border-t border-b border-[#E2E8F0] dark:border-[#23232C]">
             {currentSummary.rows.map((row) => {
               const oldRow = v1Summary.rows.find(
                 (r) => r.spec.key === row.spec.key
@@ -423,7 +423,7 @@ export function FinalBriefTab({
                   }`}
                 >
                   <div className="md:col-span-3 flex flex-col items-start gap-0.5 min-w-0">
-                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                       {row.spec.title}
                     </span>
                     {becameConfirmed && (
@@ -432,13 +432,13 @@ export function FinalBriefTab({
                       </span>
                     )}
                   </div>
-                  <div className="md:col-span-4 text-[#64748B] dark:text-[#94A3B8] break-words">
-                    <span className="font-mono text-[10px] mr-1.5 text-[#94A3B8] dark:text-[#64748B]">
+                  <div className="md:col-span-4 text-[#64748B] dark:text-[#9A9AA6] break-words">
+                    <span className="font-mono text-[10px] mr-1.5 text-[#94A3B8] dark:text-[#71717E]">
                       D1
                     </span>
                     {oldText}
                   </div>
-                  <div className="md:col-span-5 text-[#0F172A] dark:text-[#E2E8F0] break-words">
+                  <div className="md:col-span-5 text-[#0F172A] dark:text-[#E4E4EA] break-words">
                     <span className="font-mono text-[10px] mr-1.5 text-[#047857] dark:text-emerald-400">
                       D2
                     </span>
@@ -450,7 +450,7 @@ export function FinalBriefTab({
           </div>
         </div>
       ) : (
-        <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="divide-y divide-[#E2E8F0] dark:divide-[#23232C] border-t border-b border-[#E2E8F0] dark:border-[#23232C]">
           {currentSummary.rows.map((row) => {
             const primary = row.primaryItem;
             const isSettled =
@@ -464,7 +464,7 @@ export function FinalBriefTab({
               >
                 <div className="sm:col-span-4 space-y-0.5 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                       {row.spec.title}
                     </span>
                     {row.resolvedInV2 && (
@@ -491,7 +491,7 @@ export function FinalBriefTab({
                           if (e.key === 'Enter') saveDecisionLine(row.spec.key);
                           if (e.key === 'Escape') setEditingKey(null);
                         }}
-                        className="flex-1 min-w-0 rounded-lg border border-[#2563EB] dark:border-[#60A5FA] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none"
+                        className="flex-1 min-w-0 rounded-lg border border-[#2563EB] dark:border-[#60A5FA] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs text-[#0F172A] dark:text-[#F4F4F6] focus:outline-none"
                         autoFocus
                       />
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -507,7 +507,7 @@ export function FinalBriefTab({
                           type="button"
                           onClick={() => setEditingKey(null)}
                           aria-label="Cancel"
-                          className="rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2 py-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]"
+                          className="rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2 py-1.5 text-xs text-[#64748B] dark:text-[#9A9AA6]"
                         >
                           <X size={13} weight="regular" />
                         </button>
@@ -518,17 +518,17 @@ export function FinalBriefTab({
                       <div className="space-y-1 min-w-0">
                         {isSettled && primary ? (
                           <>
-                            <p className="text-[13.5px] text-[#0F172A] dark:text-[#E2E8F0] leading-relaxed break-words">
+                            <p className="text-[13.5px] text-[#0F172A] dark:text-[#E4E4EA] leading-relaxed break-words">
                               {primary.summary}
                             </p>
                             {primary.exactQuote && (
-                              <p className="text-xs italic text-[#64748B] dark:text-[#94A3B8] break-words">
+                              <p className="text-xs italic text-[#64748B] dark:text-[#9A9AA6] break-words">
                                 &ldquo;{primary.exactQuote}&rdquo;
                               </p>
                             )}
                           </>
                         ) : (
-                          <p className="text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+                          <p className="text-[13px] text-[#64748B] dark:text-[#9A9AA6]">
                             To be confirmed
                             {primary?.exactQuote
                               ? ` — client wrote “${primary.exactQuote}”`
@@ -546,7 +546,7 @@ export function FinalBriefTab({
                           );
                         }}
                         aria-label={`Edit brief field ${row.spec.title}`}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] shrink-0"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#64748B] dark:text-[#9A9AA6] hover:bg-[#F8FAFC] dark:hover:bg-[#22222B] hover:text-[#0F172A] dark:hover:text-[#F4F4F6] shrink-0"
                       >
                         <PencilSimple size={12} weight="regular" />
                         <span>Edit</span>
@@ -563,7 +563,7 @@ export function FinalBriefTab({
       <div className="space-y-2 pt-2">
         <label
           htmlFor="brief-notes-input"
-          className="block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+          className="block text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]"
         >
           Notes &amp; payment milestones
         </label>
@@ -573,25 +573,25 @@ export function FinalBriefTab({
           onChange={(e) => onChangeNotes(e.target.value)}
           rows={3}
           placeholder="Add payment terms, milestones, or handover notes to include in your Scope PDF & Markdown export..."
-          className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-3 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none resize-y break-words"
+          className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-3 text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none resize-y break-words"
         />
       </div>
 
       <div
         data-testid="brief-next-step-bar"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-4 py-3"
       >
         {onBackToReplySend ? (
           <button
             type="button"
             onClick={onBackToReplySend}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-white transition-colors"
           >
             <ArrowLeft size={13} weight="bold" />
             <span>Back to 3. Reply &amp; Send</span>
           </button>
         ) : (
-          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          <span className="text-xs text-[#475569] dark:text-[#9A9AA6]">
             Ready to share with your client.
           </span>
         )}

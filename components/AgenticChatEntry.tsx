@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  CheckCircle,
   EnvelopeSimple,
   FileAudio,
   ImageSquare,
@@ -14,6 +15,7 @@ import {
   WhatsappLogo,
   X,
 } from '@phosphor-icons/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SAMPLE_PRESETS, type SamplePreset } from '../data/samplePresets';
 import { MAX_CLIENT_MESSAGE_CHARS } from '../lib/guardrails';
@@ -39,10 +41,16 @@ import {
   parseWhatsAppExport,
 } from '../lib/whatsappParser';
 import { ChatboxWireframeReveal } from './ChatboxWireframeReveal';
-import { InteractiveBentoGrid } from './InteractiveBentoGrid';
+import { LiveIntakePhoneShowcase } from './LiveIntakePhoneShowcase';
+import { PixelBuildButton } from './PixelBuildButton';
+import { TestimonialsMarqueeGrid } from './TestimonialsMarqueeGrid';
+import { ThemeCompareSlider } from './ThemeCompareSlider';
 import { WhatsAppImportBar } from './WhatsAppImportBar';
+import { WorkflowHoverShowcase } from './WorkflowHoverShowcase';
 
 interface AgenticChatEntryProps {
+  theme: 'light' | 'dark';
+  onSetTheme: (next: 'light' | 'dark') => void;
   draftMessage: string;
   sourceChannel: SourceChannel;
   selectedProjectType: 'auto' | ProjectType;
@@ -68,6 +76,8 @@ interface AgenticChatEntryProps {
 }
 
 export function AgenticChatEntry({
+  theme,
+  onSetTheme,
   draftMessage,
   sourceChannel,
   selectedProjectType,
@@ -95,6 +105,14 @@ export function AgenticChatEntry({
   const [shortInputHelper, setShortInputHelper] = useState(false);
   const [isRecordingMic, setIsRecordingMic] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [heroPhraseIdx, setHeroPhraseIdx] = useState(0);
+  const [heroPhraseHovered, setHeroPhraseHovered] = useState(false);
+
+  const HERO_OUTCOMES = [
+    { label: 'clear brief.', note: 'Facts locked to client words' },
+    { label: 'locked scope.', note: 'Vague gaps caught early' },
+    { label: 'signed PDF.', note: 'Ready to quote in 2 mins' },
+  ] as const;
 
   const audioInputRef = useRef<HTMLInputElement | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -407,74 +425,148 @@ export function AgenticChatEntry({
   const nearCharLimit = draftMessage.length >= 4500;
 
   return (
-    <div className="flex-1 bg-white dark:bg-[#0B1120] transition-colors">
+    <div className="flex-1 bg-white dark:bg-[#09090B] transition-colors">
       <section
         id="composer"
         aria-label="Start a new project brief"
-        className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A]"
+        className="border-b border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12]"
       >
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex flex-col justify-between gap-7">
               <div className="space-y-4">
                 <p className="text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] tracking-[-0.01em]">
                   Client intake workspace for studios &amp; freelancers
                 </p>
-                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0F172A] dark:text-[#F1F5F9] text-balance">
-                  Turn messy client chats into a clear brief.
+                <h1 className="font-heading text-[38px] sm:text-[46px] lg:text-[52px] font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6] text-balance">
+                  Turn messy client chats into a{' '}
+                  <span className="relative inline-flex items-center align-baseline">
+                    <motion.button
+                      type="button"
+                      data-testid="hero-clear-brief-pill"
+                      onMouseEnter={() => setHeroPhraseHovered(true)}
+                      onMouseLeave={() => setHeroPhraseHovered(false)}
+                      onFocus={() => setHeroPhraseHovered(true)}
+                      onBlur={() => setHeroPhraseHovered(false)}
+                      onClick={() =>
+                        setHeroPhraseIdx((prev) => (prev + 1) % HERO_OUTCOMES.length)
+                      }
+                      whileHover={{ y: -2, scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                      aria-label={`Interactive highlight: ${HERO_OUTCOMES[heroPhraseIdx].label} Click to cycle outcome`}
+                      className="relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] dark:from-[#2563EB] dark:to-[#3B82F6] px-3 py-0.5 text-white shadow-[0_8px_22px_-6px_rgba(29,78,216,0.55)] ring-1 ring-white/20 cursor-pointer select-none align-baseline"
+                    >
+                      <motion.span
+                        aria-hidden="true"
+                        initial={false}
+                        animate={{
+                          x: heroPhraseHovered ? '140%' : '-140%',
+                          opacity: heroPhraseHovered ? 0.55 : 0,
+                        }}
+                        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                      />
+
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={HERO_OUTCOMES[heroPhraseIdx].label}
+                          initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
+                          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                          exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+                          transition={{ duration: 0.22, ease: 'easeOut' }}
+                          className="relative z-10 inline-block"
+                        >
+                          {HERO_OUTCOMES[heroPhraseIdx].label}
+                        </motion.span>
+                      </AnimatePresence>
+
+                      <motion.span
+                        aria-hidden="true"
+                        initial={false}
+                        animate={{
+                          scale: heroPhraseHovered ? 1 : 0.75,
+                          opacity: heroPhraseHovered ? 1 : 0.85,
+                          rotate: heroPhraseHovered ? 0 : -12,
+                        }}
+                        transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                        className="relative z-10 inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-white/20 text-[#A7F3D0] shrink-0"
+                      >
+                        <CheckCircle size={18} weight="fill" />
+                      </motion.span>
+                    </motion.button>
+
+                    <AnimatePresence>
+                      {heroPhraseHovered && (
+                        <motion.span
+                          initial={{ opacity: 0, y: -4, scale: 0.94 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                          transition={{ type: 'spring', stiffness: 440, damping: 26 }}
+                          className="pointer-events-none absolute left-0 top-[calc(100%+6px)] z-20 inline-flex items-center gap-1.5 rounded-lg border border-[#BFDBFE] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2.5 py-1 text-[11px] font-medium tracking-normal text-[#1E3A8A] dark:text-[#93C5FD] shadow-[0_8px_20px_rgba(15,23,42,0.12)] whitespace-nowrap"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                          <span>{HERO_OUTCOMES[heroPhraseIdx].note}</span>
+                          <span className="text-[#94A3B8]">· Click</span>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
                 </h1>
-                <p className="text-[15px] leading-[1.65] text-[#475569] dark:text-[#94A3B8] max-w-[46ch]">
+                <p className="text-[15px] leading-[1.65] text-[#475569] dark:text-[#9A9AA6] max-w-[46ch]">
                   Paste a WhatsApp chat, upload a voice note, or drop a
                   screenshot. BriefReady separates confirmed facts from scope
                   gaps, generates a 30-second client reply link, and exports a
                   sign-off PDF.
                 </p>
 
-                <ol className="grid grid-cols-3 gap-2 pt-1 text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                  <li className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-2.5 py-2">
-                    <span className="font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] block">
-                      01
-                    </span>
-                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                      Paste or upload
-                    </span>
-                  </li>
-                  <li className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-2.5 py-2">
-                    <span className="font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] block">
-                      02
-                    </span>
-                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                      Verify scope
-                    </span>
-                  </li>
-                  <li className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-2.5 py-2">
-                    <span className="font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] block">
-                      03
-                    </span>
-                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                      Reply link &amp; PDF
-                    </span>
-                  </li>
+                <ol className="grid grid-cols-3 gap-2 pt-1 text-[11px] text-[#475569] dark:text-[#9A9AA6]">
+                  {[
+                    { num: '01', label: 'Paste or upload' },
+                    { num: '02', label: 'Verify scope' },
+                    { num: '03', label: 'Reply link & PDF' },
+                  ].map((step) => (
+                    <motion.li
+                      key={step.num}
+                      whileHover={{ y: -2 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                      className="rounded-lg border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] px-2.5 py-2 hover:border-[#93C5FD] dark:hover:border-[#3B82F6]/60 hover:shadow-[0_4px_14px_rgba(29,78,216,0.08)] transition-colors"
+                    >
+                      <span className="font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] block">
+                        {step.num}
+                      </span>
+                      <span className="font-medium text-[#0F172A] dark:text-[#F4F4F6]">
+                        {step.label}
+                      </span>
+                    </motion.li>
+                  ))}
                 </ol>
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-                <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0] dark:border-[#23232C]">
+                <p className="text-xs font-medium text-[#64748B] dark:text-[#9A9AA6]">
                   Or test with a realistic sample in one click
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {SAMPLE_PRESETS.map((preset) => (
-                    <button
+                    <motion.button
                       key={preset.id}
                       type="button"
                       data-testid={`sample-preset-${preset.id}`}
                       onClick={() => onSelectSample(preset)}
                       disabled={loading}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] active:scale-[0.98] transition-all duration-150 whitespace-nowrap disabled:opacity-50"
+                      whileHover={{ y: -1.5 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                      className="group inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] hover:shadow-[0_4px_12px_rgba(37,99,235,0.1)] transition-colors whitespace-nowrap disabled:opacity-50"
                     >
                       <span>{preset.shortLabel}</span>
-                      <ArrowUpRight size={12} weight="regular" />
-                    </button>
+                      <ArrowUpRight
+                        size={12}
+                        weight="regular"
+                        className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </motion.button>
                   ))}
                 </div>
               </div>
@@ -482,9 +574,9 @@ export function AgenticChatEntry({
               {savedProjects && savedProjects.length > 0 && onResumeProject && (
                 <div
                   data-testid="entry-saved-projects-strip"
-                  className="space-y-2 pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]"
+                  className="space-y-2 pt-2 border-t border-[#E2E8F0] dark:border-[#23232C]"
                 >
-                  <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs font-medium text-[#64748B] dark:text-[#9A9AA6]">
                     Resume a saved project on this device
                   </p>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -541,7 +633,7 @@ export function AgenticChatEntry({
                     data-testid="upload-voice-note-btn"
                     onClick={() => audioInputRef.current?.click()}
                     disabled={Boolean(mediaUploading) || isRecordingMic || loading}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
                   >
                     <FileAudio
                       size={14}
@@ -570,7 +662,7 @@ export function AgenticChatEntry({
                       data-testid="record-mic-btn"
                       onClick={() => void handleStartMicRecording()}
                       disabled={Boolean(mediaUploading) || loading}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
                     >
                       <Microphone
                         size={14}
@@ -586,7 +678,7 @@ export function AgenticChatEntry({
                     data-testid="upload-screenshot-btn"
                     onClick={() => imageInputRef.current?.click()}
                     disabled={Boolean(mediaUploading) || isRecordingMic || loading}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#E4E4EA] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
                   >
                     <ImageSquare
                       size={14}
@@ -612,7 +704,7 @@ export function AgenticChatEntry({
               <ChatboxWireframeReveal>
                 <div
                   data-testid="home-chatbox-beam"
-                  className="chatbox-beam-shell flex flex-1 flex-col"
+                  className="chatbox-beam-shell flex flex-col"
                 >
                   <form
                     onSubmit={handleFormSubmit}
@@ -626,13 +718,13 @@ export function AgenticChatEntry({
                       }
                     }}
                     onDrop={handleDrop}
-                    className={`flex flex-1 flex-col justify-between rounded-[16px] bg-white dark:bg-[#111C31] shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-[0_14px_38px_rgba(2,6,23,0.5)] transition-colors duration-150 overflow-hidden ${
+                    className={`flex flex-col justify-between rounded-[16px] bg-white dark:bg-[#131318] shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_42px_rgba(0,0,0,0.55)] transition-colors duration-150 overflow-hidden ${
                       isDraggingMedia
                         ? 'ring-2 ring-dashed ring-[#2563EB] bg-[#EFF6FF]/40 dark:bg-blue-500/10'
                         : ''
                     }`}
                   >
-                    <div className="flex-1 p-5 sm:p-6 space-y-3">
+                    <div className="p-4 sm:p-5 space-y-2.5">
                       {isRecordingMic && (
                         <div
                           data-testid="mic-recording-banner"
@@ -659,7 +751,7 @@ export function AgenticChatEntry({
                             <button
                               type="button"
                               onClick={() => handleStopMicRecording(true)}
-                              className="inline-flex items-center gap-1 rounded-md border border-red-200 dark:border-red-500/30 bg-white dark:bg-[#0F172A] px-2 py-1 text-[11px] font-medium text-red-700 dark:text-red-300"
+                              className="inline-flex items-center gap-1 rounded-md border border-red-200 dark:border-red-500/30 bg-white dark:bg-[#0E0E12] px-2 py-1 text-[11px] font-medium text-red-700 dark:text-red-300"
                             >
                               <X size={11} weight="bold" />
                               <span>Cancel</span>
@@ -688,7 +780,7 @@ export function AgenticChatEntry({
                           <button
                             type="button"
                             onClick={handleCancelMediaUpload}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#93C5FD] dark:border-blue-400/30 bg-white dark:bg-[#0F172A] px-2 py-0.5 text-[11px] font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#F8FAFC] shrink-0"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#93C5FD] dark:border-blue-400/30 bg-white dark:bg-[#0E0E12] px-2 py-0.5 text-[11px] font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#F8FAFC] shrink-0"
                           >
                             <X size={11} weight="bold" />
                             <span>Cancel</span>
@@ -762,9 +854,9 @@ export function AgenticChatEntry({
                         }}
                         onPaste={handlePaste}
                         onKeyDown={handleKeyDown}
-                        rows={6}
+                        rows={4}
                         placeholder="Paste a client's WhatsApp message or email, press Ctrl+V to paste a screenshot, or drop a voice note here (English or Hinglish)..."
-                        className="h-full min-h-[144px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus-visible:shadow-none break-words"
+                        className="min-h-[92px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:outline-none focus-visible:shadow-none break-words"
                       />
 
                       {shortInputHelper && (
@@ -839,7 +931,7 @@ export function AgenticChatEntry({
                                   );
                                 }
                               }}
-                              className="font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap"
+                              className="font-medium text-[#475569] dark:text-[#D4D4DC] hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap"
                             >
                               Clean all
                             </button>
@@ -850,7 +942,7 @@ export function AgenticChatEntry({
 
                     <div
                       data-wireframe-part="divider"
-                      className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 sm:px-5 py-3 space-y-2.5"
+                      className="border-t border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-4 sm:px-5 py-3 space-y-2.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2.5">
                         <div className="flex flex-wrap items-center gap-2">
@@ -858,7 +950,7 @@ export function AgenticChatEntry({
                             role="group"
                             aria-label="Message channel"
                             data-wireframe-part="channel"
-                            className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#162033] p-0.5"
+                            className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#1A1A22] p-0.5"
                           >
                             <button
                               type="button"
@@ -866,7 +958,7 @@ export function AgenticChatEntry({
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap active:scale-[0.98] ${
                                 sourceChannel === 'whatsapp'
                                   ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                                  : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                               }`}
                             >
                               <WhatsappLogo size={13} weight="regular" />
@@ -878,7 +970,7 @@ export function AgenticChatEntry({
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap active:scale-[0.98] ${
                                 sourceChannel === 'email'
                                   ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                                  : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                               }`}
                             >
                               <EnvelopeSimple size={13} weight="regular" />
@@ -890,7 +982,7 @@ export function AgenticChatEntry({
                             role="group"
                             aria-label="Project type"
                             data-wireframe-part="project-type"
-                            className="inline-flex flex-wrap items-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#162033] p-0.5"
+                            className="inline-flex flex-wrap items-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#1A1A22] p-0.5"
                           >
                             {(['auto', 'website', 'logo', 'app'] as const).map(
                               (type) => {
@@ -903,7 +995,7 @@ export function AgenticChatEntry({
                                     className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors whitespace-nowrap active:scale-[0.98] ${
                                       active
                                         ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                                        : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                                     }`}
                                   >
                                     {type}
@@ -921,7 +1013,7 @@ export function AgenticChatEntry({
                                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap active:scale-[0.98] max-w-[120px] truncate ${
                                     active
                                       ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                                      : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                                   }`}
                                 >
                                   {tpl.name}
@@ -940,31 +1032,25 @@ export function AgenticChatEntry({
                           </div>
                         </div>
 
-                        <button
+                        <PixelBuildButton
                           type="submit"
-                          data-wireframe-part="submit"
+                          loading={loading}
                           disabled={
                             !draftMessage.trim() ||
                             loading ||
                             Boolean(mediaUploading) ||
                             isRecordingMic
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 ml-auto"
-                        >
-                          <span>
-                            {loading ? 'Preparing...' : 'Build brief'}
-                          </span>
-                          <ArrowRight size={14} weight="bold" />
-                        </button>
+                        />
                       </div>
 
-                      <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0]/70 dark:border-[#1E293B] pt-2 text-[11px]">
+                      <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0]/70 dark:border-[#23232C] pt-2 text-[11px]">
                         <button
                           type="button"
                           onClick={onOpenWhatsAppModal}
                           data-testid="whatsapp-status-pill"
                           data-wireframe-part="whatsapp-pill"
-                          className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2 py-0.5 font-medium text-[#475569] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2 py-0.5 font-medium text-[#475569] dark:text-[#D4D4DC] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
                         >
                           <WhatsappLogo
                             size={12}
@@ -988,7 +1074,7 @@ export function AgenticChatEntry({
                           className={`font-mono tabular-nums whitespace-nowrap ${
                             nearCharLimit
                               ? 'text-[#B45309] dark:text-amber-400 font-semibold'
-                              : 'text-[#64748B] dark:text-[#94A3B8]'
+                              : 'text-[#64748B] dark:text-[#9A9AA6]'
                           }`}
                         >
                           {draftMessage.length.toLocaleString()} / 5,000 chars
@@ -1003,48 +1089,81 @@ export function AgenticChatEntry({
         </div>
       </section>
 
-      <InteractiveBentoGrid
+      <section
+        id="live-preview"
+        aria-label="Interactive product preview"
+        className="border-b border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#09090B]"
+      >
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-12 lg:py-14 space-y-6">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#1D4ED8] dark:text-[#60A5FA]">
+              Interactive preview
+            </p>
+            <h2 className="font-heading text-2xl sm:text-[28px] font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]">
+              Built for speed,{' '}
+              <span className="inline-block rounded-md bg-[#1D4ED8] dark:bg-[#2563EB] px-2 py-0.5 text-white">
+                day or night
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <LiveIntakePhoneShowcase
+              samplePreset={cafeSample}
+              loading={loading}
+              onTrySample={onSelectSample}
+            />
+            <ThemeCompareSlider theme={theme} onSetTheme={onSetTheme} />
+          </div>
+        </div>
+      </section>
+
+      <WorkflowHoverShowcase
         cafeSample={cafeSample}
         loading={loading}
         onSelectSample={onSelectSample}
-        onToast={onToast}
+      />
+
+      <TestimonialsMarqueeGrid
+        loading={loading}
+        onSelectSample={onSelectSample}
       />
 
       <section
         id="examples"
         aria-label="Sample client messages"
-        className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A]"
+        className="border-t border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12]"
       >
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-12 lg:py-14 space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-[#F1F5F9]">
+            <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]">
               Explore sample inquiries
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
               Click any inquiry to inspect the extracted brief, quote
               verification, and follow-up questions
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] dark:divide-[#1E293B] rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] dark:divide-[#23232C] rounded-2xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] overflow-hidden">
             {SAMPLE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => onSelectSample(preset)}
                 disabled={loading}
-                className="group p-5 text-left flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#162033] transition-colors disabled:opacity-50"
+                className="group p-5 text-left flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#1A1A22] transition-colors disabled:opacity-50"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                       {preset.shortLabel}
                     </span>
-                    <span className="text-[#64748B] dark:text-[#94A3B8] capitalize">
+                    <span className="text-[#64748B] dark:text-[#9A9AA6] capitalize">
                       {preset.projectType}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] line-clamp-3">
+                  <p className="text-xs leading-relaxed text-[#475569] dark:text-[#9A9AA6] line-clamp-3">
                     &ldquo;{preset.message}&rdquo;
                   </p>
                 </div>
@@ -1059,9 +1178,9 @@ export function AgenticChatEntry({
         </div>
       </section>
 
-      <footer className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0B1120]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
-          <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+      <footer className="border-t border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#09090B]">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#9A9AA6]">
+          <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
             BriefReady
           </span>
           <span>Clear project briefs from everyday client conversations.</span>

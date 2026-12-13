@@ -147,16 +147,16 @@ export function ProjectsPanel({
     <section
       aria-label="My Projects"
       data-testid="projects-panel"
-      className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-3.5 py-3 space-y-2.5"
+      className="border-b border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-3.5 py-3 space-y-2.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] truncate">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] leading-none text-[#475569] dark:text-[#9A9AA6] truncate">
             My Projects
           </h2>
           <span
             data-testid="projects-count-badge"
-            className="inline-flex h-4 min-w-[18px] items-center justify-center rounded bg-[#E2E8F0] dark:bg-[#1E293B] px-1 font-mono text-[10px] font-semibold text-[#334155] dark:text-[#CBD5E1] tabular-nums"
+            className="inline-flex h-4 min-w-[18px] items-center justify-center rounded bg-[#E2E8F0] dark:bg-[#22222B] px-1 font-mono text-[10px] font-semibold text-[#334155] dark:text-[#D4D4DC] tabular-nums"
           >
             {projects.length}
           </span>
@@ -187,14 +187,14 @@ export function ProjectsPanel({
             aria-label="Filter projects"
             data-testid="projects-search-input"
             placeholder="Filter by name or type..."
-            className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] py-1.5 pl-7 pr-6 text-[11px] text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:outline-none"
+            className="w-full rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] py-1.5 pl-7 pr-6 text-[11px] text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               aria-label="Clear project search"
               onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#475569] dark:hover:text-[#CBD5E1]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#475569] dark:hover:text-[#D4D4DC]"
             >
               <X size={11} weight="bold" />
             </button>
@@ -207,7 +207,7 @@ export function ProjectsPanel({
         className="max-h-[168px] overflow-y-auto space-y-1 pr-0.5"
       >
         {filteredProjects.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-[#CBD5E1] dark:border-[#334155] px-2.5 py-2 text-center text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <p className="rounded-lg border border-dashed border-[#CBD5E1] dark:border-[#2E2E3A] px-2.5 py-2 text-center text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
             No matching projects
           </p>
         ) : (
@@ -224,8 +224,8 @@ export function ProjectsPanel({
                   data-active={isActive ? 'true' : 'false'}
                   className={`group rounded-lg border transition-colors ${
                     isActive
-                      ? 'border-[#BFDBFE] dark:border-blue-500/40 bg-white dark:bg-[#162033] shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
-                      : 'border-transparent hover:border-[#E2E8F0] dark:hover:border-[#1E293B] hover:bg-white/80 dark:hover:bg-[#111C31]/80'
+                      ? 'border-[#BFDBFE] dark:border-blue-500/40 bg-white dark:bg-[#1A1A22] shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
+                      : 'border-transparent hover:border-[#E2E8F0] dark:hover:border-[#2E2E3A] hover:bg-white/80 dark:hover:bg-[#1A1A22]/85'
                   }`}
                 >
                   {isEditing ? (
@@ -246,7 +246,7 @@ export function ProjectsPanel({
                             cancelRename();
                           }
                         }}
-                        className="min-w-0 flex-1 rounded border border-[#2563EB] bg-white dark:bg-[#0F172A] px-2 py-1 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none"
+                        className="min-w-0 flex-1 rounded border border-[#2563EB] bg-white dark:bg-[#0E0E12] px-2 py-1 text-xs font-medium text-[#0F172A] dark:text-[#F4F4F6] focus:outline-none"
                       />
                       <button
                         type="button"
@@ -261,7 +261,7 @@ export function ProjectsPanel({
                         type="button"
                         aria-label="Cancel rename"
                         onClick={cancelRename}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] dark:border-[#334155] text-[#64748B] hover:text-[#0F172A] dark:hover:text-white shrink-0"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] dark:border-[#2E2E3A] text-[#64748B] hover:text-[#0F172A] dark:hover:text-white shrink-0"
                       >
                         <X size={12} weight="bold" />
                       </button>
@@ -286,7 +286,7 @@ export function ProjectsPanel({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="rounded border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#0F172A] px-2 py-0.5 text-[10px] font-medium text-[#475569] dark:text-[#CBD5E1]"
+                          className="rounded border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] px-2 py-0.5 text-[10px] font-medium text-[#475569] dark:text-[#D4D4DC]"
                         >
                           Cancel
                         </button>
@@ -323,14 +323,14 @@ export function ProjectsPanel({
                             className={`min-w-0 flex-1 truncate text-xs leading-tight ${
                               isActive
                                 ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA]'
-                                : 'font-medium text-[#0F172A] dark:text-[#E2E8F0]'
+                                : 'font-medium text-[#0F172A] dark:text-[#E4E4EA]'
                             }`}
                           >
                             {project.title}
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between gap-1.5 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                        <div className="flex items-center justify-between gap-1.5 text-[10px] text-[#64748B] dark:text-[#9A9AA6]">
                           <span className="truncate min-w-0">
                             {templateLabel} · {formatRelativeTime(project.updatedAt)}
                           </span>
@@ -339,12 +339,12 @@ export function ProjectsPanel({
                               className={`rounded px-1 py-px text-[9px] font-semibold ${
                                 project.briefVersion === 'v2'
                                   ? 'bg-[#ECFDF5] dark:bg-emerald-500/20 text-[#047857] dark:text-emerald-300'
-                                  : 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#475569] dark:text-[#94A3B8]'
+                                  : 'bg-[#F1F5F9] dark:bg-[#22222B] text-[#475569] dark:text-[#9A9AA6]'
                               }`}
                             >
                               {project.briefVersion}
                             </span>
-                            <span className="text-[10px] font-medium text-[#475569] dark:text-[#CBD5E1]">
+                            <span className="text-[10px] font-medium text-[#475569] dark:text-[#D4D4DC]">
                               {readinessText}
                             </span>
                           </span>
@@ -422,7 +422,7 @@ export function ProjectsPanel({
         </div>
       )}
 
-      <div className="space-y-1.5 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-2">
+      <div className="space-y-1.5 border-t border-[#E2E8F0] dark:border-[#23232C] pt-2">
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
@@ -432,7 +432,7 @@ export function ProjectsPanel({
               onExportBackup();
             }}
             title="Export projects backup"
-            className="inline-flex items-center justify-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2 py-1 text-[10px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2 py-1 text-[10px] font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
           >
             <DownloadSimple size={11} weight="bold" />
             <span>Export Backup</span>
@@ -446,7 +446,7 @@ export function ProjectsPanel({
               fileInputRef.current?.click();
             }}
             title="Import projects backup"
-            className="inline-flex items-center justify-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2 py-1 text-[10px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2 py-1 text-[10px] font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
           >
             <UploadSimple size={11} weight="bold" />
             <span>Import Backup</span>
@@ -461,7 +461,7 @@ export function ProjectsPanel({
             className="hidden"
           />
         </div>
-        <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+        <p className="text-[10px] text-[#64748B] dark:text-[#9A9AA6]">
           Saved on this device
         </p>
       </div>

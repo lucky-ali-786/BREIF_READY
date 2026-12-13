@@ -141,7 +141,7 @@ export function WhatsAppImportBar({
         }
       >
         {!compact && (
-          <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <span className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
             Paste a client chat below, or import an exported thread
           </span>
         )}
@@ -161,7 +161,7 @@ export function WhatsAppImportBar({
             data-testid="import-txt-btn"
             disabled={disabled}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 active:scale-[0.98] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2.5 py-1.5 text-xs font-medium text-[#334155] dark:text-[#D4D4DC] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 active:scale-[0.98] transition-colors whitespace-nowrap"
           >
             <FileText size={13} weight="regular" />
             <span>{compact ? 'Import .txt' : 'Import WhatsApp .txt'}</span>
@@ -181,14 +181,14 @@ export function WhatsAppImportBar({
       {parsedMessages.length > 0 && (
         <div
           data-testid="whatsapp-import-preview"
-          className="rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#0F172A] p-4 space-y-3 min-w-0 t-panel-switch"
+          className="rounded-xl border border-[#CBD5E1] dark:border-[#2E2E3A] bg-white dark:bg-[#0E0E12] p-4 space-y-3 min-w-0 t-panel-switch"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-0.5 min-w-0">
-              <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+              <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
                 Select client messages from .txt export
               </p>
-              <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+              <p className="text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
                 {visiblePreviewMessages.length} of {parsedMessages.length}{' '}
                 messages selected
                 {filteredNoiseCount > 0
@@ -206,25 +206,25 @@ export function WhatsAppImportBar({
                 setSenders([]);
               }}
               aria-label="Close WhatsApp import preview"
-              className="rounded-md p-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+              className="rounded-md p-1 text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]"
             >
               <X size={14} weight="regular" />
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[#E2E8F0] dark:border-[#1E293B] py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[#E2E8F0] dark:border-[#23232C] py-2.5">
             <div
               role="group"
               aria-label="Filter imported messages"
-              className="inline-flex rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#162033] p-0.5"
+              className="inline-flex rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#1A1A22] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => setFilterMode('client_only')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
                   filterMode === 'client_only'
-                    ? 'bg-white dark:bg-[#0F172A] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                    ? 'bg-white dark:bg-[#0E0E12] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
+                    : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                 }`}
               >
                 Client messages only
@@ -234,8 +234,8 @@ export function WhatsAppImportBar({
                 onClick={() => setFilterMode('all')}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
                   filterMode === 'all'
-                    ? 'bg-white dark:bg-[#0F172A] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                    ? 'bg-white dark:bg-[#0E0E12] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
+                    : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                 }`}
               >
                 All messages
@@ -244,7 +244,7 @@ export function WhatsAppImportBar({
 
             {filterMode === 'client_only' && senders.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-[#64748B] dark:text-[#9A9AA6]">
                   Client:
                 </span>
                 {senders.map((s) => (
@@ -255,7 +255,7 @@ export function WhatsAppImportBar({
                     className={`rounded-md border px-2 py-0.5 font-medium transition-colors whitespace-nowrap ${
                       selectedClientSender === s.name
                         ? 'border-[#2563EB] bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                        : 'border-[#E2E8F0] dark:border-[#334155] text-[#475569] dark:text-[#CBD5E1] hover:border-[#94A3B8]'
+                        : 'border-[#E2E8F0] dark:border-[#2E2E3A] text-[#475569] dark:text-[#D4D4DC] hover:border-[#94A3B8]'
                     }`}
                   >
                     {s.name} ({s.count})
@@ -265,11 +265,11 @@ export function WhatsAppImportBar({
             )}
           </div>
 
-          <div className="max-h-40 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-[#1E293B] text-xs">
+          <div className="max-h-40 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-[#23232C] text-xs">
             {visiblePreviewMessages.map((msg) => (
               <div key={msg.id} className="py-2 space-y-0.5 min-w-0">
-                <div className="flex items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                  <span className="font-semibold text-[#334155] dark:text-[#E2E8F0] truncate">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
+                  <span className="font-semibold text-[#334155] dark:text-[#E4E4EA] truncate">
                     {msg.sender}
                   </span>
                   {msg.timestampText && (
@@ -278,7 +278,7 @@ export function WhatsAppImportBar({
                     </span>
                   )}
                 </div>
-                <p className="text-[#0F172A] dark:text-[#F1F5F9] whitespace-pre-wrap break-words leading-relaxed">
+                <p className="text-[#0F172A] dark:text-[#F4F4F6] whitespace-pre-wrap break-words leading-relaxed">
                   {msg.body}
                 </p>
               </div>
@@ -292,7 +292,7 @@ export function WhatsAppImportBar({
                 setParsedMessages([]);
                 setSenders([]);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+              className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]"
             >
               Cancel
             </button>

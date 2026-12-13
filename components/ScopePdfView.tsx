@@ -63,7 +63,7 @@ export function ScopePdfView({
           <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
             BriefReady · Client Scope Agreement
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+          <h1 className="mt-1 font-heading text-3xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A]">
             {title.trim() || `${mapConfig.label} Project Brief`}
           </h1>
           <p className="mt-1 text-xs text-[#475569]">
@@ -83,7 +83,7 @@ export function ScopePdfView({
       </div>
 
       <section className="mb-6">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-3">
+        <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-3">
           01 · Confirmed Scope &amp; Verbatim Evidence ({confirmedRows.length})
         </h2>
         {confirmedRows.length === 0 ? (
@@ -135,7 +135,7 @@ export function ScopePdfView({
 
       {changeLog.length > 0 && (
         <section className="mb-6 break-inside-avoid">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#047857] border-b border-[#E2E8F0] pb-1.5 mb-3">
+          <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#047857] border-b border-[#E2E8F0] pb-1.5 mb-3">
             02 · Audit Trail — What Changed (v1 → v2)
           </h2>
           <div className="space-y-2">
@@ -164,7 +164,7 @@ export function ScopePdfView({
       )}
 
       <section className="mb-6">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#B45309] border-b border-[#E2E8F0] pb-1.5 mb-3">
+        <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#B45309] border-b border-[#E2E8F0] pb-1.5 mb-3">
           {changeLog.length > 0 ? '03' : '02'} · Open Items (Out of Scope Until Confirmed) ({openRows.length})
         </h2>
         {openRows.length === 0 ? (
@@ -200,7 +200,7 @@ export function ScopePdfView({
 
       {(risks.alerts.length > 0 || risks.boundaryClauses.length > 0) && (
         <section className="mb-6 break-inside-avoid">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-3">
+          <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-3">
             Scope-Creep Protection &amp; Boundary Clauses
           </h2>
           <ul className="space-y-1.5 text-xs text-[#334155] list-disc pl-4">
@@ -215,7 +215,7 @@ export function ScopePdfView({
 
       {notes.trim() && (
         <section className="mb-6 break-inside-avoid">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-2.5">
+          <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#1D4ED8] border-b border-[#E2E8F0] pb-1.5 mb-2.5">
             Notes &amp; Payment Milestones
           </h2>
           <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#0F172A] whitespace-pre-wrap leading-relaxed">
@@ -225,7 +225,7 @@ export function ScopePdfView({
       )}
 
       <section className="mt-8 break-inside-avoid rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-4">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-3">
+        <h2 className="font-heading text-base font-semibold tracking-[-0.015em] leading-[1.15] text-[#0F172A] mb-3">
           Client Scope Approval
         </h2>
         <p className="text-[11px] text-[#475569] mb-5">

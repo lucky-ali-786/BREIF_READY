@@ -251,33 +251,33 @@ export function ClientMessagePane({
   return (
     <aside
       aria-label="Client conversation thread"
-      className="flex h-full flex-col bg-[#F8FAFC] dark:bg-[#0F172A] min-w-0 transition-colors"
+      className="flex h-full flex-col bg-[#F8FAFC] dark:bg-[#0E0E12] min-w-0 transition-colors"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] px-5 py-3.5 shrink-0">
+      <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#23232C] px-5 py-3.5 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           {sourceChannel === 'email' ? (
             <EnvelopeSimple
               size={15}
               weight="regular"
-              className="text-[#475569] dark:text-[#94A3B8] shrink-0"
+              className="text-[#475569] dark:text-[#9A9AA6] shrink-0"
             />
           ) : (
             <WhatsappLogo
               size={15}
               weight="regular"
-              className="text-[#475569] dark:text-[#94A3B8] shrink-0"
+              className="text-[#475569] dark:text-[#9A9AA6] shrink-0"
             />
           )}
-          <h2 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
+          <h2 className="font-sans text-[13px] font-semibold tracking-normal leading-snug text-[#0F172A] dark:text-[#F4F4F6] truncate">
             Client thread
           </h2>
           <span
             aria-hidden="true"
-            className="text-[#CBD5E1] dark:text-[#334155]"
+            className="text-[#CBD5E1] dark:text-[#3A3A48]"
           >
             ·
           </span>
-          <span className="text-xs text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
+          <span className="text-xs text-[#64748B] dark:text-[#9A9AA6] whitespace-nowrap">
             {sourceChannel === 'email' ? 'Email' : 'WhatsApp'}
           </span>
         </div>
@@ -286,7 +286,7 @@ export function ClientMessagePane({
           <button
             type="button"
             onClick={() => setIsEditingSource(true)}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#162033] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#475569] dark:text-[#9A9AA6] hover:bg-white dark:hover:bg-[#1A1A22] hover:text-[#0F172A] dark:hover:text-[#F4F4F6] transition-colors whitespace-nowrap"
           >
             <PencilSimple size={13} weight="regular" />
             <span>Edit</span>
@@ -296,8 +296,8 @@ export function ClientMessagePane({
 
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5 min-w-0">
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-            <span className="font-medium text-[#334155] dark:text-[#CBD5E1]">
+          <div className="flex items-center justify-between text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
+            <span className="font-medium text-[#334155] dark:text-[#D4D4DC]">
               Initial message
             </span>
             <span>Click any highlight to inspect</span>
@@ -314,7 +314,7 @@ export function ClientMessagePane({
           )}
 
           {isEditingSource ? (
-            <div className="space-y-3 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111C31] p-3.5">
+            <div className="space-y-3 rounded-xl border border-[#CBD5E1] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] p-3.5">
               <label htmlFor="client-message-input" className="sr-only">
                 Edit client message
               </label>
@@ -329,15 +329,15 @@ export function ClientMessagePane({
                 onPaste={handlePasteSanitize}
                 rows={6}
                 placeholder="Paste the client's message here..."
-                className="w-full resize-y bg-transparent text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus-visible:shadow-none break-words"
+                className="w-full resize-y bg-transparent text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:outline-none focus-visible:shadow-none break-words"
               />
 
-              <div className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-2.5">
+              <div className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] dark:border-[#23232C] pt-2.5">
                 <span
                   className={`font-mono text-[11px] tabular-nums ${
                     rawMessage.length >= 4500
                       ? 'text-[#B45309] dark:text-amber-400 font-semibold'
-                      : 'text-[#64748B] dark:text-[#94A3B8]'
+                      : 'text-[#64748B] dark:text-[#9A9AA6]'
                   }`}
                 >
                   {rawMessage.length.toLocaleString()} / 5,000
@@ -346,7 +346,7 @@ export function ClientMessagePane({
                   <button
                     type="button"
                     onClick={() => setIsEditingSource(false)}
-                    className="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+                    className="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]"
                   >
                     Cancel
                   </button>
@@ -365,7 +365,7 @@ export function ClientMessagePane({
             <div className="space-y-2.5">
               <div
                 data-testid="pinned-client-message"
-                className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] p-4 text-[13.5px] leading-7 text-[#0F172A] dark:text-[#E2E8F0] whitespace-pre-wrap break-words"
+                className="rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] p-4 text-[13.5px] leading-7 text-[#0F172A] dark:text-[#E4E4EA] whitespace-pre-wrap break-words"
               >
                 {initialSegments.map((seg, idx) => {
                   if (!seg.item) {
@@ -402,7 +402,7 @@ export function ClientMessagePane({
                 })}
               </div>
 
-              <div className="flex items-center gap-4 text-[11px] text-[#64748B] dark:text-[#94A3B8] px-0.5">
+              <div className="flex items-center gap-4 text-[11px] text-[#64748B] dark:text-[#9A9AA6] px-0.5">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-2 w-2 rounded-xs bg-[#059669] dark:bg-emerald-400" />
                   <span>Confirmed</span>
@@ -423,16 +423,16 @@ export function ClientMessagePane({
         {deliveryLog.length > 0 && (
           <div
             data-testid="delivery-log-list"
-            className="space-y-2 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-4"
+            className="space-y-2 border-t border-[#E2E8F0] dark:border-[#23232C] pt-4"
             aria-label="Follow-up history"
           >
-            <p className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-[11px] font-medium text-[#64748B] dark:text-[#9A9AA6]">
               Follow-ups shared
             </p>
             {deliveryLog.map((entry) => (
               <div
                 key={entry.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-3 py-2 text-xs text-[#334155] dark:text-[#CBD5E1]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] px-3 py-2 text-xs text-[#334155] dark:text-[#D4D4DC]"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   {entry.method === 'reply_received' ? (
@@ -451,7 +451,7 @@ export function ClientMessagePane({
                   <span className="truncate">
                     {entry.method === 'reply_received' ? (
                       <>
-                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F4F4F6]">
                           {entry.channel === 'reply_link'
                             ? 'Client answered via Reply Link'
                             : 'Client replied via Email'}
@@ -461,7 +461,7 @@ export function ClientMessagePane({
                     ) : entry.channel === 'whatsapp' &&
                       entry.method === 'fallback_link' ? (
                       <>
-                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F4F4F6]">
                           Draft opened in WhatsApp
                         </strong>
                         {` · ${entry.questionCount} ${
@@ -473,7 +473,7 @@ export function ClientMessagePane({
                         {entry.method === 'clipboard'
                           ? 'Copied for'
                           : 'Clarification sent via'}{' '}
-                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F4F4F6]">
                           {entry.channel === 'email' ? 'Email' : 'WhatsApp'}
                         </strong>
                         {entry.channel === 'email' &&
@@ -489,7 +489,7 @@ export function ClientMessagePane({
                     )}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums shrink-0">
+                <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6] tabular-nums shrink-0">
                   {formatShortTime(entry.timestamp)}
                 </span>
               </div>
@@ -500,7 +500,7 @@ export function ClientMessagePane({
         {activeEmailThread && onCheckEmailReply && (
           <div
             data-testid="email-reply-sync-bar"
-            className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-3 py-2.5 space-y-2 min-w-0"
+            className="rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] px-3 py-2.5 space-y-2 min-w-0"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
@@ -508,7 +508,7 @@ export function ClientMessagePane({
                 data-testid="check-email-reply-btn"
                 onClick={onCheckEmailReply}
                 disabled={checkingEmailReply || loading}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#162033] px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 active:scale-[0.98] transition-all whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#1A1A22] px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 active:scale-[0.98] transition-all whitespace-nowrap"
               >
                 {checkingEmailReply ? (
                   <ArrowsClockwise
@@ -537,14 +537,14 @@ export function ClientMessagePane({
                   className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
                     autoCheckEmail
                       ? 'border-[#BFDBFE] dark:border-blue-500/40 bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                      : 'border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                      : 'border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#0E0E12] text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                   }`}
                 >
                   <span
                     className={`inline-block h-1.5 w-1.5 rounded-full ${
                       autoCheckEmail
                         ? 'bg-[#2563EB] dark:bg-[#60A5FA]'
-                        : 'bg-[#CBD5E1] dark:bg-[#475569]'
+                        : 'bg-[#CBD5E1] dark:bg-[#3A3A48]'
                     }`}
                   />
                   <span>Auto-check (30s)</span>
@@ -552,14 +552,14 @@ export function ClientMessagePane({
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8] tabular-nums min-w-0">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#64748B] dark:text-[#9A9AA6] tabular-nums min-w-0">
               <span className="truncate">
                 {formatCheckedStatus(
                   lastEmailCheckedAt,
                   activeEmailThread.clientEmail
                 )}
               </span>
-              <span className="shrink-0 text-[#475569] dark:text-[#CBD5E1]">
+              <span className="shrink-0 text-[#475569] dark:text-[#D4D4DC]">
                 [{activeEmailThread.threadRef}]
               </span>
             </div>
@@ -567,7 +567,7 @@ export function ClientMessagePane({
         )}
 
         {replyV2Message && version === 'v2' && (
-          <div className="space-y-2 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-4">
+          <div className="space-y-2 border-t border-[#E2E8F0] dark:border-[#23232C] pt-4">
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#047857] dark:text-emerald-400">
                 <CheckCircle size={13} weight="duotone" />
@@ -579,7 +579,7 @@ export function ClientMessagePane({
             </div>
             <div
               data-testid="pinned-reply-v2"
-              className="rounded-xl border border-[#A7F3D0] dark:border-emerald-500/30 bg-white dark:bg-[#111C31] p-4 text-[13px] leading-6 text-[#0F172A] dark:text-[#E2E8F0] whitespace-pre-wrap break-words"
+              className="rounded-xl border border-[#A7F3D0] dark:border-emerald-500/30 bg-white dark:bg-[#131318] p-4 text-[13px] leading-6 text-[#0F172A] dark:text-[#E4E4EA] whitespace-pre-wrap break-words"
             >
               {replySegments.map((seg, idx) => {
                 if (!seg.item) return <span key={`reply-txt-${idx}`}>{seg.text}</span>;
@@ -629,7 +629,7 @@ export function ClientMessagePane({
                 type="button"
                 onClick={onDismissIncomingEmailReply}
                 aria-label="Dismiss incoming email reply"
-                className="rounded p-0.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white shrink-0"
+                className="rounded p-0.5 text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-white shrink-0"
               >
                 <X size={13} weight="regular" />
               </button>
@@ -649,7 +649,7 @@ export function ClientMessagePane({
               )
             }
             rows={3}
-            className="w-full min-w-0 rounded-lg border border-[#BFDBFE] dark:border-blue-500/30 bg-white dark:bg-[#0F172A] p-2.5 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:outline-none resize-y break-words"
+            className="w-full min-w-0 rounded-lg border border-[#BFDBFE] dark:border-blue-500/30 bg-white dark:bg-[#0E0E12] p-2.5 text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:outline-none resize-y break-words"
           />
 
           <div className="flex flex-wrap items-center justify-end gap-2">
@@ -658,7 +658,7 @@ export function ClientMessagePane({
                 type="button"
                 data-testid="dismiss-email-reply-btn"
                 onClick={onDismissIncomingEmailReply}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#475569] dark:text-[#D4D4DC] hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap"
               >
                 Dismiss
               </button>
@@ -699,7 +699,7 @@ export function ClientMessagePane({
                 type="button"
                 onClick={onDismissIncomingReply}
                 aria-label="Dismiss incoming WhatsApp reply"
-                className="rounded p-0.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white shrink-0"
+                className="rounded p-0.5 text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-white shrink-0"
               >
                 <X size={13} weight="regular" />
               </button>
@@ -726,12 +726,12 @@ export function ClientMessagePane({
 
       <form
         onSubmit={handleReplySubmit}
-        className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0B1120] p-4 space-y-2.5 shrink-0"
+        className="border-t border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#09090B] p-4 space-y-2.5 shrink-0"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="client-reply-v2-input"
-            className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+            className="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F6]"
           >
             Paste Client Reply (v2)
           </label>
@@ -741,7 +741,7 @@ export function ClientMessagePane({
                 type="button"
                 onClick={onCheckWhatsAppReply}
                 disabled={checkingWhatsAppReply || loading}
-                className="text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
+                className="text-[11px] font-medium text-[#475569] dark:text-[#D4D4DC] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] disabled:opacity-50 transition-colors whitespace-nowrap"
               >
                 {checkingWhatsAppReply ? 'Checking...' : 'Check for Reply'}
               </button>
@@ -766,7 +766,7 @@ export function ClientMessagePane({
           }
           rows={3}
           placeholder="Paste the client's WhatsApp or email reply here to update open items to Brief v2..."
-          className="w-full resize-none rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] p-2.5 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#162033] focus:outline-none break-words"
+          className="w-full resize-none rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] p-2.5 text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F6] placeholder:text-[#94A3B8] dark:placeholder:text-[#6E6E7B] focus:border-[#2563EB] dark:focus:border-[#60A5FA] focus:bg-white dark:focus:bg-[#1A1A22] focus:outline-none break-words"
         />
 
         <div className="flex items-center justify-end">

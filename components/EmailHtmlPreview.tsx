@@ -54,16 +54,16 @@ export function EmailHtmlPreview({
   return (
     <div
       data-testid="email-html-preview"
-      className="rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] p-4 sm:p-5 space-y-3"
+      className="rounded-xl border border-[#CBD5E1] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#09090B] p-4 sm:p-5 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
         <span className="font-medium">
           Formatted email preview{to.trim() ? ` · To: ${to.trim()}` : ''}
         </span>
         <span className="font-mono">HTML + Plain Text</span>
       </div>
 
-      <div className="mx-auto max-w-[580px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.06)]">
+      <div className="mx-auto max-w-[580px] overflow-hidden rounded-2xl border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.06)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
         <div className="h-[5px] w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#38BDF8]" />
 
         <div className="border-b border-[#DBEAFE] bg-gradient-to-b from-[#EFF6FF] to-[#F8FAFC] px-6 py-5">

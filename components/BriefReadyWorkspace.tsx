@@ -255,21 +255,17 @@ function BriefReadyWorkspaceInner() {
     []
   );
 
-  useEffect(() => {
-    if (!hydratedRef.current) return;
+  const handleSetTheme = useCallback((next: 'light' | 'dark') => {
+    setTheme(next);
     const root = document.documentElement;
-    if (theme === 'dark') {
+    if (next === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {}
-  }, [theme]);
-
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const handleUpdateActivePhone = useCallback((phone: string) => {
@@ -1673,15 +1669,15 @@ function BriefReadyWorkspaceInner() {
   const renderSidebarBody = (closeDrawer?: () => void) => (
     <>
       {closeDrawer && (
-        <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0B1120] px-3.5 py-2.5 shrink-0">
-          <span className="text-xs font-bold tracking-[-0.01em] text-[#0F172A] dark:text-[#F1F5F9]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#09090B] px-3.5 py-2.5 shrink-0">
+          <span className="text-xs font-bold tracking-[-0.01em] text-[#0F172A] dark:text-[#F4F4F6]">
             Workspace menu
           </span>
           <button
             type="button"
             aria-label="Close workspace menu"
             onClick={closeDrawer}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111C31] text-[#475569] dark:text-[#CBD5E1] shrink-0"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-[#F8FAFC] dark:bg-[#131318] text-[#475569] dark:text-[#D4D4DC] shrink-0"
           >
             <X size={15} weight="bold" />
           </button>
@@ -1711,10 +1707,10 @@ function BriefReadyWorkspaceInner() {
         <div className="p-3.5 space-y-3.5">
         <div className="space-y-2.5">
           <div className="space-y-0.5 min-w-0">
-            <h1 className="text-[15px] font-bold tracking-[-0.015em] text-[#0F172A] dark:text-[#F1F5F9] truncate">
+            <h1 className="font-heading text-[18px] font-semibold tracking-[-0.02em] leading-[1.15] text-[#0F172A] dark:text-[#F4F4F6] truncate">
               {workspace.briefTitle}
             </h1>
-            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
+            <p className="text-[11px] text-[#64748B] dark:text-[#9A9AA6] truncate">
               {activeCustomDecisionMap.label} project
             </p>
           </div>
@@ -1724,7 +1720,7 @@ function BriefReadyWorkspaceInner() {
               <div
                 role="group"
                 aria-label="Project type"
-                className="grid flex-1 grid-cols-3 gap-0.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] p-0.5 min-w-0"
+                className="grid flex-1 grid-cols-3 gap-0.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] p-0.5 min-w-0"
               >
                 {(['website', 'logo', 'app'] as ProjectType[]).map((type) => {
                   const active = workspace.projectType === type;
@@ -1739,7 +1735,7 @@ function BriefReadyWorkspaceInner() {
                       className={`rounded-md py-1 text-[11px] font-medium capitalize transition-colors truncate ${
                         active
                           ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                          : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                       }`}
                     >
                       {type}
@@ -1755,7 +1751,7 @@ function BriefReadyWorkspaceInner() {
                   closeDrawer?.();
                   setTemplateModalOpen(true);
                 }}
-                className="inline-flex items-center gap-0.5 rounded-lg border border-dashed border-[#93C5FD] dark:border-blue-500/40 bg-white dark:bg-[#111C31] px-2 py-1.5 text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-0.5 rounded-lg border border-dashed border-[#93C5FD] dark:border-blue-500/40 bg-white dark:bg-[#131318] px-2 py-1.5 text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15 whitespace-nowrap shrink-0"
               >
                 <Plus size={10} weight="bold" />
                 <span>Custom</span>
@@ -1777,7 +1773,7 @@ function BriefReadyWorkspaceInner() {
                       className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors max-w-[140px] truncate ${
                         active
                           ? 'border-[#BFDBFE] dark:border-blue-500/40 bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                          : 'border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A]'
+                          : 'border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A]'
                       }`}
                     >
                       {tpl.name}
@@ -1789,20 +1785,20 @@ function BriefReadyWorkspaceInner() {
           </div>
         </div>
 
-        <div className="space-y-1.5 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-3.5">
+        <div className="space-y-1.5 border-t border-[#E2E8F0] dark:border-[#23232C] pt-3.5">
           <div className="flex items-baseline justify-between text-xs">
-            <span className="font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <span className="font-medium text-[#334155] dark:text-[#D4D4DC]">
               Readiness
             </span>
             <span
               data-testid="decision-settled-counter"
-              className="font-mono font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular-nums"
+              className="font-mono font-medium text-[#0F172A] dark:text-[#F4F4F6] tabular-nums"
             >
               {summary.settledCount}/{summary.totalCount} settled
             </span>
           </div>
           <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-[#1E293B]"
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-[#22222B]"
             role="progressbar"
             aria-valuenow={settledPct}
             aria-valuemin={0}
@@ -1813,7 +1809,7 @@ function BriefReadyWorkspaceInner() {
               style={{ width: `${settledPct}%` }}
             />
           </div>
-          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-[11px] text-[#64748B] dark:text-[#9A9AA6]">
             {summary.openQuoteBlockers > 0
               ? `${summary.openQuoteBlockers} open ${
                   summary.openQuoteBlockers === 1 ? 'item' : 'items'
@@ -1825,7 +1821,7 @@ function BriefReadyWorkspaceInner() {
         <nav
           role="tablist"
           aria-label="Workspace views"
-          className="space-y-1 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-3.5"
+          className="space-y-1 border-t border-[#E2E8F0] dark:border-[#23232C] pt-3.5"
         >
           {navItems.map((tab) => {
             const Icon = tab.icon;
@@ -1843,8 +1839,8 @@ function BriefReadyWorkspaceInner() {
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition-colors ${
                   active
-                    ? 'bg-white dark:bg-[#162033] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E2E8F0] dark:ring-[#334155]'
-                    : 'text-[#475569] dark:text-[#94A3B8] hover:bg-white/60 dark:hover:bg-[#162033]/60 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                    ? 'bg-white dark:bg-[#1A1A22] text-[#1D4ED8] dark:text-[#60A5FA] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E2E8F0] dark:ring-[#2E2E3A]'
+                    : 'text-[#475569] dark:text-[#9A9AA6] hover:bg-white/60 dark:hover:bg-[#1A1A22]/75 hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                 }`}
               >
                 <span className="inline-flex items-center gap-2 min-w-0">
@@ -1870,7 +1866,7 @@ function BriefReadyWorkspaceInner() {
                     Waiting
                   </span>
                 ) : (
-                  <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6] tabular-nums shrink-0">
                     {tab.meta}
                   </span>
                 )}
@@ -1881,7 +1877,7 @@ function BriefReadyWorkspaceInner() {
 
         <div
           data-testid="sidebar-mini-breakdown"
-          className="grid grid-cols-3 gap-1.5 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-3.5"
+          className="grid grid-cols-3 gap-1.5 border-t border-[#E2E8F0] dark:border-[#23232C] pt-3.5"
         >
           {(
             [
@@ -1901,7 +1897,7 @@ function BriefReadyWorkspaceInner() {
                 id: 'missing',
                 label: 'Missing',
                 count: counts.missing,
-                color: 'text-[#475569] dark:text-[#94A3B8]',
+                color: 'text-[#475569] dark:text-[#9A9AA6]',
               },
             ] as const
           ).map((stat) => (
@@ -1914,12 +1910,12 @@ function BriefReadyWorkspaceInner() {
                 setMobilePane('brief');
                 closeDrawer?.();
               }}
-              className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111C31] px-1.5 py-2 text-center hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-colors"
+              className="rounded-lg border border-[#E2E8F0] dark:border-[#23232C] bg-white dark:bg-[#131318] px-1.5 py-2 text-center hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-colors"
             >
               <div className={`font-mono text-sm font-bold tabular-nums leading-tight ${stat.color}`}>
                 {stat.count}
               </div>
-              <div className="text-[10px] font-medium text-[#64748B] dark:text-[#94A3B8] truncate mt-0.5">
+              <div className="text-[10px] font-medium text-[#64748B] dark:text-[#9A9AA6] truncate mt-0.5">
                 {stat.label}
               </div>
             </button>
@@ -1928,9 +1924,9 @@ function BriefReadyWorkspaceInner() {
         </div>
       </div>
 
-      <div className="border-t border-[#E2E8F0] dark:border-[#1E293B] p-3.5 space-y-2.5">
+      <div className="border-t border-[#E2E8F0] dark:border-[#23232C] p-3.5 space-y-2.5">
         <div className="space-y-1">
-          <p className="px-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          <p className="px-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#9A9AA6]">
             Sample projects
           </p>
           <div className="space-y-0.5">
@@ -1949,7 +1945,7 @@ function BriefReadyWorkspaceInner() {
                   className={`w-full rounded-md px-2 py-1 text-left text-xs transition-colors truncate disabled:opacity-50 ${
                     isActive
                       ? 'font-semibold text-[#1D4ED8] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-blue-500/20'
-                      : 'text-[#475569] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#162033] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                      : 'text-[#475569] dark:text-[#9A9AA6] hover:bg-white dark:hover:bg-[#1A1A22] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                   }`}
                 >
                   {preset.shortLabel}
@@ -1966,7 +1962,7 @@ function BriefReadyWorkspaceInner() {
             closeDrawer?.();
             handleResetWorkspace();
           }}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#CBD5E1] hover:border-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#D4D4DC] hover:border-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white transition-colors"
         >
           <ArrowCounterClockwise size={13} weight="regular" />
           <span>Reset / New Project</span>
@@ -1977,12 +1973,12 @@ function BriefReadyWorkspaceInner() {
 
   return (
     <>
-      <div className="no-print min-h-screen bg-white dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col transition-colors">
+      <div className="no-print min-h-screen bg-white dark:bg-[#09090B] text-[#0F172A] dark:text-[#F4F4F6] flex flex-col transition-colors">
         <Header
           version={workspace.version}
           hasSession={inWorkspace}
           theme={theme}
-          onToggleTheme={handleToggleTheme}
+          onSetTheme={handleSetTheme}
           onReset={handleResetWorkspace}
           onTryExample={() => handleSelectPreset(SAMPLE_PRESETS[0])}
         />
@@ -1991,6 +1987,8 @@ function BriefReadyWorkspaceInner() {
           <main className="flex flex-1 flex-col">
             <AgenticChatEntry
               key={projectsStore.activeProjectId}
+              theme={theme}
+              onSetTheme={handleSetTheme}
               draftMessage={workspace.rawMessage}
               sourceChannel={workspace.sourceChannel}
               selectedProjectType={entryProjectChoice}
@@ -2038,7 +2036,7 @@ function BriefReadyWorkspaceInner() {
           </main>
         ) : (
           <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col lg:flex-row min-w-0">
-            <div className="lg:hidden border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-3 py-2.5 space-y-2.5">
+            <div className="lg:hidden border-b border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-3 py-2.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <button
@@ -2046,15 +2044,15 @@ function BriefReadyWorkspaceInner() {
                     data-testid="mobile-sidebar-toggle-btn"
                     aria-label="Open workspace menu"
                     onClick={() => setMobileSidebarOpen(true)}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] text-[#334155] dark:text-[#E2E8F0] shrink-0"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] text-[#334155] dark:text-[#E4E4EA] shrink-0"
                   >
                     <List size={18} weight="bold" />
                   </button>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
+                    <p className="font-heading text-base font-semibold tracking-[-0.02em] leading-[1.15] text-[#0F172A] dark:text-[#F4F4F6] truncate">
                       {workspace.briefTitle}
                     </p>
-                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums truncate">
+                    <p className="text-xs text-[#64748B] dark:text-[#9A9AA6] tabular-nums truncate">
                       {summary.settledCount}/{summary.totalCount} settled
                       {summary.openQuoteBlockers > 0
                         ? ` · ${summary.openQuoteBlockers} open`
@@ -2065,7 +2063,7 @@ function BriefReadyWorkspaceInner() {
                 <div
                   role="group"
                   aria-label="Mobile view switcher"
-                  className="inline-flex rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] p-0.5 shrink-0"
+                  className="inline-flex rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] p-0.5 shrink-0"
                 >
                   <button
                     type="button"
@@ -2073,7 +2071,7 @@ function BriefReadyWorkspaceInner() {
                     className={`rounded-md px-3 min-h-[38px] text-xs font-medium transition-colors ${
                       mobilePane === 'brief'
                         ? 'bg-[#0F172A] dark:bg-[#2563EB] text-white'
-                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6]'
                     }`}
                   >
                     Brief
@@ -2084,7 +2082,7 @@ function BriefReadyWorkspaceInner() {
                     className={`rounded-md px-3 min-h-[38px] text-xs font-medium transition-colors ${
                       mobilePane === 'thread'
                         ? 'bg-[#0F172A] dark:bg-[#2563EB] text-white'
-                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                        : 'text-[#64748B] dark:text-[#9A9AA6]'
                     }`}
                   >
                     Thread
@@ -2096,7 +2094,7 @@ function BriefReadyWorkspaceInner() {
                 <div
                   role="tablist"
                   aria-label="Mobile workspace tabs"
-                  className="grid grid-cols-4 gap-1 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] p-0.5"
+                  className="grid grid-cols-4 gap-1 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] p-0.5"
                 >
                   {navItems.map((tab) => {
                     const active = activeTab === tab.id;
@@ -2110,7 +2108,7 @@ function BriefReadyWorkspaceInner() {
                         className={`relative rounded-md px-1 min-h-[40px] text-[11px] font-medium truncate transition-colors ${
                           active
                             ? 'bg-[#EFF6FF] dark:bg-blue-500/20 text-[#1D4ED8] dark:text-[#60A5FA]'
-                            : 'text-[#64748B] dark:text-[#94A3B8]'
+                            : 'text-[#64748B] dark:text-[#9A9AA6]'
                         }`}
                       >
                         {tab.shortLabel}
@@ -2144,7 +2142,7 @@ function BriefReadyWorkspaceInner() {
                 />
                 <aside
                   aria-label="Mobile workspace navigation"
-                  className="relative z-10 flex w-[288px] max-w-[85vw] flex-col justify-between bg-[#F8FAFC] dark:bg-[#0F172A] border-r border-[#E2E8F0] dark:border-[#1E293B] shadow-2xl overflow-y-auto"
+                  className="relative z-10 flex w-[288px] max-w-[85vw] flex-col justify-between bg-[#F8FAFC] dark:bg-[#0E0E12] border-r border-[#E2E8F0] dark:border-[#23232C] shadow-2xl overflow-y-auto"
                 >
                   {renderSidebarBody(() => setMobileSidebarOpen(false))}
                 </aside>
@@ -2153,14 +2151,14 @@ function BriefReadyWorkspaceInner() {
 
             <aside
               aria-label="Workspace navigation"
-              className="hidden lg:flex w-[264px] shrink-0 flex-col justify-between border-r border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] overflow-y-auto"
+              className="hidden lg:flex w-[264px] shrink-0 flex-col justify-between border-r border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] overflow-y-auto"
             >
               {renderSidebarBody()}
             </aside>
 
             <section
               aria-label="Brief workspace"
-              className={`flex-1 min-w-0 bg-white dark:bg-[#0B1120] ${
+              className={`flex-1 min-w-0 bg-white dark:bg-[#09090B] ${
                 mobilePane === 'brief' ? 'block' : 'hidden lg:block'
               }`}
             >
@@ -2252,7 +2250,7 @@ function BriefReadyWorkspaceInner() {
             </section>
 
             <div
-              className={`w-full lg:w-[376px] xl:w-[404px] shrink-0 lg:border-l border-[#E2E8F0] dark:border-[#1E293B] lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] min-w-0 ${
+              className={`w-full lg:w-[376px] xl:w-[404px] shrink-0 lg:border-l border-[#E2E8F0] dark:border-[#23232C] lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] min-w-0 ${
                 mobilePane === 'thread' ? 'block' : 'hidden lg:block'
               }`}
             >

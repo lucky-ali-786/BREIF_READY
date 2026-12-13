@@ -2,6 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-heading: var(--font-heading), Georgia, serif;
   --font-sans: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -17,9 +18,22 @@
 
   html.dark,
   html.dark body {
-    background-color: #0B1120;
-    color: #F1F5F9;
+    background-color: #09090B;
+    color: #F4F4F6;
     color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  .font-heading {
+    font-family: var(--font-heading), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2 {
+    font-weight: 500;
+    line-height: 1.12;
   }
 
   code,
@@ -35,7 +49,7 @@
   textarea:focus-visible,
   select:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
   }
 }
 
@@ -53,7 +67,7 @@
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #0B1120;
+  background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -62,7 +76,7 @@ html.dark ::-webkit-scrollbar-track {
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #272732;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -70,7 +84,7 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3A3A48;
 }
 
 @keyframes quoteHighlightPulse {
@@ -89,6 +103,70 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   animation: quoteHighlightPulse 900ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
+@keyframes briefreadyMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes briefreadyMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.testimonials-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 6%,
+    #000000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 6%,
+    #000000 94%,
+    transparent 100%
+  );
+}
+
+.testimonials-track-left {
+  width: max-content;
+  will-change: transform;
+  animation: briefreadyMarqueeLeft 44s linear infinite;
+}
+
+.testimonials-track-right {
+  width: max-content;
+  will-change: transform;
+  animation: briefreadyMarqueeRight 52s linear infinite;
+}
+
+.testimonials-marquee-row:hover .testimonials-track-left,
+.testimonials-marquee-row:hover .testimonials-track-right,
+.testimonials-marquee-row:focus-within .testimonials-track-left,
+.testimonials-marquee-row:focus-within .testimonials-track-right,
+.testimonials-track-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-track-left,
+  .testimonials-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
 @media print {
   @page {
     size: A4;
@@ -99,10 +177,23 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   body,
   html.dark,
   html.dark body {
+    font-family: var(--font-sans) !important;
     background: #ffffff !important;
     color: #0f172a !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  h1,
+  h2,
+  .font-heading {
+    font-family: var(--font-heading), Georgia, serif !important;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono) !important;
   }
 
   .no-print {

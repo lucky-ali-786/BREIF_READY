@@ -44,7 +44,7 @@ const URGENCY_TEXT = {
   },
   can_wait: {
     label: 'Can wait',
-    className: 'text-[#64748B] dark:text-[#94A3B8]',
+    className: 'text-[#64748B] dark:text-[#9A9AA6]',
   },
 };
 
@@ -66,7 +66,7 @@ const STATUS_META: Record<
   },
   missing: {
     label: 'Missing',
-    className: 'text-[#64748B] dark:text-[#94A3B8]',
+    className: 'text-[#64748B] dark:text-[#9A9AA6]',
   },
 };
 
@@ -162,10 +162,10 @@ export function ReviewTab({
     <div className="space-y-6 min-w-0 t-panel-switch">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
+          <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] leading-[1.12] text-[#0F172A] dark:text-[#F4F4F6]">
             Scope review
           </h2>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
             Click any quoted line to highlight the exact wording in the client
             thread.
           </p>
@@ -174,7 +174,7 @@ export function ReviewTab({
         <div
           role="group"
           aria-label="Filter items by status"
-          className="inline-flex flex-wrap items-center gap-0.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-0.5"
+          className="inline-flex flex-wrap items-center gap-0.5 rounded-lg border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] p-0.5"
         >
           {(
             [
@@ -192,8 +192,8 @@ export function ReviewTab({
                 onClick={() => onChangeFilter(btn.id)}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap active:scale-[0.98] ${
                   active
-                    ? 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                    ? 'bg-white dark:bg-[#22222B] text-[#0F172A] dark:text-[#F4F4F6] shadow-[0_1px_2px_rgba(15,23,42,0.06)]'
+                    : 'text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]'
                 }`}
               >
                 <span>{btn.label}</span>
@@ -245,7 +245,7 @@ export function ReviewTab({
             <button
               type="button"
               onClick={onNextTab}
-              className="inline-flex items-center gap-1 rounded-lg border border-amber-300 dark:border-amber-500/40 bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-amber-300 hover:bg-amber-50 shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-300 dark:border-amber-500/40 bg-white dark:bg-[#0E0E12] px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-amber-300 hover:bg-amber-50 shrink-0"
             >
               <span>Open checklist</span>
               <ArrowRight size={12} weight="bold" />
@@ -254,19 +254,19 @@ export function ReviewTab({
         </div>
       )}
 
-      <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
+      <div className="divide-y divide-[#E2E8F0] dark:divide-[#23232C] border-t border-b border-[#E2E8F0] dark:border-[#23232C]">
         {filtered.length === 0 ? (
           <div className="py-10 px-4 text-center space-y-2.5">
-            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F6]">
               No items in this filter
             </p>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#64748B] dark:text-[#9A9AA6]">
               There are currently zero requirements marked under this status.
             </p>
             <button
               type="button"
               onClick={() => onChangeFilter('all')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:border-[#2563EB]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:border-[#2563EB]"
             >
               <span>Show all {counts.all} items</span>
             </button>
@@ -288,7 +288,7 @@ export function ReviewTab({
                 className={`py-4 px-3 -mx-3 rounded-lg space-y-2 transition-colors min-w-0 ${
                   isHighlighted
                     ? 'bg-[#EFF6FF]/70 dark:bg-blue-500/15'
-                    : 'hover:bg-[#F8FAFC]/70 dark:hover:bg-[#111C31]/70'
+                    : 'hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1A1A22]/80'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
@@ -298,16 +298,16 @@ export function ReviewTab({
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-[#CBD5E1] dark:text-[#334155]"
+                      className="text-[#CBD5E1] dark:text-[#3A3A48]"
                     >
                       ·
                     </span>
-                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F4F4F6] truncate">
                       {item.decisionTitle}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-[#CBD5E1] dark:text-[#334155]"
+                      className="text-[#CBD5E1] dark:text-[#3A3A48]"
                     >
                       ·
                     </span>
@@ -318,7 +318,7 @@ export function ReviewTab({
                       <>
                         <span
                           aria-hidden="true"
-                          className="text-[#CBD5E1] dark:text-[#334155]"
+                          className="text-[#CBD5E1] dark:text-[#3A3A48]"
                         >
                           ·
                         </span>
@@ -338,7 +338,7 @@ export function ReviewTab({
                       <button
                         type="button"
                         onClick={() => onSelectHighlight(item)}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15 hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] dark:text-[#9A9AA6] hover:bg-[#EFF6FF] dark:hover:bg-blue-500/15 hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
                       >
                         <Crosshair size={12} weight="regular" />
                         <span>Locate</span>
@@ -350,7 +350,7 @@ export function ReviewTab({
                         type="button"
                         onClick={() => startEditing(item)}
                         aria-label={`Edit ${item.decisionTitle}`}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] dark:text-[#9A9AA6] hover:bg-[#F1F5F9] dark:hover:bg-[#22222B] hover:text-[#0F172A] dark:hover:text-[#F4F4F6] transition-colors whitespace-nowrap"
                       >
                         <PencilSimple size={12} weight="regular" />
                         <span>
@@ -375,7 +375,7 @@ export function ReviewTab({
                         if (e.key === 'Escape') setEditingId(null);
                       }}
                       aria-label={`Edit summary for ${item.decisionTitle}`}
-                      className="flex-1 min-w-0 rounded-lg border border-[#2563EB] dark:border-[#60A5FA] bg-white dark:bg-[#111C31] px-3 py-1.5 text-sm text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none"
+                      className="flex-1 min-w-0 rounded-lg border border-[#2563EB] dark:border-[#60A5FA] bg-white dark:bg-[#131318] px-3 py-1.5 text-sm text-[#0F172A] dark:text-[#F4F4F6] focus:outline-none"
                       autoFocus
                     />
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -391,14 +391,14 @@ export function ReviewTab({
                         type="button"
                         onClick={() => setEditingId(null)}
                         aria-label="Cancel edit"
-                        className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111C31] px-2 py-1.5 text-xs text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+                        className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#2E2E3A] bg-white dark:bg-[#131318] px-2 py-1.5 text-xs text-[#64748B] dark:text-[#9A9AA6] hover:text-[#0F172A] dark:hover:text-[#F4F4F6]"
                       >
                         <X size={13} weight="regular" />
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm text-[#0F172A] dark:text-[#E2E8F0] leading-relaxed break-words">
+                  <p className="text-sm text-[#0F172A] dark:text-[#E4E4EA] leading-relaxed break-words">
                     {item.summary}
                   </p>
                 )}
@@ -407,19 +407,19 @@ export function ReviewTab({
                   <button
                     type="button"
                     onClick={() => onSelectHighlight(item)}
-                    className="inline-flex max-w-full items-baseline gap-2 text-left text-xs text-[#475569] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors group"
+                    className="inline-flex max-w-full items-baseline gap-2 text-left text-xs text-[#475569] dark:text-[#9A9AA6] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors group"
                   >
-                    <span className="italic underline decoration-[#CBD5E1] dark:decoration-[#334155] underline-offset-4 group-hover:decoration-[#2563EB] dark:group-hover:decoration-[#60A5FA] break-words">
+                    <span className="italic underline decoration-[#CBD5E1] dark:decoration-[#3A3A48] underline-offset-4 group-hover:decoration-[#2563EB] dark:group-hover:decoration-[#60A5FA] break-words">
                       &ldquo;{item.exactQuote}&rdquo;
                     </span>
-                    <span className="text-[11px] text-[#94A3B8] dark:text-[#64748B] shrink-0">
+                    <span className="text-[11px] text-[#94A3B8] dark:text-[#71717E] shrink-0">
                       {item.source === 'reply_v2' ? 'Reply' : 'Message'}
                     </span>
                   </button>
                 )}
 
                 {item.riskExplanation && (
-                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed break-words">
+                  <p className="text-xs text-[#64748B] dark:text-[#9A9AA6] leading-relaxed break-words">
                     {item.riskExplanation}
                   </p>
                 )}
@@ -432,9 +432,9 @@ export function ReviewTab({
       {onNextTab && (
         <div
           data-testid="review-next-step-bar"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#23232C] bg-[#F8FAFC] dark:bg-[#0E0E12] px-4 py-3"
         >
-          <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          <span className="text-xs text-[#475569] dark:text-[#9A9AA6]">
             {counts.unclear + counts.missing > 0
               ? `${counts.unclear + counts.missing} open ${
                   counts.unclear + counts.missing === 1 ? 'item' : 'items'

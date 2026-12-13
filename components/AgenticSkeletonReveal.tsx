@@ -55,7 +55,7 @@ export function AgenticSkeletonReveal({
             <span className="text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] truncate">
               {PIPELINE_STEPS[clampedStep]}
             </span>
-            <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] shrink-0 tabular-nums">
+            <span className="font-mono text-[11px] text-[#64748B] dark:text-[#9A9AA6] shrink-0 tabular-nums">
               {clampedStep + 1} / 4
             </span>
           </div>
@@ -81,7 +81,7 @@ export function AgenticSkeletonReveal({
             ))}
           </div>
 
-          <div className="h-1 w-full bg-[#EFF6FF] dark:bg-[#1E293B] rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-[#EFF6FF] dark:bg-[#22222B] rounded-full overflow-hidden">
             <div
               className="h-full w-full bg-[#2563EB] dark:bg-[#60A5FA] origin-left transition-transform duration-200 ease-out"
               style={{ transform: `scaleX(${progressRatio})` }}
@@ -92,7 +92,7 @@ export function AgenticSkeletonReveal({
         <>
           <div className="flex items-center justify-between gap-2">
             <div className="h-3.5 w-28 rounded border border-dashed border-blue-200 dark:border-blue-500/30 bg-blue-50/40 dark:bg-blue-500/10" />
-            <div className="h-3.5 w-14 rounded border border-dashed border-slate-200 dark:border-slate-700" />
+            <div className="h-3.5 w-14 rounded border border-dashed border-slate-200 dark:border-[#2E2E3A]" />
           </div>
           <div className="space-y-2.5 my-auto">
             {Array.from({ length: rows }).map((_, i) => (
